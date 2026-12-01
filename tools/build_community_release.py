@@ -9,22 +9,91 @@ if not __name__.startswith("avlite.plugins."):
     from pathlib import Path
 
     ROOT = Path(__file__).resolve().parents[1]
-    EXCLUDED = {".git", "__pycache__", ".pytest_cache", ".ruff_cache", "build", "dist", "logs"}
+    SOURCE_FILES = {
+        ".avlite-registry.yaml",
+        ".gitattributes",
+        ".gitignore",
+        ".editorconfig",
+        "CONTRIBUTING.md",
+        "CHANGELOG.md",
+        "LICENSE",
+        "README.md",
+        "__init__.py",
+        "avlite-behavior-hdmap.yaml",
+        "install.py",
+        "pyproject.toml",
+        "requirements.txt",
+        "requirements-sensors.txt",
+        "settings.py",
+    }
+    SOURCE_DIRECTORIES = {
+        ".github",
+        "avlite_signal_perception",
+        "data",
+        "docs",
+        "execution",
+        "experiments",
+        "missions",
+        "models",
+        "parking",
+        "perception",
+        "planning",
+        "profiles",
+        "scenarios",
+        "tests",
+        "tools",
+    }
+    EXCLUDED = {
+        ".git",
+        "__pycache__",
+        ".pytest_cache",
+        ".ruff_cache",
+        ".mypy_cache",
+        ".venv",
+        "venv",
+        "build",
+        "dist",
+        "logs",
+    }
 
-    def build(output):
+    def source_files(root: Path) -> list[Path]:
+        """Select distributable source; ignore local outputs and symlink trees."""
+        files = []
+        for path in sorted(root.rglob("*")):
+            relative = path.relative_to(root)
+            if (
+                relative.as_posix() not in SOURCE_FILES
+                and relative.parts[0] not in SOURCE_DIRECTORIES
+            ):
+                continue
+            if any(
+                part in EXCLUDED or part.endswith(".egg-info") or part.startswith(".env")
+                for part in relative.parts
+            ):
+                continue
+            if any(
+                p.is_symlink() for p in [path, *path.parents] if p != root and root in p.parents
+            ):
+                continue
+            if path.is_file() and path.suffix not in {
+                ".pyc",
+                ".onnx",
+                ".whl",
+                ".zip",
+                ".tmp",
+                ".bak",
+            }:
+                files.append(path)
+        return files
+
+    def build(output: Path, *, root: Path = ROOT) -> dict[str, str | int]:
+        root = Path(root).resolve()
         output = Path(output).expanduser().resolve()
-        if output.is_relative_to(ROOT):
+        if output.is_relative_to(root):
             raise ValueError("Write releases outside the source plugin directory")
-        files = sorted(
-            p
-            for p in ROOT.rglob("*")
-            if p.is_file()
-            and not p.is_symlink()
-            and not any(x in EXCLUDED or x.endswith(".egg-info") for x in p.relative_to(ROOT).parts)
-            and p.suffix not in {".pyc", ".onnx", ".whl"}
-        )
+        files = source_files(root)
         manifest = {
-            p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+            p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
             for p in files
         }
         for required in (
@@ -39,17 +108,23 @@ if not __name__.startswith("avlite.plugins."):
         output.parent.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(output, "x", zipfile.ZIP_DEFLATED) as archive:
             for path in files:
-                archive.write(path, "avlite-behavior-hdmap/" + path.relative_to(ROOT).as_posix())
-            archive.writestr(
-                "avlite-behavior-hdmap/SOURCE_MANIFEST.json", json.dumps(manifest, indent=2) + "\n"
-            )
+                # Stable timestamps and permissions make identical source reproducible.
+                info = zipfile.ZipInfo("avlite-behavior-hdmap/" + path.relative_to(root).as_posix())
+                info.compress_type = zipfile.ZIP_DEFLATED
+                info.external_attr = 0o100644 << 16
+                archive.writestr(info, path.read_bytes())
+            info = zipfile.ZipInfo("avlite-behavior-hdmap/SOURCE_MANIFEST.json")
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o100644 << 16
+            archive.writestr(info, json.dumps(manifest, indent=2) + "\n")
         with zipfile.ZipFile(output) as archive:
-            assert archive.testzip() is None
+            damaged = archive.testzip()
+            if damaged is not None:
+                raise ValueError(f"Damaged archive member: {damaged}")
             for name, digest in manifest.items():
-                assert (
-                    hashlib.sha256(archive.read("avlite-behavior-hdmap/" + name)).hexdigest()
-                    == digest
-                )
+                actual = hashlib.sha256(archive.read("avlite-behavior-hdmap/" + name)).hexdigest()
+                if actual != digest:
+                    raise ValueError(f"Source changed during packaging: {name}")
         return {
             "archive": str(output),
             "files": len(files),

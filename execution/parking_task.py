@@ -18,6 +18,7 @@ from ..parking.occupancy import FusedLidarParkingOccupancy, LidarParkingOccupanc
 from ..parking.planner import ParkingController, ParkingPlanner, ParkingRequest, ParkingType
 from ..parking.visibility import VisibilityParkingPlanner
 from ..settings import PluginSettings
+from .switch_task import stack_boundary
 
 
 @dataclass(frozen=True)
@@ -152,6 +153,10 @@ class ParkingTask(TaskStrategy):
         ]
 
     def start_parking(self, executer, parking_type, space_id, *, require_feasible=False):
+        with stack_boundary(executer):
+            self._start_parking(executer, parking_type, space_id, require_feasible=require_feasible)
+
+    def _start_parking(self, executer, parking_type, space_id, *, require_feasible=False):
         if not isinstance(executer, SyncExecuter):
             raise ValueError("Parking requires SyncExecuter")
         if not executer.stopped and not getattr(executer.task_runner, "_in_step", False):

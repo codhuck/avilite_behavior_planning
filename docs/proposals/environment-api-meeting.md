@@ -4,6 +4,11 @@ Draft for Iaroslav. Not sent. The design is described in
 [the proposal](environment-api.md). Speak about the main planning-plugin branch;
 this update does not concern the neural selector.
 
+Updated 26 November: the canonical core types and executor API now have a tested
+[local review bundle](upstream-review-20261126/README.md). Use the
+[current follow-up](majid-follow-up-20261126.md) for the combined meeting update;
+the original speaking draft below predates that port.
+
 ## Short version, English (about one minute)
 
 Following your feedback, I prepared a proposal for the perception interface.

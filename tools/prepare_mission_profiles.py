@@ -9,7 +9,9 @@ if not __name__.startswith("avlite.plugins."):
     import yaml
     from prepare_parking_profiles import prepare as prepare_parking
 
-    def prepare(directory):
+    def prepare(directory, *, executor="PlanningSyncExecuter"):
+        if executor not in {"PlanningSyncExecuter", "SyncExecuter"}:
+            raise ValueError("Select a supported synchronous executor")
         if any(Path(directory).expanduser().glob("mission-*.yaml")):
             raise FileExistsError("Choose a new directory; mission profiles already exist")
         profiles = prepare_parking(directory)
@@ -17,6 +19,7 @@ if not __name__.startswith("avlite.plugins."):
         for filename in profiles:
             profile = yaml.safe_load(filename.read_text())
             config = profile["c40_execution"]
+            config["c40_executer_type"] = executor
             settings = profile["plugins"]["avlite_behavior_hdmap"]
             approach = config["c40_start_pose"]
             c, s = math.cos(approach[2]), math.sin(approach[2])
@@ -80,5 +83,12 @@ if not __name__.startswith("avlite.plugins."):
     if __name__ == "__main__":
         parser = argparse.ArgumentParser(description=__doc__)
         parser.add_argument("--output-dir", type=Path, required=True)
-        for result in prepare(parser.parse_args().output_dir):
+        parser.add_argument(
+            "--executor",
+            choices=["PlanningSyncExecuter", "SyncExecuter"],
+            default="PlanningSyncExecuter",
+            help="SyncExecuter requires the proposed synchronous task lifecycle API",
+        )
+        args = parser.parse_args()
+        for result in prepare(args.output_dir, executor=args.executor):
             print(result)

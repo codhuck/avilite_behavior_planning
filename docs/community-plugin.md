@@ -15,6 +15,8 @@ loads the package.
 | `parking/` | Parking planner/controller, search, occupancy and view selection |
 | `perception/` | Sensor detector, observation contracts and regulatory geometry |
 | `execution/` | Tasks, handovers, commands and runtime adapters |
+| `missions/` | Experimental completion models, recovery policies and contracts |
+| `scenarios/` | Scenario schemas, backends, replay and evaluation |
 | `avlite_signal_perception/` | Independent traffic-light classifier package |
 | `profiles/`, `data/` | Settings, routes, signal survey and coordination fixtures |
 | `tools/`, `tests/` | Setup, scenario runners and regression tests |
@@ -78,9 +80,25 @@ python tools/build_community_release.py /path/to/releases/avlite-behavior-hdmap.
 
 The output must be outside the plugin directory. The builder refuses to replace
 an existing file and includes a SHA-256 source manifest. Caches, build outputs,
-logs and downloaded ONNX models are excluded; bundled classifier NPZ files are
+logs, virtual environments, local scratch files and downloaded ONNX models are excluded; bundled classifier NPZ files are
 included. Install dependencies and fetch optional models on the target machine.
 
 The plugin is listed in the community catalog. `.avlite-registry.yaml` contains
 its registry metadata. Compatibility results and standalone verification
 commands are in [testing.md](testing.md).
+
+The builder uses explicit source-file and directory lists in
+`tools/build_community_release.py`. Add a new top-level source directory there
+when needed. Archive timestamps and permissions are normalized so identical
+source files produce the same archive hash with the same Python/zlib toolchain.
+
+To inspect an archive without installing it:
+
+```bash
+python -m zipfile -e /path/to/releases/avlite-behavior-hdmap.zip /path/to/new-check
+python /path/to/new-check/avlite-behavior-hdmap/tools/check_repository.py
+```
+
+`check_repository.py` checks local documentation targets, shipped script paths in current guides,
+and root export declarations. Remote URL availability and Markdown heading anchors are outside
+this offline check.

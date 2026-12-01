@@ -3,6 +3,11 @@
 Status: proposed on 25 November 2026. This document refines the local contract;
 it does not describe an accepted AVLite API or a completed core migration.
 
+A concrete [core patch and plugin integration](upstream-review-20261126/README.md)
+were prepared and tested locally on 26 November. The plugin now selects the
+canonical core classes when available, while retaining its stock-core fallback.
+The patch is not installed by the plugin and has not been submitted upstream.
+
 ## Decision to request
 
 Adopt a small, optional environment-observation contract in AVLite's shared data

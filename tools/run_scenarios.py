@@ -33,7 +33,41 @@ if not __name__.startswith("avlite.plugins."):
             choices=["road-rules", "road-tree"],
             default=["road-rules", "road-tree"],
         )
-        for command in (run, repeat, suite):
+        search = commands.add_parser("search", help="Explore seeded cases until a driving failure")
+        search.add_argument("scenario", type=Path)
+        search.add_argument("--trials", type=int, default=8)
+        search.add_argument("--start-seed", type=int, default=0)
+        search.add_argument(
+            "--strategies",
+            nargs="+",
+            choices=["road-rules", "road-tree"],
+            default=["road-rules", "road-tree"],
+        )
+        minimize = commands.add_parser(
+            "minimize", help="Remove irrelevant actors/faults from a reproducible failure"
+        )
+        minimize.add_argument("manifest", type=Path)
+        minimize.add_argument("--max-runs", type=int, default=16)
+        minimize.add_argument(
+            "--target",
+            choices=[
+                "completion",
+                "collisions",
+                "red_light_entries",
+                "occupied_crossing_entries",
+                "stop_sign_violations",
+                "max_acceleration_mps2",
+                "max_deceleration_mps2",
+                "max_abs_jerk_mps3",
+                "offroad_seconds",
+                "stopped_seconds",
+            ],
+        )
+        report = commands.add_parser(
+            "report", help="Build an offline HTML viewer and comparison files"
+        )
+        report.add_argument("directory", type=Path)
+        for command in (run, repeat, suite, search, minimize):
             command.add_argument("--output", type=Path, required=True)
         args = parser.parse_args()
         logging.basicConfig(level=logging.ERROR)
@@ -45,10 +79,27 @@ if not __name__.startswith("avlite.plugins."):
                 result = module.run_scenario(spec, args.output, sampled)
             elif args.command == "replay":
                 result = module.replay(args.manifest, args.output, args.allow_source_change)
+            elif args.command == "search":
+                campaign = importlib.import_module(plugin.__name__ + ".scenarios.campaign")
+                result = campaign.search(
+                    args.scenario, args.output, args.trials, args.start_seed, args.strategies
+                )
+            elif args.command == "minimize":
+                campaign = importlib.import_module(plugin.__name__ + ".scenarios.campaign")
+                reduced = campaign.minimize(args.manifest, args.output, args.max_runs, args.target)
+                result = dict(passed=reduced["preserved"], reduction=reduced, total=reduced["runs"])
+            elif args.command == "report":
+                reporting = importlib.import_module(plugin.__name__ + ".scenarios.report")
+                print(reporting.write_report(args.directory))
+                return
             else:
                 if len(args.scenarios) * len(args.seeds) * len(args.strategies) > 128:
                     parser.error("Limit each suite to 128 runs")
                 result = module.run_suite(args.scenarios, args.seeds, args.strategies, args.output)
+            reporting = importlib.import_module(plugin.__name__ + ".scenarios.report")
+            reporting.write_report(
+                args.output / "minimal" if args.command == "minimize" else args.output
+            )
         except (ValueError, OSError, KeyError) as error:
             parser.exit(2, f"Scenario input error: {error}\n")
         print(

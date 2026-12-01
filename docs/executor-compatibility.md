@@ -9,7 +9,7 @@ The local development core implements this protocol for its ordinary executors:
 
 | Executor | Selection boundary | Validation |
 | --- | --- | --- |
-| `SyncExecuter` | Serialized with ticks; reentrant for inline tasks | Road and race: start, drive, refuse moving switch, stop, replace, resume |
+| `SyncExecuter` | Serialized with ticks; reentrant for inline tasks | Road/race handovers; parking missions with the task lifecycle patch |
 | `AsyncThreadedExecuter` | Before workers start or after all workers exit | Same checks with actual planning/control threads |
 | `PlanningSyncExecuter` | Legacy stock-0.6.7 adapter; uses core boundary when available | Existing plugin and mission tests |
 | ROS / remote workers | Must implement remote publication and acknowledgement | Live stack replacement is not implemented by this change |
@@ -55,13 +55,28 @@ blocked until the required fresh perception and planning stages run.
 
 ## Boundaries
 
-This change removes the custom-executor requirement for ordinary coordination
-on the local core. Parking missions and experimental before-step hooks still
-use their documented runtime adapter. It does not introduce moving handovers,
+The proposed core removes the custom-executor requirement for ordinary coordination
+and synchronous parking missions. `04-task-lifecycle.patch` provides four ordered
+task callbacks: before the tick, before replanning with the shared sensor frame,
+command filtering before world integration, and preparation before reset.
+The command filter also runs when tasks or controller updates are disabled.
+Vehicle braking remains in the plugin's `MotionHoldTask`; core contains no
+parking rules or vehicle-specific brake command.
+
+Tasks declare the callbacks they need. Async/ROS executors without those phases
+reject mission assembly before starting workers. Ordinary stopped Async planner
+selection remains supported; continuous Async parking missions are not claimed.
+The stock-core adapter still supplies these phases for AVLite 0.6.7.
+The change does not introduce moving handovers,
 world migration, or transactional replacement inside external ROS workers.
 A remote executor must override the boundary with a real worker protocol; the
 base API rejects local replacement rather than changing only a display mirror.
 
 Before proposing the core patch upstream, agree the lifecycle names and remote
-executor extension point with maintainers. The [review diff and baseline manifest](proposals/execution-api/README.md) ship
-with this repository. They have not been submitted upstream.
+executor extension point with maintainers. The [clean-upstream review bundle and
+baseline manifest](proposals/upstream-review-20261126/README.md) ship with this
+repository. They have not been submitted upstream. The [29 November audit](validation/majid-audit-20261129.md)
+records the earlier isolated-core results. See the
+[1 December follow-up](validation/majid-followup-20261201.md) for mission lifecycle
+checks. Majid mentioned the choice of Sync/Async/ROS executors; remote ROS strategy
+replacement was our inferred extension, not an explicit assignment in the recording.

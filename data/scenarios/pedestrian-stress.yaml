@@ -1,0 +1,38 @@
+version: 1
+name: pedestrian-stress
+map: urban.xodr
+route: urban-route.json
+duration: 65
+cruise_speed: 3
+parameters:
+  pedestrian_y:
+    choice: [-6.0, -1.75]
+  pedestrian_speed:
+    choice: [0.0, 0.3, 0.8, 1.2]
+  pedestrian_start:
+    uniform: [0, 25]
+  light_release:
+    uniform: [8, 22]
+  dropout_duration:
+    choice: [0.5, 2.0, 5.0]
+actors:
+  - id: pedestrian
+    kind: pedestrian
+    x: 48
+    y: $pedestrian_y
+    heading: 1.5707963267948966
+    speed: $pedestrian_speed
+    start_time: $pedestrian_start
+    length: 0.6
+    width: 0.6
+  - {id: parked-van, kind: vehicle, x: 42, y: -5.5, length: 5, width: 2}
+  - {id: parked-car, kind: vehicle, x: 85, y: -5.5, length: 4, width: 1.8}
+signals:
+  - id: light
+    initial: Red
+    changes:
+      - {time: $light_release, state: Green}
+faults:
+  - {start: 5, duration: $dropout_duration, kind: dropout}
+criteria:
+  max_stopped_seconds: 25

@@ -509,3 +509,32 @@ def test_carla_adapter_labels_truth_and_refuses_sensor_overwrite(api):
     with pytest.raises(RuntimeError, match="cannot overwrite sensor"):
         module.CarlaRegulatoryTask().execute(ex)
     assert pm.environment_observation.origin == "sensor"
+
+
+def test_core_producer_shares_exact_types_when_proposal_is_installed(api):
+    from importlib.util import find_spec
+
+    if find_spec("avlite.c50_common.c57_environment_observations") is None:
+        # Compatibility releases deliberately use local types, not an imitation
+        # core module inserted into sys.modules.
+        assert api.env.EnvironmentObservation.__module__.endswith("environment_fallback")
+        return
+    from avlite.c10_perception.c11_perception_model import PerceptionModel
+    from avlite.c50_common.c57_environment_observations import EnvironmentObservation
+    from avlite.c50_common.c58_road_observations import SIGNAL_OBSERVATIONS, TrafficSignal
+
+    assert api.env.EnvironmentObservation is EnvironmentObservation
+    assert api.env.TrafficSignal is TrafficSignal
+    assert api.env.SIGNAL_OBSERVATIONS is SIGNAL_OBSERVATIONS
+    # Producer imports only core; consumer uses the plugin's public adapter.
+    pm = PerceptionModel(
+        environment_observation=EnvironmentObservation(
+            1.0,
+            (TrafficSignal(id="camera-track", map_ref="42", state="Red"),),
+            source="independent-camera",
+            origin="sensor",
+        )
+    )
+    assert api.observations.regulatory_observation(pm).lights == {"42": "Red"}
+    pm.reset()
+    assert pm.environment_observation is None

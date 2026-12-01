@@ -28,8 +28,16 @@ its own input. A sensor fault must not erase the physical actor against which
 collision is checked. A strategy reporting success must not certify its own run.
 
 The current format is a road-testing implementation, not a universal core schema.
-Before migration, agree on extension/versioning rules and a small backend
-protocol, then implement a second adapter to check that the boundary holds.
+The small `ScenarioBackend.run(emit)` protocol is now explicit. The runner's
+run/replay/suite functions accept an external `backend_factory`; a contract fixture
+checks that it can run and replay without editing orchestration. The manifest
+records the adapter class and source hash. This fixture is not a second simulator.
+The CARLA physics adapter added on 29 November now provides a second real
+simulator. It uses scripted observations; this is not a detector benchmark.
+The proposed `03-scenario.patch` in the [review bundle](upstream-review-20261126/README.md)
+contains only the shared protocol and contract checks. The plugin imports that
+identity when present. Extension/versioning rules and upstream ownership still
+need agreement before migration.
 Race/parking adapters and rendered CARLA sensor scenarios remain separate work.
 No core changes, upstream proposal or message were sent as part of this update.
 
@@ -38,6 +46,6 @@ No core changes, upstream proposal or message were sent as part of this update.
 I turned the road tests into reusable scenario files. They specify the actors,
 signal changes, observation faults and acceptance criteria. The runner executes
 our AVLite stack and saves the resolved inputs so we can replay a failure or
-compare planners under the same conditions. The first adapter uses BasicSim
+compare planners under the same conditions. The adapters use BasicSim and CARLA physics
 with explicitly scripted observations. Would you prefer a small common scenario
 protocol in the core, with simulator adapters and domain-specific checks in plugins?

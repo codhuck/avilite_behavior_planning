@@ -1,51 +1,46 @@
 # Documentation
 
-## Setup and API
+Start with [installation](../README.md), then choose the guide for your task.
+Compatibility with stock AVLite and the proposed core changes is described in
+[executor compatibility](executor-compatibility.md).
 
-- [Installation and configuration](../README.md)
-- [AVLite integration and packaging](community-plugin.md)
+## Using the plugin
+
+| Task | Guide |
+| --- | --- |
+| Run road or race planning | [Installation and profiles](../README.md) |
+| Select or switch planners | [Task coordination](task-coordination.md) |
+| Configure road behavior | [Behavior tree](behavior-tree.md) |
+| Park in a selected space | [Parking](parking.md) |
+| Drive to a parking space | [Parking missions](missions.md) |
+| Use LiDAR for parking occupancy | [Sensor-supported parking](sensor-supported-parking.md) |
+| Configure camera and LiDAR perception | [Detector](perception/sensors.md), [classifier](perception/classifier.md) |
+| Run and replay scenarios | [Scenario format](scenarios.md) |
+| Test STOP dwell and crossing behavior | [Regulatory scenarios](regulatory-scenarios.md) |
+| Compare runs and investigate failures | [Scenario lab](scenario-lab.md) |
+
+## Developing integrations
+
 - [Architecture](architecture.md)
-- [Task coordination](task-coordination.md)
-- [Executor compatibility](executor-compatibility.md)
-- [Core execution API proposal](proposals/execution-api/README.md)
-- [Environment observations and core proposal](environment-observations.md)
-- [Shared perception interface: discussion proposal](proposals/environment-api.md)
-- [Meeting notes in English and Russian](proposals/environment-api-meeting.md)
-- [Road behavior tree](behavior-tree.md)
-- [Traffic-light classifier package](perception/classifier.md)
-- [RGB/LiDAR detector](perception/sensors.md)
-- [Parking](parking.md)
-- [Drive-to-parking missions and decision status](missions.md)
-- [Sensor-supported parking](sensor-supported-parking.md)
+- [Imports and API boundaries](api.md)
+- [Environment observations](environment-observations.md)
+- [AVLite integration and release archives](community-plugin.md)
+- [Tests and local checks](testing.md)
+- [Contribution conventions](../CONTRIBUTING.md)
 
-## Tests and experiments
+## Research and project records
 
-- [Reproducible road scenarios and replay](scenarios.md)
-- [Scenario API discussion proposal](proposals/scenario-api.md)
-- [Scenario validation results](validation/scenarios-20261126.md)
+Adaptive mission planning is experimental. Its decision models and surveyed
+layouts are separate from the road/race profiles above.
 
-- [Test commands and compatibility results](testing.md)
-- [24 November planning-plugin follow-up](validation/meeting-20261124.md)
-- [Main-branch verification](validation/main-20261125.md)
-- [Capture time, origin and map association checks](validation/observation-contract-20261125.md)
-- [Road and race validation](validation/road-and-race.md)
-- [Drive-to-parking mission validation](validation/missions.md)
-- [Perception validation](validation/perception.md)
-- [CARLA coordination](validation/coordination-carla-validation.md)
-- [Sensor parking validation](validation/sensor-parking-validation.md)
-- [Parking robustness](validation/parking-robustness-validation.md)
-- [Visibility-aware parking study](research/itsc-study.md)
-- [Finite-ray view planning](research/finite-ray-view-planning.md)
-- [Task-aware view audit](research/task-aware-view-audit.md)
-
-## Development records
-
-These notes describe earlier revisions and workspace-specific tools. Use the
-setup guides above for the current standalone plugin.
-
+- [Adaptive missions](adaptive-missions.md)
+- [Physical mission recovery](physical-missions.md)
+- [Validation reports](validation/README.md)
+- [Research notes](research/README.md)
+- [Core proposals and meeting follow-up](proposals/README.md)
 - [Development history](history/development-history.md)
-- [Meeting follow-up](history/meeting-followup.md)
-- [Requirements status](history/requirements-status.md)
-- [Earlier coordination checks](history/coordination-validation.md)
-- [Matching-core source bundles](history/source-bundle.md)
-- [Earlier validation](history/validation-previous.md)
+
+Dated reports describe the revisions and environments listed in each report;
+they are not a claim that every configuration has been tested on the latest code.
+
+- [Historical sensor collection and training workflow](history/sensor-development.md)

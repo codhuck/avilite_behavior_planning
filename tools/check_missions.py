@@ -17,12 +17,13 @@ if not __name__.startswith("avlite.plugins."):
     from avlite.c10_perception.c11_perception_model import AgentState, EgoState, PerceptionModel
     from avlite.c20_planning.c21_planning_model import GlobalPlan
     from avlite.c20_planning.c26_local_path_planners import ReferencePathPlanner
+    from avlite.c40_execution.c44_sync_executer import SyncExecuter
     from avlite.c40_execution.c49_settings import ExecutionSettings, ExecutionSettingsSchema
     from coordinator_demo import plugin
     from prepare_mission_profiles import prepare
     from shapely.geometry import Polygon
 
-    def create_stack(profile_path):
+    def create_stack(profile_path, *, executor=None):
         profile = yaml.safe_load(Path(profile_path).read_text())
         config = profile["c40_execution"]
         for key, value in profile["plugins"]["avlite_behavior_hdmap"].items():
@@ -44,7 +45,14 @@ if not __name__.startswith("avlite.plugins."):
         )
         mission = plugin.ParkingMissionTask()
         status = plugin.DecisionStatusTask()
-        ex = plugin.PlanningSyncExecuter(
+        executor = (
+            executor
+            or {
+                "PlanningSyncExecuter": plugin.PlanningSyncExecuter,
+                "SyncExecuter": SyncExecuter,
+            }[config["c40_executer_type"]]
+        )
+        ex = executor(
             pm,
             world=world,
             global_planner=plugin.SurveyedRoutePlanner(route=route),
@@ -54,8 +62,8 @@ if not __name__.startswith("avlite.plugins."):
         )
         return ex, mission, status
 
-    def run(profile_path, case="clear"):
-        ex, mission, status = create_stack(profile_path)
+    def run(profile_path, case="clear", *, executor=None):
+        ex, mission, status = create_stack(profile_path, executor=executor)
         scene = json.loads(Path(plugin.PluginSettings.parking_scene_file).read_text())
         space = scene["spaces"]["demo_bay"]
         goal = space["goals"][space["types"][0]]
@@ -147,12 +155,17 @@ if not __name__.startswith("avlite.plugins."):
     def main():
         parser = argparse.ArgumentParser(description=__doc__)
         parser.add_argument("--output", required=True, type=Path)
+        parser.add_argument(
+            "--executor",
+            choices=["PlanningSyncExecuter", "SyncExecuter"],
+            default="PlanningSyncExecuter",
+        )
         args = parser.parse_args()
         if args.output.exists():
             parser.error("Output exists; choose a new file")
         results = []
         with tempfile.TemporaryDirectory(prefix="avlite-missions-") as tmp:
-            for profile in prepare(tmp):
+            for profile in prepare(tmp, executor=args.executor):
                 for case in ("clear", "occupied", "free_later", "unknown", "stale"):
                     result = run(profile, case)
                     results.append(result)

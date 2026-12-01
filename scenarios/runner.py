@@ -2,6 +2,7 @@
 
 import hashlib
 import importlib.metadata
+import inspect
 import json
 import platform
 import shlex
@@ -9,6 +10,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
+from .backend import ScenarioBackend
 from .schema import ScenarioSpec, load_scenario
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -69,17 +71,43 @@ def write_json(path, value):
     Path(path).write_text(json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + "\n")
 
 
-def create_backend(spec):
+def create_backend(spec) -> ScenarioBackend:
     if spec.backend == "basicsim":
         from .basicsim import BasicSimScenario
 
         return BasicSimScenario(spec)
+    if spec.backend == "carla":
+        from .carla import CarlaScenario
+
+        return CarlaScenario(spec)
     raise ValueError(f"Unsupported scenario backend: {spec.backend}")
 
 
-def run_scenario(spec, output, sampled=None, replay_of=None, identity=None):
+def backend_identity(backend):
+    implementation = type(backend)
+    path = Path(inspect.getfile(implementation))
+    return dict(
+        implementation=implementation.__qualname__,
+        module_file=path.name,
+        source_sha256=sha256(path),
+    )
+
+
+def run_scenario(
+    spec,
+    output,
+    sampled=None,
+    replay_of=None,
+    identity=None,
+    *,
+    backend_factory=None,
+    expected_backend=None,
+):
     """Resolve assets once, then run serially; an existing output is never overwritten."""
-    backend = create_backend(spec)
+    backend = (backend_factory or create_backend)(spec)
+    adapter_identity = backend_identity(backend)
+    if expected_backend is not None and adapter_identity != expected_backend:
+        raise ValueError("Scenario backend differs from the recorded implementation")
     output = Path(output).resolve()
     output.mkdir(parents=True, exist_ok=False)
     (output / "assets").mkdir()
@@ -98,6 +126,7 @@ def run_scenario(spec, output, sampled=None, replay_of=None, identity=None):
     identity = source_identity() if identity is None else identity
     scenario_hash = hashlib.sha256(json.dumps(stored, sort_keys=True).encode()).hexdigest()
     manifest = dict(
+        backend=adapter_identity,
         scenario_hash=scenario_hash,
         version=1,
         scenario=stored,
@@ -118,6 +147,8 @@ def run_scenario(spec, output, sampled=None, replay_of=None, identity=None):
             str(output.with_name(output.name + "-replay")),
         ]
     )
+    if backend_factory is not None:
+        replay_command = None
     try:
         with (output / "trace.jsonl").open("w") as stream:
 
@@ -132,6 +163,7 @@ def run_scenario(spec, output, sampled=None, replay_of=None, identity=None):
         )
     result.update(
         case_id=case_id,
+        backend=spec.backend,
         scenario=spec.name,
         seed=spec.seed,
         strategy=spec.strategy,
@@ -148,7 +180,7 @@ def run_scenario(spec, output, sampled=None, replay_of=None, identity=None):
         "",
         f"Strategy: `{spec.strategy}`. Seed: `{spec.seed}`.",
         "",
-        "Scripted BasicSim observations; this run does not measure sensor recognition accuracy.",
+        result.get("scope", "Adapter did not declare its validation scope."),
         "",
         "| Metric | Value |",
         "| --- | --- |",
@@ -160,16 +192,17 @@ def run_scenario(spec, output, sampled=None, replay_of=None, identity=None):
         "",
         "Replay:",
         "",
-        "```bash",
-        replay_command,
-        "```",
+        "```bash" if replay_command else "",
+        replay_command
+        or "Use replay(manifest_path, output, backend_factory=YourAdapter) from Python.",
+        "```" if replay_command else "",
         "",
     ]
     (output / "report.md").write_text("\n".join(lines))
     return result
 
 
-def replay(manifest_path, output, allow_source_change=False):
+def replay(manifest_path, output, allow_source_change=False, *, backend_factory=None):
     path = Path(manifest_path).resolve()
     manifest = json.loads(path.read_text())
     if manifest.get("version") != 1:
@@ -201,12 +234,18 @@ def replay(manifest_path, output, allow_source_change=False):
             "Source or dependency versions changed; use --allow-source-change for an explicit comparison"
         )
     spec = ScenarioSpec.model_validate(scenario)
+    current_backend = backend_identity((backend_factory or create_backend)(spec))
+    backend_changed = manifest.get("backend", current_backend) != current_backend
+    if backend_changed and not allow_source_change:
+        raise ValueError("Scenario backend differs from the recorded implementation")
     result = run_scenario(
         spec,
         output,
         manifest["parameters"],
-        replay_of=dict(manifest=str(path), source_changed=changed),
+        replay_of=dict(manifest=str(path), source_changed=changed, backend_changed=backend_changed),
         identity=identity,
+        backend_factory=backend_factory,
+        expected_backend=None if allow_source_change else manifest.get("backend"),
     )
     original = path.parent / "result.json"
     if original.is_file():
@@ -214,7 +253,9 @@ def replay(manifest_path, output, allow_source_change=False):
         result["replay_trace_matches"] = expected is not None and expected == result.get(
             "trace_sha256"
         )
-        if not changed and not result["replay_trace_matches"]:
+        exact = result.get("replay_mode", "exact") == "exact"
+        result["replay_comparison"] = "exact_trace" if exact else "criteria_and_trace_comparison"
+        if exact and not (changed or backend_changed) and not result["replay_trace_matches"]:
             result["passed"], result["status"] = False, "failed"
             result["failures"].append(
                 "Replay trace differs under the recorded source/dependency fingerprint"
@@ -227,7 +268,7 @@ def replay(manifest_path, output, allow_source_change=False):
     return result
 
 
-def run_suite(paths, seeds, strategies, output):
+def run_suite(paths, seeds, strategies, output, *, backend_factory=None):
     if not paths or not seeds or not strategies:
         raise ValueError("A suite needs at least one scenario, seed and strategy")
     # Validate all parameter realizations before creating output or running any stack.
@@ -238,7 +279,7 @@ def run_suite(paths, seeds, strategies, output):
         for strategy in strategies
     ]
     for _, spec, _ in cases:
-        create_backend(spec)
+        (backend_factory or create_backend)(spec)
     output = Path(output).resolve()
     output.mkdir(parents=True, exist_ok=False)
     identity, results = source_identity(), []
@@ -247,7 +288,9 @@ def run_suite(paths, seeds, strategies, output):
         results.append(
             dict(
                 directory=directory.name,
-                **run_scenario(spec, directory, sampled, identity=identity),
+                **run_scenario(
+                    spec, directory, sampled, identity=identity, backend_factory=backend_factory
+                ),
             )
         )
     summary = dict(

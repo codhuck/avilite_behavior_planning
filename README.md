@@ -72,6 +72,8 @@ tasks can also request a stopped handover through `PlanningCoordinatorTask`.
 See [task coordination](docs/task-coordination.md) for the API and
 [executor compatibility](docs/executor-compatibility.md) for ordinary sync and
 paused threaded execution on the local development core.
+Parking missions also support ordinary Sync with the proposed task lifecycle
+patch; stock AVLite 0.6.7 continues to use the compatibility adapter.
 
 Sensor results use an optional [environment observation contract](docs/environment-observations.md).
 Road planners check for signal/crossing capabilities; generic object detection
@@ -88,7 +90,19 @@ python tools/run_scenarios.py run data/scenarios/light-and-crossing.yaml \
 
 The report includes physical checks, saved inputs and a replay command. Seeded
 variants and comparisons are described in [scenario tests](docs/scenarios.md).
+The [scenario lab](docs/scenario-lab.md) adds CARLA physics runs, failure search,
+scene reduction and offline HTML trace playback with paired comparisons.
 These BasicSim cases use explicitly scripted observations, not camera inference.
+
+[Adaptive missions](docs/adaptive-missions.md) add deadline-aware task selection
+from observed failures, with shared probability estimates and optional diagnostic
+actions. The guide separates the task-level learning experiment from physical
+BasicSim parking tests and describes how to connect execution skills.
+
+[Physical mission recovery](docs/physical-missions.md) adds matched driving
+replays for training, complete drop-off-and-parking decisions, earlier-decision
+analysis and explicit passenger proposals. It includes comparisons on held-out
+surveyed layouts; the guide states the limits of this BasicSim experiment.
 
 ## Sensors and parking
 
@@ -120,6 +134,7 @@ From this directory, with `pytest` and `ruff` installed:
 python -m pytest --rootdir=.. --import-mode=importlib -q tests
 ruff check .
 ruff format --check .
+python tools/check_repository.py
 python tools/coordinator_demo.py --mode both --repeat 3 --output logs/coordinator-check.json
 ```
 
@@ -135,8 +150,11 @@ CARLA-adapted; real-road operation and arbitrary race traffic remain unvalidated
 | `parking/` | Parking planner/controller, search, occupancy and visibility |
 | `perception/` | Regulatory geometry, observations and sensor detector |
 | `execution/` | Coordination tasks, handovers and runtime adapters |
+| `missions/` | Experimental completion models, recovery policies and contracts |
+| `scenarios/` | Scenario schemas, backends, replay and evaluation |
 | `avlite_signal_perception/` | Separately installable traffic-light classifier |
 | `profiles/`, `data/` | Example settings, routes and map fixtures |
+| `models/`, `experiments/` | Model metadata and recorded experiment summaries |
 | `tests/`, `tools/` | Tests, scenario runners and offline analysis |
 | `docs/` | Setup guides, API reference and validation reports |
 
@@ -145,7 +163,9 @@ AVLite loads `__init__.py` and `settings.py` from the repository root.
 ## Documentation
 
 [Documentation index](docs/README.md): architecture, task API, perception,
-parking and experiment reports.
+parking and experiment reports. See [contributing](CONTRIBUTING.md) for code
+conventions and [API boundaries](docs/api.md) for supported imports.
+Changes are recorded in the [changelog](CHANGELOG.md).
 
 ## License
 

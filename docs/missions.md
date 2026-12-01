@@ -89,6 +89,20 @@ plugins:
     decision_status_file: /path/to/status.json
 ```
 
+With the proposed core task lifecycle API, `SyncExecuter` can run the same
+mission. Generate its profiles explicitly:
+
+```bash
+python tools/prepare_mission_profiles.py --executor SyncExecuter \
+  --output-dir /tmp/avlite-sync-missions
+python tools/check_missions.py --executor SyncExecuter --output /tmp/sync-missions.json
+```
+
+The output paths must be new. Stock AVLite 0.6.7 still needs
+`PlanningSyncExecuter`; profile diagnostics detect a missing lifecycle API.
+Async/ROS parking missions are refused because they do not provide the required
+ordered callbacks. See [executor compatibility](executor-compatibility.md).
+
 Keep the existing road planner and controller for the approach. The mission
 target must lie on that route. The route should continue beyond the approach
 point far enough for the road controller to reach it; do not place its zero-speed
@@ -122,7 +136,7 @@ plugins:
     parking_active_observation: false
 ```
 
-Use `PlanningSyncExecuter` with `ParkingMissionTask`. Remove
+Use `ParkingMissionTask` with either synchronous executor described above. Remove
 `ParkingDemoTrafficTask` when converting a demo profile. The generated BasicSim
 profiles do not provide a calibrated 3D ground-return sensor; changing this
 flag alone will not make them sensor demos.

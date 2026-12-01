@@ -11,6 +11,8 @@ from .parking_task import ParkingTask
 class ParkingDemoTrafficTask(TaskStrategy):
     """Spawn fixture vehicles before the approach, never during bay selection."""
 
+    required_task_hooks = frozenset({"before_step"})
+
     def __init__(self):
         self.world = None
         self.agents = []

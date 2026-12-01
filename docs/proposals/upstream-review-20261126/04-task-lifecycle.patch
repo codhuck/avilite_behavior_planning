@@ -1,0 +1,326 @@
+--- a/avlite/c40_execution/c42_execution_strategy.py
++++ b/avlite/c40_execution/c42_execution_strategy.py
+@@ -35,6 +35,7 @@
+ 
+ class ExecutionStrategy(ABC):
+     registry = {}
++    task_lifecycle_hooks = frozenset()
+ 
+     def __init__(
+         self,
+@@ -138,6 +139,19 @@
+             )
+         task.execute(self, event=event)
+ 
++    def run_task_hooks(self, phase, *args, **kwargs):
++        """Run synchronous lifecycle callbacks; failures invalidate held control."""
++        if phase not in self.task_lifecycle_hooks:
++            return
++        try:
++            for task in tuple(self.task_runner.tasks):
++                callback = getattr(task, phase, None)
++                if callable(callback):
++                    callback(self, *args, **kwargs)
++        except Exception:
++            self.invalidate_planning()
++            raise
++
+ 
+     @abstractmethod
+     def step(
+@@ -181,6 +195,7 @@
+         return None
+ 
+     def reset(self):
++        self.run_task_hooks("prepare_reset")
+         self.pm.reset()
+         self.world.reset()
+         self.ego_state.reset()
+@@ -254,6 +269,11 @@
+             for cap in module.stack_capabilities:
+                 providers.setdefault(cap, []).append(f"{label}/{module.__class__.__name__}")
+         for task in self.task_runner.tasks:
++            missing = getattr(task, "required_task_hooks", frozenset()) - self.task_lifecycle_hooks
++            if missing:
++                raise ValueError(
++                    f"{type(task).__name__} requires executor hooks: {', '.join(sorted(missing))}"
++                )
+             if not satisfies_requirements(task.stack_requirements, available):
+                 raise UnmetRequirements(
+                     f"task {task.__class__.__name__}",
+@@ -384,6 +404,8 @@
+         if self._perception_invalidated:
+             return
+         self.pm.simulation_time = float(self.elapsed_sim_time)
++        if getattr(self, "call_tasks", True):
++            self.run_task_hooks("before_replan", sensors)
+         self.local_planner.replan(perception_model=self.pm, sensors=sensors)
+         self._planning_invalidated = False
+         self.planner_fps = self._planner_fps_tracker.tick()
+@@ -428,10 +450,22 @@
+ 
+     def _simulate_step(self, dt: float) -> None:
+         """Apply held command to the world for one integration step (ZOH)."""
+-        if (self._last_cmd is None or self._planning_invalidated
+-                or self._perception_invalidated or not self._can_actuate()):
+-            return
+-        self.world.control_ego_state(self._last_cmd, dt=dt)
++        command = self._last_cmd
++        if self._planning_invalidated or self._perception_invalidated:
++            command = None
++        if "filter_command" in self.task_lifecycle_hooks:
++            try:
++                for task in tuple(self.task_runner.tasks):
++                    callback = getattr(task, "filter_command", None)
++                    if callable(callback):
++                        command = callback(self, command, dt)
++            except Exception:
++                self.invalidate_planning()
++                raise
++        self._last_cmd = command
++        if command is None or not self._can_actuate():
++            return
++        self.world.control_ego_state(command, dt=dt)
+ 
+     def __init_subclass__(cls, abstract=False, **kwargs):
+         super().__init_subclass__(**kwargs)
+--- a/avlite/c40_execution/c43_task_strategy.py
++++ b/avlite/c40_execution/c43_task_strategy.py
+@@ -89,6 +89,9 @@
+     world_requirements: ClassVar[frozenset[WorldRequirement]] = frozenset()
+     stack_requirements: ClassVar[frozenset[StackRequirement]] = frozenset()
+     stack_capabilities: ClassVar[frozenset[StackCapability]] = frozenset()
++    # Optional synchronous hooks. Unsupported executors reject required phases
++    # during assembly instead of silently omitting safety/observation callbacks.
++    required_task_hooks: ClassVar[frozenset[str]] = frozenset()
+ 
+     @abstractmethod
+     def execute(
+@@ -100,6 +103,24 @@
+ 
+     def reset(self) -> None:
+         """Clear task-owned state (e.g. rising-edge flags). Default no-op."""
++
++    def before_step(self, executer: ExecutionStrategy, *, tasks_enabled: bool = True) -> None:
++        """Validate task state before a Sync tick, including when tasks are disabled."""
++
++    def before_replan(self, executer: ExecutionStrategy, sensors) -> None:
++        """Consume the tick's localized sensor snapshot before enabled replanning."""
++
++    def filter_command(self, executer: ExecutionStrategy, command, dt: float):
++        """Return the command to apply, or None to veto it, on every simulation tick.
++
++        Called in task-list order, even with tasks/control disabled. The input is
++        None if no valid planned command exists. A plugin may supply a braking
++        command; the executor does not assume a vehicle-specific stop command.
++        """
++        return command
++
++    def prepare_reset(self, executer: ExecutionStrategy) -> None:
++        """Release resources or restore owned stack components before world reset."""
+ 
+     def __init_subclass__(cls, abstract: bool = False, **kwargs):
+         super().__init_subclass__(**kwargs)
+--- a/avlite/c40_execution/c44_sync_executer.py
++++ b/avlite/c40_execution/c44_sync_executer.py
+@@ -17,6 +17,9 @@
+ log = logging.getLogger(__name__)
+ 
+ class SyncExecuter(ExecutionStrategy):
++    task_lifecycle_hooks = frozenset({
++        "before_step", "before_replan", "filter_command", "prepare_reset",
++    })
+     def __init__(
+         self,
+         perception_model: PerceptionModel,
+@@ -78,6 +81,8 @@
+             self.stopped = False
+             self.call_tasks = call_tasks
+             self.start_execution()
++            self.pm.simulation_time = float(self.elapsed_sim_time)
++            self.run_task_hooks("before_step", tasks_enabled=call_tasks)
+ 
+             pln_time_txt, cn_time_txt, pr_time_txt, loc_time_txt, sim_time_txt = "", "", "", "", ""
+             t0 = time.time()
+@@ -193,10 +198,11 @@
+ 
+ 
+     def reset(self):
+-        super().reset()
+-        self.__prev_exec_time = None
+-        self.__planner_last_time = -1e9
+-        self.__controller_last_time = -1e9
+-        self.__localization_last_time = -1e9
+-        self.__perception_last_time = -1e9
+-        self.__time_since_last_replan = 0
++        with self.execution_lock:
++            super().reset()
++            self.__prev_exec_time = None
++            self.__planner_last_time = -1e9
++            self.__controller_last_time = -1e9
++            self.__localization_last_time = -1e9
++            self.__perception_last_time = -1e9
++            self.__time_since_last_replan = 0
+--- /dev/null
++++ b/test/c40_execution/test_c44_task_lifecycle.py
+@@ -0,0 +1,160 @@
++"""Task callbacks preserve tick ordering and cannot reuse failed control."""
++
++from types import SimpleNamespace
++
++import pytest
++
++from avlite.c10_perception.c11_perception_model import EgoState, PerceptionModel
++from avlite.c30_control.c31_control_model import DiffDriveControlCommand
++from avlite.c40_execution.c43_task_strategy import TaskStrategy
++from avlite.c40_execution.c44_sync_executer import SyncExecuter
++from avlite.c40_execution.c45_async_threaded_executer import AsyncThreadedExecuter
++from avlite.c40_execution.c49_settings import ExecutionSettings
++from avlite.c50_common.c51_capabilities import StackCapability
++
++
++class ProbeTask(TaskStrategy):
++    required_task_hooks = frozenset(
++        {"before_step", "before_replan", "filter_command", "prepare_reset"}
++    )
++
++    def __init__(self, events):
++        self.events = events
++        self.fail = None
++        self.veto = False
++
++    def record(self, phase):
++        self.events.append(phase)
++        if self.fail == phase:
++            raise RuntimeError("callback failed")
++
++    def before_step(self, ex, *, tasks_enabled):
++        self.record("before_step")
++        if not tasks_enabled:
++            self.veto = True
++
++    def before_replan(self, ex, sensors):
++        assert sensors is ex.world.frame
++        self.record("before_replan")
++
++    def filter_command(self, ex, command, dt):
++        self.record("filter_command")
++        return None if self.veto else command
++
++    def prepare_reset(self, ex):
++        self.record("prepare_reset")
++
++    def reset(self):
++        self.record("task_reset")
++
++    def execute(self, ex, event=None):
++        self.record("task")
++
++
++@pytest.fixture
++def assembly(monkeypatch):
++    monkeypatch.setattr(
++        ExecutionSettings, "c41_world_stack_capabilities", ["LOCALIZATION"]
++    )
++    events, applied = [], []
++    ego = EgoState()
++    pm = PerceptionModel(ego_vehicle=ego)
++    task = ProbeTask(events)
++    shared = dict(
++        world_requirements=frozenset(),
++        stack_requirements=frozenset(),
++        stack_capabilities=frozenset(),
++    )
++    frame = object()
++    world = SimpleNamespace(
++        **{**shared, "stack_capabilities": frozenset({StackCapability.LOCALIZATION})},
++        world_capabilities=frozenset(),
++        frame=frame,
++        get_ego_state=lambda: ego,
++        get_sensor_frame=lambda: frame,
++        reset=lambda: events.append("world_reset"),
++        control_ego_state=lambda cmd, dt: (
++            events.append("simulate"),
++            applied.append(cmd),
++        ),
++    )
++    planner = SimpleNamespace(
++        **shared,
++        global_plan=None,
++        replan=lambda **kw: events.append("replan"),
++        get_local_plan=lambda: None,
++        step=lambda ego: None,
++        reset=lambda: events.append("planner_reset"),
++    )
++    controller = SimpleNamespace(
++        **shared,
++        reset=lambda: None,
++        control=lambda *a, **kw: (
++            events.append("control"),
++            DiffDriveControlCommand(linear=1),
++        )[1],
++    )
++    return (
++        dict(
++            perception_model=pm,
++            world=world,
++            local_planner=planner,
++            controller=controller,
++            tasks=[task],
++        ),
++        events,
++        applied,
++        task,
++    )
++
++
++def test_order_and_same_frame(assembly):
++    args, events, applied, _ = assembly
++    ex = SyncExecuter(**args)
++    ex.step()
++    assert events == [
++        "before_step",
++        "before_replan",
++        "replan",
++        "control",
++        "filter_command",
++        "simulate",
++        "task",
++    ]
++    assert applied[0].linear == 1
++
++
++def test_disabled_tasks_still_veto_held_command(assembly):
++    args, events, applied, _ = assembly
++    ex = SyncExecuter(**args)
++    ex.step()
++    events.clear()
++    ex.step(call_tasks=False, control_dt=100, replan_dt=100)
++    assert events == ["before_step", "filter_command"]
++    assert len(applied) == 1 and ex._last_cmd is None
++
++
++@pytest.mark.parametrize("phase", ["before_step", "before_replan", "filter_command"])
++def test_callback_error_discards_old_command(assembly, phase):
++    args, _, applied, task = assembly
++    ex = SyncExecuter(**args)
++    ex.step()
++    task.fail = phase
++    with pytest.raises(RuntimeError, match="callback failed"):
++        ex.step(pace_control=False, pace_replan=False)
++    assert len(applied) == 1
++    assert ex._last_cmd is None and ex._planning_invalidated
++
++
++def test_reset_prepares_tasks_before_world_and_planner(assembly):
++    args, events, _, _ = assembly
++    ex = SyncExecuter(**args)
++    ex.reset()
++    assert events == ["prepare_reset", "world_reset", "planner_reset", "task_reset"]
++
++
++def test_unsupported_worker_executor_refuses_before_start(assembly):
++    args, events, applied, _ = assembly
++    with pytest.raises(ValueError, match="requires executor hooks"):
++        AsyncThreadedExecuter(**args)
++    assert not events and not applied

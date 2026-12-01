@@ -1,0 +1,218 @@
+diff --git a/avlite/c10_perception/c11_perception_model.py b/avlite/c10_perception/c11_perception_model.py
+index 0f404c3..531c18e 100644
+--- a/avlite/c10_perception/c11_perception_model.py
++++ b/avlite/c10_perception/c11_perception_model.py
+@@ -16,6 +16,7 @@ from scipy.spatial import KDTree
+ from shapely.geometry import Polygon
+ 
+ from avlite.c10_perception.c19_settings import PerceptionSettings
++from avlite.c50_common.c57_environment_observations import EnvironmentObservation
+ 
+ if TYPE_CHECKING:
+     from avlite.c40_execution.c43_task_strategy import StackEvent
+@@ -47,6 +48,10 @@ class PerceptionModel:
+     # Optional outcome signal for TaskRunner harvest (see StackEvent); default None.
+     stack_event: Optional[StackEvent] = None
+ 
++    # Snapshot timestamps use this executor clock, never sensor wall time.
++    simulation_time: float = 0.0
++    environment_observation: EnvironmentObservation | None = None
++
+     def add_agent_vehicle(self, agent: AgentState) -> int: # return agent_id
+         """ Add an agent vehicle to the perception model and assign a unique agent_id."""
+         if len(self.agent_vehicles) == self.max_agent_vehicles:
+@@ -65,6 +70,8 @@ class PerceptionModel:
+         self.prediction = None
+         self.occupancy_map = None
+         self.stack_event = None
++        self.simulation_time = 0.0
++        self.environment_observation = None
+ 
+ 
+ @dataclass
+diff --git a/avlite/c50_common/c57_environment_observations.py b/avlite/c50_common/c57_environment_observations.py
+new file mode 100644
+index 0000000..c5b5e29
+--- /dev/null
++++ b/avlite/c50_common/c57_environment_observations.py
+@@ -0,0 +1,75 @@
++"""Optional environment observations; candidate shared API for AVLite core.
++
++A producer publishes one complete snapshot in PM.environment_observation.
++Plugins extend EnvironmentMarker; the core does not enumerate object kinds.
++Times use the executor clock, positions use frame_id coordinates.
++"""
++
++import math
++from dataclasses import dataclass
++
++
++class ObservationCapability(str):
++    """An extensible capability key compatible with AVLite requirement checks."""
++
++    @property
++    def name(self):
++        return str(self)
++
++
++@dataclass(frozen=True, kw_only=True)
++class EnvironmentMarker:
++    id: str
++    position: tuple[float, float, float] | None = None
++    confidence: float | None = None
++
++    def __post_init__(self):
++        if not isinstance(self.id, str) or not self.id.strip():
++            raise ValueError("An environment marker requires an id")
++        if self.position is not None and (
++            not isinstance(self.position, tuple)
++            or len(self.position) != 3
++            or not all(math.isfinite(v) for v in self.position)
++        ):
++            raise ValueError("Marker position must be a finite xyz tuple")
++        if self.confidence is not None and not 0 <= self.confidence <= 1:
++            raise ValueError("Marker confidence must be between zero and one")
++
++
++@dataclass(frozen=True)
++class EnvironmentObservation:
++    time: float
++    markers: tuple[EnvironmentMarker, ...] = ()
++    source: str = ""
++    frame_id: str = "map"
++    status: str = "ok"
++    origin: str = "unknown"
++
++    def __post_init__(self):
++        if not math.isfinite(self.time) or self.time < 0:
++            raise ValueError("Observation time must be finite and nonnegative")
++        if not isinstance(self.origin, str) or self.origin not in {
++            "sensor",
++            "simulator_truth",
++            "scenario",
++            "unknown",
++        }:
++            raise ValueError("Unsupported observation origin")
++        if not self.frame_id or not isinstance(self.markers, tuple):
++            raise ValueError(
++                "Observation requires a frame and an immutable marker tuple"
++            )
++        if not all(isinstance(marker, EnvironmentMarker) for marker in self.markers):
++            raise ValueError("Observation contains an invalid marker")
++        keys = [(type(marker), marker.id) for marker in self.markers]
++        if len(set(keys)) != len(keys):
++            raise ValueError(
++                "Observation contains duplicate marker ids of the same type"
++            )
++
++    def is_fresh(self, now, max_age):
++        return (
++            math.isfinite(now)
++            and math.isfinite(max_age)
++            and 0 <= now - self.time <= max_age
++        )
+diff --git a/avlite/c50_common/c58_road_observations.py b/avlite/c50_common/c58_road_observations.py
+new file mode 100644
+index 0000000..8455280
+--- /dev/null
++++ b/avlite/c50_common/c58_road_observations.py
+@@ -0,0 +1,38 @@
++"""Road observation types; acquisition and map association belong to producers."""
++
++from dataclasses import dataclass
++
++from .c57_environment_observations import EnvironmentMarker, ObservationCapability
++
++SIGNAL_OBSERVATIONS = ObservationCapability("ENVIRONMENT_SIGNAL_OBSERVATIONS")
++CROSSING_OBSERVATIONS = ObservationCapability("ENVIRONMENT_CROSSING_OBSERVATIONS")
++
++
++@dataclass(frozen=True, kw_only=True)
++class TrafficSignal(EnvironmentMarker):
++    state: str = "Unknown"
++    map_ref: str | None = None
++
++    def __post_init__(self):
++        super().__post_init__()
++        if self.state not in {"Red", "Yellow", "Green", "Off", "Unknown"}:
++            raise ValueError("Unsupported traffic signal state")
++        if self.map_ref is not None and (
++            not isinstance(self.map_ref, str) or not self.map_ref.strip()
++        ):
++            raise ValueError("Map reference must be a nonempty string or None")
++
++
++@dataclass(frozen=True, kw_only=True)
++class CrossingOccupancy(EnvironmentMarker):
++    occupied: bool | None = None
++    map_ref: str | None = None
++
++    def __post_init__(self):
++        super().__post_init__()
++        if self.occupied is not None and type(self.occupied) is not bool:
++            raise ValueError("Crossing occupancy must be true, false or unknown")
++        if self.map_ref is not None and (
++            not isinstance(self.map_ref, str) or not self.map_ref.strip()
++        ):
++            raise ValueError("Map reference must be a nonempty string or None")
+diff --git a/test/c50_common/test_environment_observations.py b/test/c50_common/test_environment_observations.py
+new file mode 100644
+index 0000000..c4d87fc
+--- /dev/null
++++ b/test/c50_common/test_environment_observations.py
+@@ -0,0 +1,55 @@
++"""Shared producer data remain transportable without importing a planning plugin."""
++
++import pickle
++from dataclasses import dataclass
++
++import pytest
++
++from avlite.c10_perception.c11_perception_model import PerceptionModel
++from avlite.c50_common.c51_capabilities import AnyOf, MayUse, satisfies_requirements
++from avlite.c50_common.c57_environment_observations import (
++    EnvironmentMarker,
++    EnvironmentObservation,
++    ObservationCapability,
++)
++from avlite.c50_common.c58_road_observations import SIGNAL_OBSERVATIONS, TrafficSignal
++
++
++@dataclass(frozen=True, kw_only=True)
++class DockMarker(EnvironmentMarker):
++    berth: str = "A"
++
++
++def test_external_marker_pickle_and_reset():
++    observation = EnvironmentObservation(
++        1.0,
++        (DockMarker(id="dock"), TrafficSignal(id="signal", state="Red")),
++        source="independent-producer",
++        origin="sensor",
++    )
++    pm = PerceptionModel(simulation_time=1.0, environment_observation=observation)
++    assert pickle.loads(pickle.dumps(pm)).environment_observation == observation
++    pm.reset()
++    assert pm.environment_observation is None
++    assert pm.simulation_time == 0.0
++
++
++def test_named_capabilities_support_requirement_groups():
++    external = ObservationCapability("ENVIRONMENT_SIGNAL_OBSERVATIONS")
++    unknown = ObservationCapability("EXTERNAL_DOCK_OBSERVATIONS")
++    assert satisfies_requirements({SIGNAL_OBSERVATIONS}, {external})
++    assert satisfies_requirements({AnyOf(SIGNAL_OBSERVATIONS, unknown)}, {external})
++    assert satisfies_requirements({MayUse(unknown)}, set())
++    assert not satisfies_requirements({SIGNAL_OBSERVATIONS}, {unknown})
++
++
++@pytest.mark.parametrize("now", [0.5, 1.6, float("nan"), float("inf")])
++def test_future_stale_and_invalid_time(now):
++    assert not EnvironmentObservation(1.0).is_fresh(now, 0.5)
++
++
++def test_unknown_signal_and_explicit_map_association():
++    signal = TrafficSignal(id="track-9")
++    assert signal.state == "Unknown" and signal.map_ref is None
++    with pytest.raises(ValueError):
++        TrafficSignal(id="track-9", state="blue")

@@ -7,6 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       PYTHONNOUSERSITE: "1"
+      PYTEST_DISABLE_PLUGIN_AUTOLOAD: "1"
       OPENBLAS_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
       MPLBACKEND: Agg
@@ -24,9 +25,16 @@ jobs:
         run: |
           ruff check .
           ruff format --check .
+          python tools/check_repository.py
           python -m pytest --rootdir=.. --import-mode=importlib -q tests
       - name: Repeated road and race handovers
         run: python tools/coordinator_demo.py --mode both --repeat 3 --output logs/coordinator.json
+      - name: Build and inspect the standalone archive
+        run: |
+          python tools/build_community_release.py "$RUNNER_TEMP/avlite-behavior-hdmap.zip"
+          python -m zipfile -e "$RUNNER_TEMP/avlite-behavior-hdmap.zip" "$RUNNER_TEMP/plugin-release"
+          python "$RUNNER_TEMP/plugin-release/avlite-behavior-hdmap/tools/check_repository.py"
+          python -m pytest --rootdir="$RUNNER_TEMP/plugin-release" --import-mode=importlib -q "$RUNNER_TEMP/plugin-release/avlite-behavior-hdmap/tests/test_repository_packaging.py"
       - name: Load generated profiles through AVLite
         run: |
           python tools/prepare_coordinator_profile.py --mode road --output /tmp/avlite-community-check/road.yaml
@@ -37,6 +45,30 @@ jobs:
         run: |
           python tools/run_scenarios.py suite data/scenarios/light-and-crossing.yaml data/scenarios/delayed-observations.yaml --seeds 0 --strategies road-rules road-tree --output logs/scenarios
           python tools/run_scenarios.py replay logs/scenarios/000-light-and-crossing-road-rules-seed0/manifest.json --output logs/scenario-replay
+      - name: STOP dwell and combined regulatory scenarios
+        run: |
+          python tools/run_scenarios.py suite data/scenarios/stops-light-and-crossing.yaml data/scenarios/stops-observation-faults.yaml --seeds 0 1 --output logs/stop-scenarios
+          python tools/run_scenarios.py replay logs/stop-scenarios/000-stops-light-and-crossing-road-rules-seed0/manifest.json --output logs/stop-replay
+      - name: Adaptive missions and physical parking skills
+        run: |
+          python tools/check_adaptive_missions.py --seeds 4 --regime correlated --output logs/adaptive-correlated
+          python tools/check_adaptive_missions.py --seeds 4 --regime independent --output logs/adaptive-independent
+          python tools/check_adaptive_parking.py --output logs/adaptive-parking
+      - name: Physical continuation study (manual workflow)
+        if: github.event_name == 'workflow_dispatch'
+        run: python tools/check_mission_recovery.py --episodes 8 --regime both --budgets 75 100 130 --extensions --output logs/physical-missions
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scenario-reports
+          path: |
+            logs/scenarios/
+            logs/stop-scenarios/
+            logs/adaptive-correlated/
+            logs/adaptive-independent/
+            logs/adaptive-parking/
+            logs/physical-missions/
+          retention-days: 7
       - name: Parking scenarios
         run: python tools/check_parking.py --output logs/parking
       - name: Drive-to-parking missions
@@ -46,4 +78,54 @@ jobs:
           for mode in perpendicular_forward perpendicular_reverse parallel; do
             python tools/diagnose_mission.py --profile "/tmp/avlite-community-check/mission-$mode.yaml" --json > "logs/diagnostic-$mode.json"
             python tools/check_mission_profile.py --profile "mission-$mode" --output "logs/mission-$mode.json"
+          done
+  proposed-core-api:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONNOUSERSITE: "1"
+      PYTEST_DISABLE_PLUGIN_AUTOLOAD: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MPLBACKEND: Agg
+      AVLITE_CONFIG_DIR: /tmp/avlite-core-proposal-check
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Apply local proposals to their exact upstream base
+        run: |
+          git clone https://github.com/AV-Lab/avlite.git "$RUNNER_TEMP/avlite-core-review"
+          git -C "$RUNNER_TEMP/avlite-core-review" checkout --detach 1df512a3718d78a4d737e07178a9db03cf5d4f05
+          for patch in "$GITHUB_WORKSPACE"/docs/proposals/upstream-review-20261126/0*.patch; do
+            git -C "$RUNNER_TEMP/avlite-core-review" apply --check "$patch"
+            git -C "$RUNNER_TEMP/avlite-core-review" apply "$patch"
+          done
+          python -m pip install -e "$RUNNER_TEMP/avlite-core-review"
+          python -m pip install -r requirements.txt pytest
+      - name: Core lifecycle and shared data contracts
+        working-directory: ${{ runner.temp }}/avlite-core-review
+        run: python -m pytest -o addopts='' -q test/c40_execution test/c50_common/test_environment_observations.py
+      - name: Plugin against the proposed core
+        run: python -m pytest --rootdir=.. --import-mode=importlib -q tests
+      - name: Ordinary executor profiles through the AVLite factory
+        run: |
+          for executor in SyncExecuter AsyncThreadedExecuter; do
+            for mode in road race; do
+              profile="$mode-$executor"
+              python tools/prepare_coordinator_profile.py --mode "$mode" --executor "$executor" --output "$AVLITE_CONFIG_DIR/$profile.yaml"
+              python tools/check_coordinator_profile.py --profile "$profile" --output "logs/$profile.json"
+            done
+          done
+      - name: Shared scenario boundary and replay
+        run: |
+          python tools/run_scenarios.py suite data/scenarios/light-and-crossing.yaml data/scenarios/delayed-observations.yaml --seeds 0 --output logs/proposed-core-scenarios
+          python tools/run_scenarios.py replay logs/proposed-core-scenarios/000-light-and-crossing-road-rules-seed0/manifest.json --output logs/proposed-core-replay
+      - name: Ordinary Sync parking missions through the factory
+        run: |
+          python tools/check_missions.py --executor SyncExecuter --output logs/sync-missions.json
+          python tools/prepare_mission_profiles.py --executor SyncExecuter --output-dir "$AVLITE_CONFIG_DIR"
+          for mode in perpendicular_forward perpendicular_reverse parallel; do
+            python tools/diagnose_mission.py --profile "$AVLITE_CONFIG_DIR/mission-$mode.yaml" --json > "logs/sync-diagnostic-$mode.json"
+            python tools/check_mission_profile.py --profile "mission-$mode" --output "logs/sync-factory-$mode.json"
           done

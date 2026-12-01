@@ -1,0 +1,86 @@
+{
+  "base_repository": "https://github.com/AV-Lab/avlite.git",
+  "base_commit": "1df512a3718d78a4d737e07178a9db03cf5d4f05",
+  "patches": {
+    "01-execution.patch": {
+      "sha256": "2371e495ac66fab85c53b9b57334c74c9ffcdc15db3a35865e0d5f661a7dadae",
+      "files": {
+        "avlite/c40_execution/c42_execution_strategy.py": {
+          "before": "a623ae8bc4245d2f65122a600f62faa1882c8a1cf78dd7eefac4951da334f8d6",
+          "after": "2b18f3ee09a8999f1e67577db425396e479610eb9fd3793880fcf5e8fd7bde7e"
+        },
+        "avlite/c40_execution/c44_sync_executer.py": {
+          "before": "c8ad9d3f041e238799d4abff5b1a5b386502af39332b25b79a8484270d78b5d0",
+          "after": "1b05dc3a240e15d66d2aa334aa2f47f1710ca03804f352d2a7f2de460fcc3f2f"
+        },
+        "avlite/c40_execution/c45_async_threaded_executer.py": {
+          "before": "6b7e6092c7ed6198d105450f512930469bbd914726c46317358b68dd1867919b",
+          "after": "30ba9a0b59f1389dd67218dc784f5c472f12c21aad6958b4a5116e14bec96a46"
+        },
+        "test/c40_execution/test_c42_sensor_snapshot.py": {
+          "before": "3e232ed31c1bdd08ba0af77a5e0885a87463e578030deb318498ba6263f6d2fe",
+          "after": "61444c5b4eb25ae5a9feec38be69ae3d560fdd91a8dfd78dc48415d215075f9f"
+        },
+        "test/c40_execution/test_c45_async_stop.py": {
+          "before": "964cdbd8bc100c30d7c1d66b5244adbaafade8262af3889324a31ef2aef11894",
+          "after": "daccd39eea5bf22cab67c3c7aab9d6d88ee9e13ef988d422c6f0805c64adca1e"
+        }
+      }
+    },
+    "02-environment.patch": {
+      "sha256": "bbb1615ed9d46491be14840801cad0a42e1bfece251702fb662489ed39650718",
+      "files": {
+        "avlite/c10_perception/c11_perception_model.py": {
+          "before": "0d7a8b85c70432f243cf4aef1a8fb54c7d850561ef479b1d439f3daefabc2409",
+          "after": "8a3b88dc7b3c3dc5ac768af248ebdb083d6b0b91c1ea40073afc9f7a1c1c3f2c"
+        },
+        "avlite/c50_common/c57_environment_observations.py": {
+          "before": null,
+          "after": "34dee6fbcf67cd315f056d8453cff260b754e388eff8d04d9d48a1d66c1f76fb"
+        },
+        "avlite/c50_common/c58_road_observations.py": {
+          "before": null,
+          "after": "66dc4b54903411bd2923f54393306f36f9bfe5ededf36affb2df30e9df70266f"
+        },
+        "test/c50_common/test_environment_observations.py": {
+          "before": null,
+          "after": "af990a56536558dec48962a5dc9be6f7de540a44c56eec9c2200febdc54faec2"
+        }
+      }
+    },
+    "03-scenario.patch": {
+      "sha256": "f343200d128ff07156a3ff7ed53d434ce42efcf95e3b57a326c0a873d74acded",
+      "files": {
+        "avlite/c40_execution/c48_scenario.py": {
+          "before": null,
+          "after": "8f250f120fa51ee5943a6fd99ceb62d034bda3d6ddd89aaf96fbb1bcb9eba30e"
+        },
+        "test/c40_execution/test_c48_scenario.py": {
+          "before": null,
+          "after": "eb9e33fc517b45936c95f867f4f6a252a0b088c9e82b8ae92b458b1d0f365f6b"
+        }
+      }
+    },
+    "04-task-lifecycle.patch": {
+      "sha256": "8809062ed8d4f2da543da07b26318f2877a29a221dc407918f4c4698be65f199",
+      "files": {
+        "avlite/c40_execution/c42_execution_strategy.py": {
+          "before": "2b18f3ee09a8999f1e67577db425396e479610eb9fd3793880fcf5e8fd7bde7e",
+          "after": "cc711b5bd2a466ccdd576c1e2954a92fce56d0379fdd3a2914ffc425c8bea712"
+        },
+        "avlite/c40_execution/c43_task_strategy.py": {
+          "before": "028941867d2eeda1ee68deda992f14cb50f5e4ca3a9e995a16dcb767fcc2e9a8",
+          "after": "9c7e1616676ecd4ca7f2d18926e24334e8128b4b59075dc42331dff9d0c2e20d"
+        },
+        "avlite/c40_execution/c44_sync_executer.py": {
+          "before": "1b05dc3a240e15d66d2aa334aa2f47f1710ca03804f352d2a7f2de460fcc3f2f",
+          "after": "4c475b2cbd350c14c355994c17c1c7dd88afb1c13e05bfddf47b17b963da43df"
+        },
+        "test/c40_execution/test_c44_task_lifecycle.py": {
+          "before": null,
+          "after": "8bc213218593dec8dc6cd91872ea719bcce52984e580bafe4d522ca7da77067e"
+        }
+      }
+    }
+  }
+}

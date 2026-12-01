@@ -63,14 +63,38 @@ class Criteria(Model):
     max_collisions: int = Field(default=0, ge=0)
     max_red_light_entries: int = Field(default=0, ge=0)
     max_occupied_crossing_entries: int = Field(default=0, ge=0)
+    max_stop_sign_violations: int = Field(default=0, ge=0)
     max_offroad_seconds: float = Field(default=0, ge=0)
     max_stopped_seconds: float = Field(default=25, ge=0)
+    max_acceleration_mps2: float | None = Field(default=None, ge=0)
+    max_deceleration_mps2: float | None = Field(default=None, ge=0)
+    max_abs_jerk_mps3: float | None = Field(default=None, ge=0)
+
+
+class StopRequirement(Model):
+    """Test contract, independent of the planner's own stop settings."""
+
+    id: str = Field(min_length=1)
+    hold_seconds: float = Field(default=1, gt=0, le=30)
+    max_speed: float = Field(default=0.1, ge=0, le=0.5)
+    approach_distance: float = Field(default=4, gt=0, le=10)
+
+
+class CarlaOptions(Model):
+    host: str = "127.0.0.1"
+    port: int = Field(default=2000, ge=1, le=65535)
+    timeout: float = Field(default=30, ge=1, le=120)
+    # Map generation is explicit because it changes the running server's world.
+    generate_opendrive: bool = False
+    ego_blueprint: str = "vehicle.audi.a2"
+    no_rendering: bool = True
 
 
 class ScenarioSpec(Model):
     version: Literal[1] = 1
     name: str = Field(min_length=1, pattern=r"^[A-Za-z0-9_-]+$")
     backend: str = "basicsim"
+    carla: CarlaOptions | None = None
     map: str = Field(min_length=1)
     route: str = Field(min_length=1)
     strategy: Literal["road-rules", "road-tree"] = "road-rules"
@@ -80,12 +104,17 @@ class ScenarioSpec(Model):
     cruise_speed: float = Field(default=3, gt=0, le=10)
     actors: list[Actor] = Field(default_factory=list)
     signals: list[Signal] = Field(default_factory=list)
+    stop_signs: list[StopRequirement] = Field(default_factory=list)
     faults: list[Fault] = Field(default_factory=list)
     criteria: Criteria = Field(default_factory=Criteria)
 
     @model_validator(mode="after")
     def consistency(self):
-        for values in (self.actors, self.signals):
+        if self.backend == "carla" and self.carla is None:
+            raise ValueError("CARLA scenarios require explicit carla options")
+        if self.backend != "carla" and self.carla is not None:
+            raise ValueError("carla options require backend: carla")
+        for values in (self.actors, self.signals, self.stop_signs):
             ids = [item.id for item in values]
             if len(ids) != len(set(ids)):
                 raise ValueError("Duplicate actor or signal IDs")

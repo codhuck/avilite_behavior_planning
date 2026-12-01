@@ -1,3 +1,4 @@
+# Reference settings; generate a profile for your installation (see README.md).
 c10_perception:
   c11_max_agents: 12
   c11_predict_delta_t: 0.1
@@ -163,7 +164,7 @@ c69_apps:
   c60_ros_distro: ''
   c60_selected_profile: hdmap-junctions
   c62_community_plugins:
-    avlite-behavior-hdmap: /home/iaroslav/avlite/avlite-behavior-hdmap
+    avlite-behavior-hdmap: avlite-behavior-hdmap
     avlite-bridge-carla: avlite-bridge-carla
   c62_default_plugins:
   - p60_headless_mode
@@ -183,7 +184,7 @@ plugins:
     max_lateral_acceleration: 0.5
     pedestrian_margin: 1.5
     observation_max_age: 0.3
-    telemetry_directory: /home/iaroslav/avlite/logs/hdmap
+    telemetry_directory: logs/hdmap
   avlite_bridge_carla:
     max_sensor_age: 0.5
     python_api: ''

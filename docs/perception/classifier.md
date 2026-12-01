@@ -42,7 +42,7 @@ and scaled by 1/255; outputs are Red, Yellow, Green and Unknown.
 The Autoware backend uses YOLO proposals and expects normalized 224×224 input
 with an 11-class probability output. Replacement weights must match the selected
 architecture and preprocessing. See the model metadata and
-[SENSOR_VALIDATION.md](../validation/perception.md) for provenance and measured errors.
+[perception validation](../validation/perception.md) for provenance and measured errors.
 Neither backend has been validated for deployment on a real vehicle.
 
 ## Custom classifier
@@ -86,8 +86,8 @@ python install.py --profile-output ~/.config/avlite/sensor-road-trained.yaml \
 Use the matching Town10 map and a separately installed CARLA server, Python API
 and bridge. The generator resolves plugin, route, survey and telemetry paths
 for this checkout and refuses to overwrite an existing profile. Generate a new
-profile after moving the checkout. The historical YAML files in `profiles/`
-contain development-machine paths.
+profile after moving the checkout. The YAML files in `profiles/` are [reference snapshots](../../profiles/README.md);
+generate a profile to resolve paths for your installation.
 
 ## Tests
 
@@ -99,5 +99,5 @@ dynamic ground-truth APIs and verified `PERCEPTION_STOP` on a black frame.
 
 The report is `logs/signal_package/validation_summary.json` in the development
 workspace. These are packaging and integration checks for that revision.
-Full-route results are in [SENSOR_VALIDATION.md](../validation/perception.md); current
+Full-route results are in [perception validation](../validation/perception.md); current
 community-package checks are in [testing.md](../testing.md).

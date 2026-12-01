@@ -5,11 +5,13 @@ import math
 from pathlib import Path
 
 import yaml
+from avlite.c40_execution.c44_sync_executer import SyncExecuter
 from avlite.c60_apps.c68_paths import DataPaths
 from shapely.geometry import LineString, Point, Polygon
 
 from ..settings import PluginSettingsSchema
 from .mission import ParkingMission
+from .mission_runtime import MISSION_HOOKS
 
 
 def _finite(values):
@@ -98,8 +100,12 @@ def diagnose_mission(profile_path):
                 raise ValueError("Start pose must be finite [x, y, yaw]")
         except (ValueError, TypeError) as exc:
             error("c40_start_pose", exc)
-    if execution.get("c40_executer_type") != "PlanningSyncExecuter":
-        error("c40_executer_type", "ParkingMissionTask requires PlanningSyncExecuter")
+    executor = execution.get("c40_executer_type")
+    if executor == "SyncExecuter":
+        if not MISSION_HOOKS <= getattr(SyncExecuter, "task_lifecycle_hooks", frozenset()):
+            error("c40_executer_type", "SyncExecuter needs the proposed task lifecycle API")
+    elif executor != "PlanningSyncExecuter":
+        error("c40_executer_type", "Select SyncExecuter with task hooks or PlanningSyncExecuter")
     tasks = execution.get("c40_execution_tasks", [])
     if not isinstance(tasks, list) or any(not isinstance(t, str) for t in tasks):
         error("c40_execution_tasks", "Expected a list of task names")

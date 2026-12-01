@@ -8,3 +8,11 @@ dist/
 .pytest_cache/
 logs/
 *.onnx
+.venv/
+venv/
+.mypy_cache/
+.coverage
+htmlcov/
+.env
+.env.*
+*.whl

@@ -219,7 +219,7 @@ def test_suite_pairs_identical_conditions_across_strategies(api, tmp_path):
 
 def test_unknown_backend_does_not_create_output(api, tmp_path):
     with pytest.raises(ValueError, match="Unsupported scenario backend"):
-        api.runner.run_scenario(short_spec(api, backend="carla"), tmp_path / "unsupported")
+        api.runner.run_scenario(short_spec(api, backend="not-a-backend"), tmp_path / "unsupported")
     assert not (tmp_path / "unsupported").exists()
 
 
@@ -240,3 +240,70 @@ def test_signal_change_inside_tick_is_evaluated_at_entry(api):
 def test_empty_suite_cannot_pass(api, tmp_path):
     with pytest.raises(ValueError, match="at least one"):
         api.runner.run_suite([], [0], ["road-rules"], tmp_path / "empty")
+
+
+class RecordedFixtureBackend:
+    """Contract fixture, not a second simulator or a driving validation."""
+
+    def __init__(self, spec):
+        self.spec = spec
+
+    def run(self, emit):
+        emit(dict(time=0.0, external=True))
+        return dict(passed=True, failures=[], metrics={}, scope="Protocol fixture only")
+
+
+class DifferentFixtureBackend(RecordedFixtureBackend):
+    pass
+
+
+def test_external_backend_run_replay_and_identity_guard(api, tmp_path):
+    spec = short_spec(api, backend="external-fixture")
+    original = tmp_path / "external"
+    result = api.runner.run_scenario(spec, original, backend_factory=RecordedFixtureBackend)
+    assert result["passed"]
+    assert "Protocol fixture only" in (original / "report.md").read_text()
+    repeated = api.runner.replay(
+        original / "manifest.json",
+        tmp_path / "repeated",
+        backend_factory=RecordedFixtureBackend,
+    )
+    assert repeated["replay_trace_matches"]
+    with pytest.raises(ValueError, match="backend differs"):
+        api.runner.replay(
+            original / "manifest.json",
+            tmp_path / "different",
+            backend_factory=DifferentFixtureBackend,
+        )
+    assert not (tmp_path / "different").exists()
+
+
+def test_external_backend_change_is_recorded_when_requested(api, tmp_path):
+    original = tmp_path / "original"
+    api.runner.run_scenario(short_spec(api), original, backend_factory=RecordedFixtureBackend)
+    repeated = tmp_path / "comparison"
+    result = api.runner.replay(
+        original / "manifest.json",
+        repeated,
+        allow_source_change=True,
+        backend_factory=DifferentFixtureBackend,
+    )
+    provenance = json.loads((repeated / "manifest.json").read_text())["replay_of"]
+    assert provenance["backend_changed"] is True
+    assert provenance["source_changed"] is False
+    assert result["replay_command"] is None
+
+
+def test_suite_passes_external_adapter_to_each_case(api, tmp_path):
+    result = api.runner.run_suite(
+        [ROOT / "data/scenarios/light-and-crossing.yaml"],
+        [0, 1],
+        ["road-rules", "road-tree"],
+        tmp_path / "suite",
+        backend_factory=RecordedFixtureBackend,
+    )
+    assert result["passed"] and result["total"] == 4
+    for run in result["runs"]:
+        assert run["scope"] == "Protocol fixture only"
+        trace = tmp_path / "suite" / run["directory"] / "trace.jsonl"
+        assert json.loads(trace.read_text()) == dict(time=0.0, external=True)

@@ -15,8 +15,10 @@ from avlite.c40_execution.c44_sync_executer import SyncExecuter
 from avlite.c40_execution.c46_basic_sim import BasicSim
 
 from .commands import DirectionalAckermannCommand
+from .mission_runtime import MISSION_HOOKS
 
 _STEP_SIGNATURE = inspect.signature(SyncExecuter.step)
+_CORE_TASK_HOOKS = getattr(SyncExecuter, "task_lifecycle_hooks", frozenset())
 
 
 class BehaviorPlanningPipeline(LocalPlanningPipeline):
@@ -65,6 +67,8 @@ class BehaviorPlanningPipeline(LocalPlanningPipeline):
 class PlanningSyncExecuter(SyncExecuter):
     """Provide startup events, simulation timestamps and fresh handover ticks."""
 
+    task_lifecycle_hooks = MISSION_HOOKS
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self._planning_start_sent = False
@@ -82,7 +86,7 @@ class PlanningSyncExecuter(SyncExecuter):
             self.invalidate_planning()
 
     def _replan_step(self, sensors):
-        if self.call_tasks:
+        if self.call_tasks and "before_replan" not in _CORE_TASK_HOOKS:
             for task in self.task_runner.tasks:
                 before_replan = getattr(task, "before_replan", None)
                 if callable(before_replan):
@@ -104,6 +108,15 @@ class PlanningSyncExecuter(SyncExecuter):
                     steer=getattr(previous, "steer", 0.0),
                     acceleration=-3.0,
                 )
+        if "filter_command" not in _CORE_TASK_HOOKS:
+            try:
+                for task in tuple(self.task_runner.tasks):
+                    callback = getattr(task, "filter_command", None)
+                    if callable(callback):
+                        self._last_cmd = callback(self, self._last_cmd, dt)
+            except Exception:
+                self.invalidate_planning()
+                raise
         return super()._simulate_step(dt)
 
     def invalidate_planning(self):
@@ -137,10 +150,11 @@ class PlanningSyncExecuter(SyncExecuter):
             else:
                 self.task_runner.notify(ExecutionStarted())
             self._planning_start_sent = True
-        for task in self.task_runner.tasks:
-            before_step = getattr(task, "before_step", None)
-            if callable(before_step):
-                before_step(self, tasks_enabled=kwargs["call_tasks"])
+        if "before_step" not in _CORE_TASK_HOOKS:
+            for task in self.task_runner.tasks:
+                before_step = getattr(task, "before_step", None)
+                if callable(before_step):
+                    before_step(self, tasks_enabled=kwargs["call_tasks"])
         # These overrides apply only to the next enabled stage, not subsequent
         # timing policy. Clear before super so an event during the tick persists.
         if self._fresh_planning:
@@ -157,10 +171,11 @@ class PlanningSyncExecuter(SyncExecuter):
         return super().step(**kwargs)
 
     def reset(self):
-        for task in self.task_runner.tasks:
-            prepare_reset = getattr(task, "prepare_reset", None)
-            if callable(prepare_reset):
-                prepare_reset(self)
+        if "prepare_reset" not in _CORE_TASK_HOOKS:
+            for task in self.task_runner.tasks:
+                prepare_reset = getattr(task, "prepare_reset", None)
+                if callable(prepare_reset):
+                    prepare_reset(self)
         super().reset()
         self._planning_start_sent = False
         self._fresh_planning = True

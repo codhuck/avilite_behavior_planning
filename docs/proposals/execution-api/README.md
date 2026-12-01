@@ -1,5 +1,8 @@
 # Execution API proposal
 
+**Historical local diff.** For the clean upstream 0.6.7 port, tested on 26 November,
+use [the new review bundle](../upstream-review-20261126/README.md).
+
 The planning task uses an executor-owned update boundary, startup events and
 explicit planning/perception invalidation. The attached diff contains the four
 local core-file changes needed to exercise this API with ordinary Sync and

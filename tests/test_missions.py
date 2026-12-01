@@ -1,6 +1,7 @@
 """Mission handovers, failure latches and the decision-status output."""
 
 import copy
+import importlib
 import importlib.util
 import json
 import math
@@ -13,6 +14,7 @@ import pytest
 import yaml
 from avlite.c10_perception.c11_perception_model import EgoState
 from avlite.c30_control.c31_control_model import ControlCommand
+from avlite.c40_execution.c44_sync_executer import SyncExecuter
 from avlite.c40_execution.c49_settings import ExecutionSettings
 from shapely.geometry import box
 
@@ -45,9 +47,12 @@ def profiles(runner, tmp_path):
             setattr(ExecutionSettings, key, value)
 
 
-@pytest.fixture
-def stack(runner, profiles):
-    ex, mission, status = runner.create_stack(profiles[0])
+@pytest.fixture(params=["compat", "sync"])
+def stack(runner, profiles, request):
+    executor = SyncExecuter if request.param == "sync" else runner.plugin.PlanningSyncExecuter
+    if request.param == "sync" and not getattr(executor, "task_lifecycle_hooks", None):
+        pytest.skip("Requires the proposed synchronous task lifecycle")
+    ex, mission, status = runner.create_stack(profiles[0], executor=executor)
     runner.plugin.PluginSettings.decision_status_file = ""
     try:
         yield ex, mission, status
@@ -69,8 +74,12 @@ def until(ex, mission, state, limit=1200):
 
 
 @pytest.mark.parametrize("mode", [0, 1, 2])
-def test_complete_drive_and_park(runner, profiles, mode):
-    result = runner.run(profiles[mode])
+@pytest.mark.parametrize("executor_name", ["compat", "sync"])
+def test_complete_drive_and_park(runner, profiles, mode, executor_name):
+    executor = SyncExecuter if executor_name == "sync" else runner.plugin.PlanningSyncExecuter
+    if executor_name == "sync" and not getattr(executor, "task_lifecycle_hooks", None):
+        pytest.skip("Requires the proposed synchronous task lifecycle")
+    result = runner.run(profiles[mode], executor=executor)
     assert result["passed"], result["reason"]
     assert result["approach_distance_m"] > 7
     transitions = [r["state"] for r in result["history"]]
@@ -124,15 +133,17 @@ def test_missing_mission_is_visible_and_stationary(stack, runner):
     assert mission.state == "BLOCKED" and ex.ego_state.velocity == 0
 
 
-def test_hold_overrides_old_command_even_without_control_tick(stack):
+def test_hold_overrides_old_command_even_without_control_tick(stack, runner):
     ex, _, _ = stack
-    ex.hold_motion("test", "operator_hold")
+    runtime = importlib.import_module(runner.plugin.__name__ + ".execution.mission_runtime")
+    runtime.hold_motion(ex, "test", "operator_hold")
     ex._last_cmd = ControlCommand(acceleration=10)
     ex.ego_state.velocity = 1
     ex._simulate_step(0.1)
     assert ex.ego_state.velocity < 1
-    ex.release_motion("test")
-    assert ex._last_cmd is None and ex._fresh_planning
+    runtime.release_motion(ex, "test")
+    assert ex._last_cmd is None
+    assert getattr(ex, "_fresh_planning", False) or getattr(ex, "_planning_invalidated", False)
 
 
 def test_pause_resume_preserves_mission_progress(stack):

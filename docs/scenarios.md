@@ -1,10 +1,13 @@
 # Reproducible road scenarios
 
+For CARLA, failure search/reduction and the offline viewer, see
+[Scenario lab](scenario-lab.md). The format below is shared by both backends.
+
 A scenario describes the inputs and acceptance criteria for a run. The runner
 resolves its parameters, creates a fresh AVLite stack, records the physical
 trace and evaluates it independently of the planner's reported state.
 
-The first adapter uses BasicSim, `PlanningSyncExecuter`,
+The BasicSim adapter uses `PlanningSyncExecuter`,
 `PlanningCoordinatorTask`, the selected behavior/path/velocity stages and
 `BehaviorStanleyController`. This is a headless AVLite run. It does not start
 another GUI, modify the active profile or require a CARLA server.
@@ -63,6 +66,8 @@ unknown parameter references and overlapping faults are rejected.
 - `map`, `route`: files relative to the scenario file. The route supplies reference
   geometry and speed, including its terminal braking profile. The runner does
   not silently add a goal stop to a route that requests nonzero terminal speed.
+- `backend`: `basicsim` by default, or `carla` with an explicit `carla` options
+  block. CARLA requires `generate_opendrive: true` on an idle dedicated server.
 - `dt`, `duration`: fixed simulation timestep and time budget in seconds. Duration
   must be a multiple of dt. The runner does not pace against wall-clock time.
 - `actors`: world x/y in metres, heading in radians, speed in m/s, body dimensions,
@@ -70,9 +75,15 @@ unknown parameter references and overlapping faults are rejected.
   before `start_time`, then move at constant velocity. They do not react to ego.
   Supply realistic dimensions for vehicles; the default 0.6 m body is pedestrian-sized.
 - `signals`: map signal IDs, initial states, and strictly ordered time/state changes.
+- `stop_signs`: one requirement per mapped STOP ID, with `hold_seconds` (default
+  1), `max_speed` (0.1 m/s) and `approach_distance` (4 m before the line).
+  These acceptance limits do not change planner settings.
 - `faults`: `dropout` or `delay`, with start/duration and delay latency in seconds.
 - `criteria`: completion, contact-episode limits, non-green signal entries,
-  occupied-crossing entries, total stopped time and off-road time.
+  occupied-crossing entries, STOP violations, total stopped time and off-road
+  time. Optional `max_acceleration_mps2`, `max_deceleration_mps2` and
+  `max_abs_jerk_mps3` limits enable comfort checks; omitted limits are diagnostics
+  only. See [regulatory scenarios](regulatory-scenarios.md).
 
 Parameters use `uniform: [minimum, maximum]` or `choice: [value, ...]`. A value
 such as `$pedestrian_speed` references one sampled parameter. Sampling uses a
@@ -119,7 +130,11 @@ Contact and crossing checks are discrete approximations, not continuous
 collision detection. Crosswalk occupancy here covers the whole crossing.
 Yellow, Off and Unknown count as non-green; this is not a jurisdiction-specific
 yellow-light policy. Total stopped time includes required waiting, so its limit
-must suit the scene. No STOP-sign dwell metric is implemented in this adapter.
+must suit the scene. STOP auditing measures continuous stationary intervals with
+the front bumper inside the configured approach zone and strictly before the
+line. Both reported speed and measured displacement must satisfy `max_speed`.
+The longest uninterrupted dwell is reported at each passage. Short intervals
+are not added together, and retreat out of the zone discards prior credit.
 
 Replay verifies the saved input and assets, then checks source/dependency
 fingerprints and the trace hash. Changed code is rejected by default. Use
@@ -135,14 +150,33 @@ layer delegates to an adapter with `run(emit)`; that adapter creates its runtime
 emits physical trace records and returns evaluation results. Backend selection
 is explicit in `scenarios/runner.py`. Unsupported backends fail before running.
 
+`ScenarioBackend` is a structural protocol: an adapter implements `run(emit)`.
+Construction validates the resolved case without starting workers. The adapter
+owns its runtime, clock, evaluation and cleanup, including exceptional exits.
+It emits JSON-compatible frames and returns `passed`, `failures`, `metrics`,
+and a `scope` description used in the report.
+
+Python callers can pass `backend_factory=YourAdapter` to `run_scenario`, `replay`
+or `run_suite`. The CLI supports BasicSim and the opt-in CARLA physics adapter. An external
+adapter must also be supplied when replaying; the runner never imports arbitrary
+code named in a manifest. The manifest records the adapter class and module file
+hash. Replay rejects a different implementation unless a source-change comparison
+was explicitly requested. External adapter dependencies are not automatically
+fingerprinted: adapters must document/pin them. A class-file hash is not a complete
+reproducibility guarantee. The external-adapter test uses a protocol fixture, not
+another simulator.
+
 The shipped BasicSim adapter deliberately supports one straight, constant-width
-driving lane, mapped traffic lights and crossings. It refuses multi-road maps,
-curved/tapered lanes and STOP signs rather than claiming to audit them correctly.
+driving lane, mapped traffic lights, crossings and explicitly specified STOP
+requirements. STOP signs must apply to that lane and lie within the forward route.
+It refuses multi-road maps and curved/tapered lanes rather than claiming to audit
+them correctly.
 Existing race and parking tools remain available separately; they have not been
 migrated into this format. Runs are serial because AVLite settings are process
 globals; the adapter restores them after success or failure.
 
-A CARLA adapter, reactive actors, broader road geometry, rendered sensor faults
-and automatic optimization toward difficult cases are subsequent extensions.
+The CARLA physics adapter is implemented; see [its scope](scenario-lab.md#carla).
+Reactive actors, broader road geometry, rendered sensor faults and automatic
+optimization toward difficult cases remain subsequent extensions.
 The shared-core interface remains a proposal. Nothing here changes AVLite core
 or claims that the maintainers have accepted a scenario API.

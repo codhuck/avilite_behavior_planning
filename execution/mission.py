@@ -6,11 +6,11 @@ import math
 from dataclasses import dataclass
 from pathlib import Path
 
-from avlite.c40_execution.c43_task_strategy import TaskStrategy
 from shapely.geometry import LineString, Point, Polygon
 
 from ..parking.planner import ParkingPlanner, ParkingType, angle_error
 from ..settings import PluginSettings
+from .mission_runtime import MotionHoldTask, hold_motion, release_motion, supports_missions
 from .parking_task import ParkingTask
 
 log = logging.getLogger(__name__)
@@ -61,10 +61,10 @@ class ParkingMission:
         return cls(approach, ParkingType(data["parking_type"]).value, tuple(spaces), **values)
 
 
-class ParkingMissionTask(TaskStrategy):
+class ParkingMissionTask(MotionHoldTask):
     """Approach, stop, select a free bay, park and hold. Never teleports the vehicle.
 
-    Requires PlanningSyncExecuter. The configured road planner owns the approach;
+    Requires synchronous task lifecycle hooks. The configured road planner owns the approach;
     this task only changes it after a continuous physical standstill. Timeouts
     latch a stop and require an explicit retry while execution is paused.
     """
@@ -90,6 +90,7 @@ class ParkingMissionTask(TaskStrategy):
         self._approach_planner = self._approach_controller = None
 
     def prepare_reset(self, ex):
+        super().prepare_reset(ex)
         if self._approach_planner is not None and self._world is ex.world:
             ex.local_planner = self._approach_planner
             ex.controller = self._approach_controller
@@ -114,7 +115,7 @@ class ParkingMissionTask(TaskStrategy):
         if self.state != "BLOCKED":
             self._retry_state = self.state
         self._transition(ex, "BLOCKED", reason)
-        ex.hold_motion(self, reason)
+        hold_motion(ex, self, reason)
 
     def _poses(self, ex):
         poses = (ex.pm.ego_vehicle, ex.world.get_ego_state())
@@ -154,7 +155,7 @@ class ParkingMissionTask(TaskStrategy):
             self._block(ex, "mission_task_disabled")
             return
         if self.state in {"BLOCKED", "CANCELLED", "COMPLETE"}:
-            ex.hold_motion(self, self.reason)
+            hold_motion(ex, self, self.reason)
             return
         try:
             if self.spec is None:
@@ -175,7 +176,7 @@ class ParkingMissionTask(TaskStrategy):
                 distance = math.hypot(ego.x - self.spec.approach[0], ego.y - self.spec.approach[1])
                 if distance <= max(0.3, ego.velocity**2 / 6.0 + 0.2):
                     self._transition(ex, "SETTLING", "braking_at_parking_approach")
-                    ex.hold_motion(self, self.reason)
+                    hold_motion(ex, self, self.reason)
             elif self.state == "PARKING":
                 self.parking.execute(ex)
                 self._sensor_hold(ex)
@@ -198,13 +199,13 @@ class ParkingMissionTask(TaskStrategy):
             return
         reason = view.reason(float(ex.elapsed_sim_time))
         if reason != "observed":
-            ex.hold_motion(self.parking, reason)
+            hold_motion(ex, self.parking, reason)
         else:
-            ex.release_motion(self.parking)
+            release_motion(ex, self.parking)
 
     def execute(self, ex, event=None):
-        if PluginSettings.mission_file and not callable(getattr(ex, "hold_motion", None)):
-            raise ValueError("ParkingMissionTask requires PlanningSyncExecuter")
+        if PluginSettings.mission_file and not supports_missions(ex):
+            raise ValueError("ParkingMissionTask requires synchronous task lifecycle hooks")
         if self.state in {"IDLE", "BLOCKED", "CANCELLED", "COMPLETE"}:
             return
         now = float(ex.elapsed_sim_time)
@@ -269,7 +270,7 @@ class ParkingMissionTask(TaskStrategy):
                     self._planner = ex.local_planner
                     self._progress_time = now
                     self._transition(ex, "PARKING", "parking_path_accepted")
-                    ex.release_motion(self)
+                    release_motion(ex, self)
                     return
                 observation = self.parking.observation(ex)
                 if self.parking.sensor_view is not None:
@@ -304,7 +305,7 @@ class ParkingMissionTask(TaskStrategy):
                         self._block(ex, "parking_completion_pose_mismatch")
                         return
                     self._transition(ex, "COMPLETE", "parked_in_selected_space")
-                    ex.hold_motion(self, self.reason)
+                    hold_motion(ex, self, self.reason)
                     return
                 if planner.state == "PARKING_CANCELLED":
                     self.cancel(ex)
@@ -323,7 +324,7 @@ class ParkingMissionTask(TaskStrategy):
             raise ValueError("Pause execution before cancelling the mission")
         self.parking.cancel_parking(ex)
         self._transition(ex, "CANCELLED", "mission_cancelled")
-        ex.hold_motion(self, self.reason)
+        hold_motion(ex, self, self.reason)
 
     def retry(self, ex):
         """Explicit paused retry; a changed stack or cancelled mission needs a reload."""
@@ -338,4 +339,4 @@ class ParkingMissionTask(TaskStrategy):
         target = "PARKING" if isinstance(ex.local_planner, ParkingPlanner) else self._retry_state
         self._transition(ex, target, "operator_retry")
         if target in {"APPROACH", "PARKING"}:
-            ex.release_motion(self)
+            release_motion(ex, self)

@@ -28,7 +28,7 @@ from ..perception.environment import (
     EnvironmentObservation,
     TrafficSignal,
 )
-from ..perception.regulatory import RegulatoryKind, extract_regulatory_features
+from ..perception.regulatory import RegulatoryKind, extract_regulatory_features, road_st_to_xy
 from ..planning.dispatcher import GlobalPlannerDispatcher
 from ..settings import PluginSettings
 from .evaluation import ScenarioAudit, footprint
@@ -68,6 +68,9 @@ class ScriptedScenarioPerception(PerceptionStrategy, abstract=True):
         super().__init__(pm)
         self.spec, self.crossings = spec, crossings
 
+    def sample(self, stamp):
+        return stamp, actor_states(self.spec, stamp)
+
     def perceive(self, perception_model=None, sensors=None):
         pm = self.perception_model if perception_model is None else perception_model
         now = float(pm.simulation_time)
@@ -78,7 +81,7 @@ class ScriptedScenarioPerception(PerceptionStrategy, abstract=True):
             )
             pm.agent_vehicles = []
             return pm
-        actors = actor_states(self.spec, stamp)
+        stamp, actors = self.sample(stamp)
         markers = [
             TrafficSignal(id="observed-" + key, map_ref=key, state=state)
             for key, state in signal_states(self.spec, stamp).items()
@@ -144,8 +147,31 @@ class BasicSimScenario:
         mapped_signals = {f.id for f in features if f.kind == RegulatoryKind.TRAFFIC_LIGHT}
         if mapped_signals != {s.id for s in spec.signals}:
             raise ValueError("Specify exactly the traffic-light IDs in the scenario map")
-        if any(f.kind == RegulatoryKind.STOP_SIGN for f in features):
-            raise ValueError("STOP-sign dwell auditing is not supported by this adapter yet")
+        stop_features = [f for f in features if f.kind == RegulatoryKind.STOP_SIGN]
+        if {f.id for f in stop_features} != {r.id for r in spec.stop_signs}:
+            raise ValueError("Specify exactly the STOP-sign IDs in the scenario map")
+        if stop_features:
+            lane_id = int(driving[0].id)
+            reference = self.map.roads[0].center_line
+            direction = (reference[:, -1] - reference[:, 0]) * (-1 if lane_id > 0 else 1)
+            if np.dot(np.asarray(path[-1]) - path[0], direction) <= 0:
+                raise ValueError("STOP audit requires a route following the driving lane direction")
+            for feature in stop_features:
+                if (
+                    feature.orientation not in ("none", "-" if lane_id > 0 else "+")
+                    or feature.lane_validity
+                    and not any(a <= lane_id <= b for a, b in feature.lane_validity)
+                ):
+                    raise ValueError("STOP signs must apply to the scenario's driving lane")
+        self.stops = {}
+        for feature in stop_features:
+            xy = (feature.x, feature.y)
+            if feature.stop_line_s is not None:
+                xy = road_st_to_xy(self.map.roads[0], feature.stop_line_s, 0)
+            position = self.line.project(Point(xy))
+            if not 0 < position < self.line.length:
+                raise ValueError("STOP lines must lie within the scenario route")
+            self.stops[feature.id] = position
         # Lane width is the parser's constant-width approximation; no claim for
         # exact OpenDRIVE tapered boundaries. Generated fixtures have fixed widths.
         self.drivable = unary_union(
@@ -164,83 +190,107 @@ class BasicSimScenario:
             if f.id == s.id and f.kind == RegulatoryKind.TRAFFIC_LIGHT
         }
 
+    @contextmanager
+    def create_world(self, pm):
+        yield PlanningBasicSim(
+            pm.ego_vehicle,
+            pm=pm,
+            map=self.map,
+            setting=ExecutionSettingsSchema(c46_npc_control=False),
+        )
+
+    def create_perception(self, pm, world):
+        return ScriptedScenarioPerception(pm, self.spec, self.crossings)
+
+    def truth(self, world, now):
+        return actor_states(self.spec, now)
+
+    def runtime_info(self, world):
+        return dict(
+            scope="AVLite BasicSim; scripted observations and actor motion; no sensor accuracy claim",
+            replay_mode="exact",
+        )
+
     def run(self, emit):
         with isolated_settings(self.spec):
             x, y = self.route.path[0]
             heading = math.atan2(self.route.path[1][1] - y, self.route.path[1][0] - x)
             pm = PerceptionModel(map=self.map, ego_vehicle=EgoState(x=x, y=y, theta=heading))
             coordinator = PlanningCoordinatorTask(initial_strategy=self.spec.strategy)
-            world = PlanningBasicSim(
-                pm.ego_vehicle,
-                pm=pm,
-                map=self.map,
-                setting=ExecutionSettingsSchema(c46_npc_control=False),
-            )
-            ex = PlanningSyncExecuter(
-                pm,
-                perception=ScriptedScenarioPerception(pm, self.spec, self.crossings),
-                world=world,
-                global_planner=GlobalPlannerDispatcher(self.map),
-                local_planner=ReferencePathPlanner(self.route, pm),
-                controller=BehaviorStanleyController(),
-                tasks=[coordinator],
-            )
-            audit = ScenarioAudit(self.spec, self.line, self.crossings, self.lights, self.drivable)
-            try:
-                ex.task_runner.notify(ExecutionStarted())
-                if (
-                    coordinator.last_result is None
-                    or coordinator.last_result["status"] != "selected"
-                ):
-                    raise RuntimeError(f"Scenario planning setup failed: {coordinator.last_result}")
-                for tick in range(round(self.spec.duration / self.spec.dt) + 1):
-                    now = tick * self.spec.dt
-                    ego = world.get_ego_state()
-                    local = ex.local_planner.get_local_plan()
-                    frame = dict(
-                        time=now,
-                        ego=dict(
-                            x=float(ego.x),
-                            y=float(ego.y),
-                            heading=float(ego.theta),
-                            speed=float(ego.velocity),
-                            length=float(ego.length),
-                            width=float(ego.width),
-                        ),
-                        actors=actor_states(self.spec, now),
-                        signals=signal_states(self.spec, now),
-                        behavior=getattr(local, "behavior_state", "INITIAL"),
-                        reason=getattr(local, "behavior_reason", "initial"),
-                        observation_origin=getattr(
-                            getattr(pm, "environment_observation", None), "origin", None
-                        ),
-                        observation_status=getattr(
-                            getattr(pm, "environment_observation", None), "status", None
-                        ),
-                        observation_time=getattr(
-                            getattr(pm, "environment_observation", None), "time", None
-                        ),
-                    )
-                    audit.update(frame)
-                    emit(frame)
-                    if audit.metrics["completed"] or tick == round(
-                        self.spec.duration / self.spec.dt
-                    ):
-                        break
-                    ex.step(
-                        sim_dt=self.spec.dt,
-                        perception_dt=self.spec.dt,
-                        replan_dt=self.spec.dt,
-                        control_dt=self.spec.dt,
-                        pace_perception=False,
-                        pace_replan=False,
-                        pace_control=False,
-                    )
-                return dict(
-                    **audit.result(),
-                    sim_seconds=now,
-                    selection=coordinator.last_result,
-                    scope="AVLite BasicSim; scripted observations and actor motion; no sensor accuracy claim",
+            with self.create_world(pm) as world:
+                ex = PlanningSyncExecuter(
+                    pm,
+                    perception=self.create_perception(pm, world),
+                    world=world,
+                    global_planner=GlobalPlannerDispatcher(self.map),
+                    local_planner=ReferencePathPlanner(self.route, pm),
+                    controller=BehaviorStanleyController(),
+                    tasks=[coordinator],
                 )
-            finally:
-                ex.stop()
+                audit = ScenarioAudit(
+                    self.spec, self.line, self.crossings, self.lights, self.drivable, self.stops
+                )
+                try:
+                    ex.task_runner.notify(ExecutionStarted())
+                    if (
+                        coordinator.last_result is None
+                        or coordinator.last_result["status"] != "selected"
+                    ):
+                        raise RuntimeError(
+                            f"Scenario planning setup failed: {coordinator.last_result}"
+                        )
+                    for tick in range(round(self.spec.duration / self.spec.dt) + 1):
+                        now = tick * self.spec.dt
+                        ego = world.get_ego_state()
+                        local = ex.local_planner.get_local_plan()
+                        frame = dict(
+                            time=now,
+                            ego=dict(
+                                x=float(ego.x),
+                                y=float(ego.y),
+                                heading=float(ego.theta),
+                                speed=float(ego.velocity),
+                                length=float(ego.length),
+                                width=float(ego.width),
+                            ),
+                            actors=self.truth(world, now),
+                            signals=signal_states(self.spec, now),
+                            behavior=getattr(local, "behavior_state", "INITIAL"),
+                            reason=getattr(local, "behavior_reason", "initial"),
+                            observation_origin=getattr(
+                                getattr(pm, "environment_observation", None), "origin", None
+                            ),
+                            observation_status=getattr(
+                                getattr(pm, "environment_observation", None), "status", None
+                            ),
+                            observation_time=getattr(
+                                getattr(pm, "environment_observation", None), "time", None
+                            ),
+                        )
+                        audit.update(frame)
+                        emit(frame)
+                        if audit.metrics["completed"] or tick == round(
+                            self.spec.duration / self.spec.dt
+                        ):
+                            break
+                        ex.step(
+                            sim_dt=self.spec.dt,
+                            perception_dt=self.spec.dt,
+                            replan_dt=self.spec.dt,
+                            control_dt=self.spec.dt,
+                            pace_perception=False,
+                            pace_replan=False,
+                            pace_control=False,
+                        )
+                    return dict(
+                        **audit.result(),
+                        stop_lines=[
+                            dict(id=identifier, xy=list(self.line.interpolate(s).coords[0]))
+                            for identifier, s in self.stops.items()
+                        ],
+                        sim_seconds=now,
+                        selection=coordinator.last_result,
+                        **self.runtime_info(world),
+                    )
+                finally:
+                    ex.stop()

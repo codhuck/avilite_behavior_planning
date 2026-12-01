@@ -1,0 +1,62 @@
+--- /dev/null
++++ b/avlite/c40_execution/c48_scenario.py
+@@ -0,0 +1,16 @@
++"""Scenario adapter boundary, independent of a simulator and domain schema."""
++
++from collections.abc import Callable
++from typing import Protocol
++
++
++class ScenarioBackend(Protocol):
++    """One resolved case per instance; construction validates without side effects.
++
++    run emits JSON-compatible frames and returns passed, failures and metrics.
++    The adapter owns its clock, evaluator and cleanup, including on exceptions.
++    Physical truth and planner observations must remain separate channels.
++    Road, drone or other domain schemas and criteria belong to adapters.
++    """
++
++    def run(self, emit: Callable[[dict], None]) -> dict: ...
+--- /dev/null
++++ b/test/c40_execution/test_c48_scenario.py
+@@ -0,0 +1,40 @@
++"""A core-only producer can implement the scenario boundary without a plugin."""
++
++import json
++
++import pytest
++from avlite.c40_execution.c48_scenario import ScenarioBackend
++
++
++class DockScenario(ScenarioBackend):
++    def __init__(self):
++        self.active = False
++
++    def run(self, emit):
++        self.active = True
++        try:
++            emit({"time": 0.0, "depth_m": 4.0})
++            emit({"time": 0.1, "depth_m": 4.1})
++            return {"passed": True, "failures": [], "metrics": {"depth_m": 4.1}}
++        finally:
++            self.active = False
++
++
++def test_domain_specific_data_needs_no_road_or_simulator_type():
++    scenario = DockScenario()
++    frames = []
++    result = scenario.run(frames.append)
++    assert result["passed"]
++    assert json.loads(json.dumps(frames))[-1]["depth_m"] == 4.1
++    assert not scenario.active
++
++
++def test_adapter_owns_cleanup_when_trace_sink_fails():
++    scenario = DockScenario()
++
++    def failed_sink(frame):
++        raise OSError("trace disk full")
++
++    with pytest.raises(OSError, match="trace disk full"):
++        scenario.run(failed_sink)
++    assert not scenario.active
