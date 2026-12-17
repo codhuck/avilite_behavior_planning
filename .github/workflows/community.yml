@@ -26,7 +26,7 @@ jobs:
           ruff check .
           ruff format --check .
           python tools/check_repository.py
-          python -m pytest --rootdir=.. --import-mode=importlib -q tests
+          python -m pytest --rootdir=.. --import-mode=importlib --tb=short -q tests
       - name: Repeated road and race handovers
         run: python tools/coordinator_demo.py --mode both --repeat 3 --output logs/coordinator.json
       - name: Build and inspect the standalone archive
@@ -35,6 +35,12 @@ jobs:
           python -m zipfile -e "$RUNNER_TEMP/avlite-behavior-hdmap.zip" "$RUNNER_TEMP/plugin-release"
           python "$RUNNER_TEMP/plugin-release/avlite-behavior-hdmap/tools/check_repository.py"
           python -m pytest --rootdir="$RUNNER_TEMP/plugin-release" --import-mode=importlib -q "$RUNNER_TEMP/plugin-release/avlite-behavior-hdmap/tests/test_repository_packaging.py"
+      - name: Run the BasicSim review from the extracted ZIP
+        run: |
+          python tools/build_community_release.py --review "$RUNNER_TEMP/review.zip"
+          python -m zipfile -e "$RUNNER_TEMP/review.zip" "$RUNNER_TEMP/review"
+          cd "$RUNNER_TEMP/review/avlite-behavior-hdmap"
+          python tools/review.py
       - name: Load generated profiles through AVLite
         run: |
           python tools/prepare_coordinator_profile.py --mode road --output /tmp/avlite-community-check/road.yaml
@@ -107,7 +113,7 @@ jobs:
         working-directory: ${{ runner.temp }}/avlite-core-review
         run: python -m pytest -o addopts='' -q test/c40_execution test/c50_common/test_environment_observations.py
       - name: Plugin against the proposed core
-        run: python -m pytest --rootdir=.. --import-mode=importlib -q tests
+        run: python -m pytest --rootdir=.. --import-mode=importlib --tb=short -q tests
       - name: Ordinary executor profiles through the AVLite factory
         run: |
           for executor in SyncExecuter AsyncThreadedExecuter; do

@@ -211,6 +211,21 @@ class BasicSimScenario:
             replay_mode="exact",
         )
 
+    def create_controller(self):
+        return BehaviorStanleyController()
+
+    def frame_info(self, world, pm):
+        return {}
+
+    def execution_route(self):
+        return self.route
+
+    def create_tasks(self, pm, coordinator):
+        return []
+
+    def update_audit(self, audit, executer):
+        pass
+
     def run(self, emit):
         with isolated_settings(self.spec):
             x, y = self.route.path[0]
@@ -223,9 +238,9 @@ class BasicSimScenario:
                     perception=self.create_perception(pm, world),
                     world=world,
                     global_planner=GlobalPlannerDispatcher(self.map),
-                    local_planner=ReferencePathPlanner(self.route, pm),
-                    controller=BehaviorStanleyController(),
-                    tasks=[coordinator],
+                    local_planner=ReferencePathPlanner(self.execution_route(), pm),
+                    controller=self.create_controller(),
+                    tasks=[coordinator, *self.create_tasks(pm, coordinator)],
                 )
                 audit = ScenarioAudit(
                     self.spec, self.line, self.crossings, self.lights, self.drivable, self.stops
@@ -241,6 +256,7 @@ class BasicSimScenario:
                         )
                     for tick in range(round(self.spec.duration / self.spec.dt) + 1):
                         now = tick * self.spec.dt
+                        self.update_audit(audit, ex)
                         ego = world.get_ego_state()
                         local = ex.local_planner.get_local_plan()
                         frame = dict(
@@ -266,11 +282,14 @@ class BasicSimScenario:
                             observation_time=getattr(
                                 getattr(pm, "environment_observation", None), "time", None
                             ),
+                            **self.frame_info(world, pm),
                         )
                         audit.update(frame)
                         emit(frame)
-                        if audit.metrics["completed"] or tick == round(
-                            self.spec.duration / self.spec.dt
+                        if (
+                            frame.get("mission_blocked")
+                            or audit.metrics["completed"]
+                            or tick == round(self.spec.duration / self.spec.dt)
                         ):
                             break
                         ex.step(

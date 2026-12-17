@@ -1,0 +1,74 @@
+[
+  {
+    "k": 1,
+    "seed": 101,
+    "validation_log_likelihood": -4.696262098684173,
+    "training_final_log_likelihood": -9655.936936230022
+  },
+  {
+    "k": 1,
+    "seed": 102,
+    "validation_log_likelihood": -4.696262098684173,
+    "training_final_log_likelihood": -9655.936936230022
+  },
+  {
+    "k": 1,
+    "seed": 103,
+    "validation_log_likelihood": -4.696262098684173,
+    "training_final_log_likelihood": -9655.936936230022
+  },
+  {
+    "k": 2,
+    "seed": 101,
+    "validation_log_likelihood": -3.549960560172206,
+    "training_final_log_likelihood": -7340.3899729279765
+  },
+  {
+    "k": 2,
+    "seed": 102,
+    "validation_log_likelihood": -4.002820675865328,
+    "training_final_log_likelihood": -8261.096247550455
+  },
+  {
+    "k": 2,
+    "seed": 103,
+    "validation_log_likelihood": -4.002820675865328,
+    "training_final_log_likelihood": -8261.096247550455
+  },
+  {
+    "k": 4,
+    "seed": 101,
+    "validation_log_likelihood": -2.432683869020993,
+    "training_final_log_likelihood": -5080.960357901959
+  },
+  {
+    "k": 4,
+    "seed": 102,
+    "validation_log_likelihood": -2.4326838690209933,
+    "training_final_log_likelihood": -5080.96035790196
+  },
+  {
+    "k": 4,
+    "seed": 103,
+    "validation_log_likelihood": -2.4326838690209933,
+    "training_final_log_likelihood": -5080.96035790196
+  },
+  {
+    "k": 6,
+    "seed": 101,
+    "validation_log_likelihood": -2.43820655139037,
+    "training_final_log_likelihood": -5075.717735585111
+  },
+  {
+    "k": 6,
+    "seed": 102,
+    "validation_log_likelihood": -2.4366639280380227,
+    "training_final_log_likelihood": -5076.88196122183
+  },
+  {
+    "k": 6,
+    "seed": 103,
+    "validation_log_likelihood": -2.4367910693284722,
+    "training_final_log_likelihood": -5076.708936718478
+  }
+]

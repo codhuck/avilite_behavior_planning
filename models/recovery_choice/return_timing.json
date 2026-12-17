@@ -1,0 +1,31 @@
+{
+  "features": [
+    "bias",
+    "return_speed",
+    "slow_return",
+    "initial_speed",
+    "lead_speed",
+    "lead_gap",
+    "remaining_distance",
+    "start_time",
+    "initial_acceleration"
+  ],
+  "weights": [
+    8.634687922054875,
+    0.1829264665603148,
+    -0.009953685261069755,
+    -0.05709220344304157,
+    0.16757980349056179,
+    0.1524357716787385,
+    -0.14387537960875693,
+    -0.23219636316610034,
+    -0.02897678153298954
+  ],
+  "radius": 1.8435290772447837,
+  "constant_s": 1.350000000000001,
+  "total": 444,
+  "eligible": 351,
+  "training": 274,
+  "calibration": 77,
+  "unique_seeds": 200
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "model": "ar-71.npz",
+    "sha256": "dacee01b0761dc7514a0d36da08cc5ccdd819beb7db028f06e31ee2e234064b0",
+    "logit_max_error": 1.9073486328125e-06,
+    "scope_max_error": 2.86102294921875e-06
+  },
+  {
+    "model": "ar-72.npz",
+    "sha256": "0eaa39e1bc31c530c4218f6a35ec9fe285ca97922b31e0989ee787bbd8bfd39e",
+    "logit_max_error": 1.6689300537109375e-06,
+    "scope_max_error": 1.9073486328125e-06
+  },
+  {
+    "model": "ar-73.npz",
+    "sha256": "0e358ab36828777a0dc9d4397b46eda6eb2bb117933b736c1d8adb012bfda55c",
+    "logit_max_error": 1.430511474609375e-06,
+    "scope_max_error": 3.814697265625e-06
+  },
+  {
+    "model": "diffusion-71.npz",
+    "sha256": "04239ef848b32fa6ce2f80dc8dc5bc68948c9d398465a93aca7c5af06d0c3553",
+    "logit_max_error": 9.5367431640625e-07,
+    "scope_max_error": 2.86102294921875e-06
+  },
+  {
+    "model": "diffusion-72.npz",
+    "sha256": "49bf73b46e6235e3f7bf3a62c1eba4259869a2a584a3787426fe435ec32226b2",
+    "logit_max_error": 1.9073486328125e-06,
+    "scope_max_error": 2.384185791015625e-06
+  },
+  {
+    "model": "diffusion-73.npz",
+    "sha256": "95df42c9d62a4c72aa0e47d81620c2d58d2d4d6fff8e17ce5837b4bcfdea0fe6",
+    "logit_max_error": 1.1920928955078125e-06,
+    "scope_max_error": 2.86102294921875e-06
+  }
+]

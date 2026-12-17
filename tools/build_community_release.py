@@ -24,6 +24,7 @@ if not __name__.startswith("avlite.plugins."):
         "pyproject.toml",
         "requirements.txt",
         "requirements-sensors.txt",
+        "requirements-diffusion.txt",
         "settings.py",
     }
     SOURCE_DIRECTORIES = {
@@ -42,6 +43,66 @@ if not __name__.startswith("avlite.plugins."):
         "scenarios",
         "tests",
         "tools",
+    }
+    # Only the runtime packages, fixtures and entry points used in BasicSim.
+    # In particular no recordings, vehicle launchers or experiment reports.
+    REVIEW_PACKAGES = {
+        "avlite_signal_perception",
+        "execution",
+        "missions",
+        "parking",
+        "perception",
+        "planning",
+    }
+    REVIEW_FILES = {
+        "__init__.py",
+        "settings.py",
+        "avlite-behavior-hdmap.yaml",
+        "LICENSE",
+        "pyproject.toml",
+        "requirements.txt",
+        "docs/review.md",
+        "data/coordinator_road.json",
+        "data/coordinator_road.xodr",
+        "data/yas_marina_dispatcher.json",
+        "data/scenarios/stops-light-and-crossing.yaml",
+        "data/scenarios/urban-route.json",
+        "data/scenarios/urban-stops.xodr",
+        "scenarios/report.html",
+        *(
+            f"scenarios/{name}.py"
+            for name in (
+                "__init__",
+                "backend",
+                "basicsim",
+                "campaign",
+                "carla",
+                "evaluation",
+                "report",
+                "rule_behavior",
+                "runner",
+                "schema",
+                "stops",
+                "timeline",
+            )
+        ),
+        *(
+            f"tools/{name}.py"
+            for name in (
+                "_bootstrap",
+                "_review_gui",
+                "_sources",
+                "check_mission_profile",
+                "check_missions",
+                "check_rule_behavior",
+                "coordinator_demo",
+                "prepare_coordinator_profile",
+                "prepare_mission_profiles",
+                "prepare_parking_profiles",
+                "review",
+                "run_scenarios",
+            )
+        ),
     }
     EXCLUDED = {
         ".git",
@@ -86,15 +147,27 @@ if not __name__.startswith("avlite.plugins."):
                 files.append(path)
         return files
 
-    def build(output: Path, *, root: Path = ROOT) -> dict[str, str | int]:
+    def review_sources(files: dict[str, Path]) -> dict[str, Path]:
+        missing = REVIEW_FILES.difference(files)
+        if missing:
+            raise FileNotFoundError(", ".join(sorted(missing)))
+        selected = {}
+        for name, path in files.items():
+            package = name.split("/", 1)[0]
+            if name in REVIEW_FILES or (package in REVIEW_PACKAGES and path.suffix == ".py"):
+                selected["README.md" if name == "docs/review.md" else name] = path
+        return selected
+
+    def build(output: Path, *, root: Path = ROOT, review: bool = False) -> dict[str, str | int]:
         root = Path(root).resolve()
         output = Path(output).expanduser().resolve()
         if output.is_relative_to(root):
             raise ValueError("Write releases outside the source plugin directory")
-        files = source_files(root)
+        files = {path.relative_to(root).as_posix(): path for path in source_files(root)}
+        if review:
+            files = review_sources(files)
         manifest = {
-            p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
-            for p in files
+            name: hashlib.sha256(path.read_bytes()).hexdigest() for name, path in files.items()
         }
         for required in (
             "__init__.py",
@@ -107,9 +180,9 @@ if not __name__.startswith("avlite.plugins."):
                 raise FileNotFoundError(required)
         output.parent.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(output, "x", zipfile.ZIP_DEFLATED) as archive:
-            for path in files:
+            for name, path in files.items():
                 # Stable timestamps and permissions make identical source reproducible.
-                info = zipfile.ZipInfo("avlite-behavior-hdmap/" + path.relative_to(root).as_posix())
+                info = zipfile.ZipInfo("avlite-behavior-hdmap/" + name)
                 info.compress_type = zipfile.ZIP_DEFLATED
                 info.external_attr = 0o100644 << 16
                 archive.writestr(info, path.read_bytes())
@@ -135,4 +208,8 @@ if not __name__.startswith("avlite.plugins."):
     if __name__ == "__main__":
         parser = argparse.ArgumentParser(description=__doc__)
         parser.add_argument("output", type=Path)
-        print(json.dumps(build(parser.parse_args().output), indent=2))
+        parser.add_argument(
+            "--review", action="store_true", help="Build the BasicSim review package"
+        )
+        args = parser.parse_args()
+        print(json.dumps(build(args.output, review=args.review), indent=2))

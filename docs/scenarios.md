@@ -3,6 +3,10 @@
 For CARLA, failure search/reduction and the offline viewer, see
 [Scenario lab](scenario-lab.md). The format below is shared by both backends.
 
+For curved Town10 routes, crossing groups, junction traffic and blocked lanes,
+see [Town10 urban scenarios](urban-town.md). Those separate adapters use native
+AVLite BasicSim or packaged-map CARLA physics, with simulator-state observations.
+
 A scenario describes the inputs and acceptance criteria for a run. The runner
 resolves its parameters, creates a fresh AVLite stack, records the physical
 trace and evaluates it independently of the planner's reported state.

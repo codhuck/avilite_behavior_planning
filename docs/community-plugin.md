@@ -70,7 +70,84 @@ The custom parking and planner-selection dialogs require the development GUI.
 On stock AVLite, use plugin settings or the task API. CARLA sensor and parking
 experiments also require the bridge interfaces described in their setup guides.
 
+Use `python tools/review.py --gui parallel` for the surveyed approach. AVLite
+0.6.7 creates its global plot even when hidden and only recognizes built-in
+global planner names. The review launcher omits that pane for the plugin's
+road and surveyed planners in the child process. The local XY plot stays
+available. The race example uses the standard visualizer unchanged.
+
+For a persistent race profile, run the following in a source checkout.
+
+```bash
+python tools/prepare_coordinator_profile.py --mode race \
+  --output ~/.config/avlite/community-race.yaml
+python -m avlite
+```
+
+Select **community-race**, click **Reload Stack**, then **Start**.
+If you set `AVLITE_CONFIG_DIR`, write the profile there instead.
+The generator refuses to replace an existing profile.
+
+The [recommended profile](../avlite-behavior-hdmap.yaml) uses AVLite's bundled Yas
+Marina map and limits reference speed to 3 m/s. The following excerpt shows the
+plugin registration and execution adapters:
+
+```yaml
+c69_apps:
+  c62_community_plugins:
+    avlite-behavior-hdmap: avlite-behavior-hdmap
+c40_execution:
+  c40_bridge: PlanningBasicSim
+  c40_executer_type: PlanningSyncExecuter
+  c40_local_planner: BehaviorPlanningPipeline
+  c40_controller: BehaviorStanleyController
+  c40_execution_tasks: [PlanningCoordinatorTask, RaceTrafficTask]
+plugins:
+  avlite_behavior_hdmap:
+    coordinator_initial_strategy: race
+    cruise_speed_limit: 3.0
+```
+
+The name sentinel resolves under AVLite's managed plugin directory. For another
+checkout location, use its path or generate a profile as shown above.
+
+`coordinator_initial_strategy` selects the planning configuration:
+
+| Value | Behavior |
+| --- | --- |
+| `auto` | `road-tree` on an HD map; `race` on a race map |
+| `road-rules` | Road rules implemented as a state machine |
+| `road-tree` | The same road rules composed as a reactive behavior tree |
+| `race` | Following, passing and returning to the reference path |
+
+Change startup settings with execution stopped, then reload the stack. Mission
+tasks can also request a stopped handover through `PlanningCoordinatorTask`.
+See [task coordination](./task-coordination.md) for the API and
+[executor compatibility](./executor-compatibility.md) for ordinary sync and
+paused threaded execution on the local development core.
+Parking missions also support ordinary Sync with the proposed task lifecycle
+patch; stock AVLite 0.6.7 continues to use the compatibility adapter.
+
+Sensor results use an optional [environment observation contract](./environment-observations.md).
+Road planners check for signal/crossing capabilities; generic object detection
+alone is insufficient. The shared-core interface remains a proposal.
+
 ## Packaging
+
+For a colleague reviewing the [BasicSim examples](review.md), build the
+smaller archive and test it from a separate directory.
+
+```bash
+python tools/build_community_release.py --review ../avlite-review.zip
+python -m zipfile -e ../avlite-review.zip ../avlite-review
+(cd ../avlite-review/avlite-behavior-hdmap && python tools/review.py)
+```
+
+The archive uses the review guide as its README. It includes runtime source,
+example data and the tools for these checks. It excludes the vehicle observer,
+recordings, research reports, training sets and model weights. It is intended
+for BasicSim review only.
+
 
 Build a standalone archive from the plugin directory:
 

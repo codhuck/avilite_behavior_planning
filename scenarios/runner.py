@@ -58,12 +58,18 @@ def source_identity():
     fingerprint = hashlib.sha256(
         json.dumps(dict(sources=sources, versions=versions), sort_keys=True).encode()
     ).hexdigest()
-    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, capture_output=True)
+    commit = None
+    if (ROOT / ".git").exists() and shutil.which("git"):
+        revision = subprocess.run(
+            ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, capture_output=True
+        )
+        if revision.returncode == 0:
+            commit = revision.stdout.strip()
     return dict(
         fingerprint=fingerprint,
         files=sources,
         versions=versions,
-        plugin_commit=commit.stdout.strip() if commit.returncode == 0 else None,
+        plugin_commit=commit,
     )
 
 
@@ -161,6 +167,12 @@ def run_scenario(
         result = dict(
             passed=False, status="error", failures=[f"{type(error).__name__}: {error}"], metrics={}
         )
+        diagnostics = getattr(backend, "failure_diagnostics", None)
+        if callable(diagnostics):
+            try:
+                result["diagnostics"] = diagnostics()
+            except Exception as diagnostic_error:
+                result["diagnostics_error"] = str(diagnostic_error)
     result.update(
         case_id=case_id,
         backend=spec.backend,

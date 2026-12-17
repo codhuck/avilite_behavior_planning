@@ -122,3 +122,61 @@ def test_repository_check_resolves_encoded_and_reference_links(source):
         '[ref]: docs/a%20guide.md "Guide"\n'
     )
     assert checker.check(source) == ([], 3)
+
+
+def test_review_bundle_is_standalone_and_excludes_private_material(tmp_path):
+    builder = load_tool("build_community_release")
+    output = tmp_path / "review.zip"
+    builder.build(output, review=True)
+    with zipfile.ZipFile(output) as archive:
+        prefix = "avlite-behavior-hdmap/"
+        names = set(json.loads(archive.read(prefix + "SOURCE_MANIFEST.json")))
+        assert archive.read(prefix + "README.md") == (builder.ROOT / "docs/review.md").read_bytes()
+        assert {"tools/review.py", "scenarios/report.html", "execution/mission.py"} <= names
+        assert not any(
+            name.startswith(("docs/", "roboev/", "models/", "logs/", "tests/")) for name in names
+        )
+        assert not any(Path(name).suffix in {".db3", ".mcap", ".npz", ".pt"} for name in names)
+        archive.extractall(tmp_path)
+    assert load_tool("check_repository").check(tmp_path / prefix)[0] == []
+
+
+def test_review_requires_new_workspace_and_isolates_the_user_profile(tmp_path, monkeypatch):
+    review = load_tool("review")
+    monkeypatch.setenv("AVLITE_CONFIG_DIR", "/existing")
+    directory = review.workspace(tmp_path / "trial")
+    env = review.environment(directory)
+    assert Path(env["AVLITE_CONFIG_DIR"]) == directory / "profiles"
+    assert Path(env["AVLITE_PLUGINS_DIR"]) == directory / "plugins"
+    assert os.environ["AVLITE_CONFIG_DIR"] == "/existing"
+    with pytest.raises(FileExistsError):
+        review.workspace(directory)
+
+
+def test_review_rejects_other_bridges_and_checkout_paths():
+    review = load_tool("review")
+    plugins = {"avlite-behavior-hdmap": str(review.ROOT)}
+    config = {
+        "c69_apps": {"c62_community_plugins": plugins},
+        "c40_execution": {"c40_bridge": "PlanningBasicSim"},
+    }
+    review.check_profile(config)
+    config["c40_execution"]["c40_bridge"] = "CarlaBridge"
+    with pytest.raises(ValueError):
+        review.check_profile(config)
+    config["c40_execution"]["c40_bridge"] = "PlanningBasicSim"
+    plugins["avlite-behavior-hdmap"] = "/other"
+    with pytest.raises(ValueError):
+        review.check_profile(config)
+
+
+def test_review_requires_a_parking_handover_even_if_goal_was_reached():
+    review = load_tool("review")
+    states = ["APPROACH", "SETTLING", "SELECT_SPACE", "PARKING", "PARKING", "COMPLETE"]
+    outcome = dict(
+        passed=True, state="COMPLETE", collisions=0, history=[dict(state=s) for s in states]
+    )
+    review.check_parking(outcome)
+    del outcome["history"][2]
+    with pytest.raises(RuntimeError):
+        review.check_parking(outcome)

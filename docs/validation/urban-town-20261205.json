@@ -1,0 +1,994 @@
+{
+  "backend": "AVLite BasicSim on Town10HD geometry",
+  "carla_verified": false,
+  "source_identity": "cf72e519521489f7fc12c4c0227e40b90023a73f7f4218130c15c0945cfb34fe",
+  "sources_unchanged": true,
+  "complete": true,
+  "reports": [
+    {
+      "name": "junction_crossflow-301-10",
+      "case": "junction_crossflow",
+      "seed": 301,
+      "speed": 10.0,
+      "result": {
+        "passed": false,
+        "failures": [
+          "max_acceleration_mps2: 8.92315 exceeds 3.0",
+          "max_deceleration_mps2: 20 exceeds 4.5"
+        ],
+        "metrics": {
+          "collisions": 0,
+          "red_light_entries": 0,
+          "occupied_crossing_entries": 0,
+          "stop_sign_passages": 1,
+          "stop_sign_violations": 0,
+          "offroad_seconds": 0.0,
+          "stopped_seconds": 4.499999999999991,
+          "progress_m": 154.87562107816063,
+          "minimum_clearance_m": 1.170402471932159,
+          "completed": true,
+          "elapsed_seconds": 65.8,
+          "stop_episodes": 3,
+          "max_acceleration_mps2": 8.92315370338944,
+          "max_deceleration_mps2": 20.000000000001137,
+          "max_abs_jerk_mps3": 184.83863061156683,
+          "minimum_closing_ttc_s": 0.16833842606410976
+        },
+        "events": [
+          {
+            "kind": "stop_sign_passage",
+            "time": 14.21737141395046,
+            "object_id": "947",
+            "passed": true,
+            "dwell_seconds": 1.0999999999999996,
+            "required_seconds": 1.0,
+            "line_s": 39.23221021029675
+          }
+        ],
+        "stop_lines": [
+          {
+            "id": "947",
+            "xy": [
+              55.33963437858046,
+              -66.28707192403391
+            ]
+          }
+        ],
+        "sim_seconds": 65.8,
+        "selection": {
+          "status": "selected",
+          "strategy": "road-rules",
+          "time": 0.0,
+          "previous": "ReferencePathPlanner",
+          "mode": "road",
+          "global_planner": "HDMapLaneFollowingPlanner",
+          "stages": [
+            "HDMapBehaviorPlanner",
+            "ReferencePathPlanner",
+            "HDMapRuleVelocityPlanner"
+          ]
+        },
+        "scope": "Town10HD lane geometry; native AVLite BasicSim; scripted lane actors and synthetic visibility; not CARLA physics",
+        "replay_mode": "exact",
+        "status": "failed",
+        "case_id": "e28e6835392e94094312d28080e2a31e333d101dc718cd37afa72035dafb7652",
+        "backend": "basicsim",
+        "scenario": "junction_crossflow-301-10",
+        "seed": 301,
+        "strategy": "road-rules",
+        "replay_command": null,
+        "source_fingerprint": "cf72e519521489f7fc12c4c0227e40b90023a73f7f4218130c15c0945cfb34fe",
+        "trace_sha256": "25ecf4214e59aa7d6995bcdc787bcb6eaca687d442b51a2c217c161aa7dcdae9"
+      },
+      "measured_peak_kmh": 27.26823742027822,
+      "reason_seconds": {
+        "crosswalk_clear": 32.0,
+        "light_yellow": 3.0,
+        "stop_sign": 12.7,
+        "route_clear": 3.1,
+        "light_red": 15.0
+      }
+    },
+    {
+      "name": "junction_crossflow-302-10",
+      "case": "junction_crossflow",
+      "seed": 302,
+      "speed": 10.0,
+      "result": {
+        "passed": false,
+        "failures": [
+          "max_acceleration_mps2: 8.92315 exceeds 3.0",
+          "max_deceleration_mps2: 20 exceeds 4.5"
+        ],
+        "metrics": {
+          "collisions": 0,
+          "red_light_entries": 0,
+          "occupied_crossing_entries": 0,
+          "stop_sign_passages": 1,
+          "stop_sign_violations": 0,
+          "offroad_seconds": 0.0,
+          "stopped_seconds": 4.799999999999994,
+          "progress_m": 154.87562107816063,
+          "minimum_clearance_m": 1.5655635149546707,
+          "completed": true,
+          "elapsed_seconds": 65.8,
+          "stop_episodes": 3,
+          "max_acceleration_mps2": 8.92315370338944,
+          "max_deceleration_mps2": 20.000000000001137,
+          "max_abs_jerk_mps3": 184.83857486393342,
+          "minimum_closing_ttc_s": 0.17100941480979
+        },
+        "events": [
+          {
+            "kind": "stop_sign_passage",
+            "time": 13.778924037344947,
+            "object_id": "947",
+            "passed": true,
+            "dwell_seconds": 1.0999999999999996,
+            "required_seconds": 1.0,
+            "line_s": 39.23221021029675
+          }
+        ],
+        "stop_lines": [
+          {
+            "id": "947",
+            "xy": [
+              55.33963437858046,
+              -66.28707192403391
+            ]
+          }
+        ],
+        "sim_seconds": 65.8,
+        "selection": {
+          "status": "selected",
+          "strategy": "road-rules",
+          "time": 0.0,
+          "previous": "ReferencePathPlanner",
+          "mode": "road",
+          "global_planner": "HDMapLaneFollowingPlanner",
+          "stages": [
+            "HDMapBehaviorPlanner",
+            "ReferencePathPlanner",
+            "HDMapRuleVelocityPlanner"
+          ]
+        },
+        "scope": "Town10HD lane geometry; native AVLite BasicSim; scripted lane actors and synthetic visibility; not CARLA physics",
+        "replay_mode": "exact",
+        "status": "failed",
+        "case_id": "8e38732c808547e0b24b37a88b815efc980acef7ed9bdb3471453da53519c10d",
+        "backend": "basicsim",
+        "scenario": "junction_crossflow-302-10",
+        "seed": 302,
+        "strategy": "road-rules",
+        "replay_command": null,
+        "source_fingerprint": "cf72e519521489f7fc12c4c0227e40b90023a73f7f4218130c15c0945cfb34fe",
+        "trace_sha256": "13d037f65060d08f2f9b24227dc0b9867b7aeaa163f636d4069233aa764cba6d"
+      },
+      "measured_peak_kmh": 27.29246278665452,
+      "reason_seconds": {
+        "crosswalk_clear": 32.2,
+        "light_yellow": 3.0,
+        "stop_sign": 12.5,
+        "route_clear": 3.1,
+        "light_red": 15.0
+      }
+    },
+    {
+      "name": "crosswalk_crowd-301-10",
+      "case": "crosswalk_crowd",
+      "seed": 301,
+      "speed": 10.0,
+      "result": {
+        "passed": false,
+        "failures": [
+          "max_acceleration_mps2: 8.92315 exceeds 3.0",
+          "max_deceleration_mps2: 20 exceeds 4.5"
+        ],
+        "metrics": {
+          "collisions": 0,
+          "red_light_entries": 0,
+          "occupied_crossing_entries": 0,
+          "stop_sign_passages": 1,
+          "stop_sign_violations": 0,
+          "offroad_seconds": 0.0,
+          "stopped_seconds": 4.799999999999997,
+          "progress_m": 154.87562107816063,
+          "minimum_clearance_m": 1.170402471932159,
+          "completed": true,
+          "elapsed_seconds": 66.0,
+          "stop_episodes": 5,
+          "max_acceleration_mps2": 8.92315370338944,
+          "max_deceleration_mps2": 19.999999999998295,
+          "max_abs_jerk_mps3": 184.87210216217076,
+          "minimum_closing_ttc_s": 0.16833842606410976
+        },
+        "events": [
+          {
+            "kind": "stop_sign_passage",
+            "time": 13.583362637285706,
+            "object_id": "947",
+            "passed": true,
+            "dwell_seconds": 1.0999999999999996,
+            "required_seconds": 1.0,
+            "line_s": 39.23221021029675
+          }
+        ],
+        "stop_lines": [
+          {
+            "id": "947",
+            "xy": [
+              55.33963437858046,
+              -66.28707192403391
+            ]
+          }
+        ],
+        "sim_seconds": 66.0,
+        "selection": {
+          "status": "selected",
+          "strategy": "road-rules",
+          "time": 0.0,
+          "previous": "ReferencePathPlanner",
+          "mode": "road",
+          "global_planner": "HDMapLaneFollowingPlanner",
+          "stages": [
+            "HDMapBehaviorPlanner",
+            "ReferencePathPlanner",
+            "HDMapRuleVelocityPlanner"
+          ]
+        },
+        "scope": "Town10HD lane geometry; native AVLite BasicSim; scripted lane actors and synthetic visibility; not CARLA physics",
+        "replay_mode": "exact",
+        "status": "failed",
+        "case_id": "12944cee97c20e8b45f15947a1a2f8b9edd3ac46b8db0358c54b00b636126755",
+        "backend": "basicsim",
+        "scenario": "crosswalk_crowd-301-10",
+        "seed": 301,
+        "strategy": "road-rules",
+        "replay_command": null,
+        "source_fingerprint": "cf72e519521489f7fc12c4c0227e40b90023a73f7f4218130c15c0945cfb34fe",
+        "trace_sha256": "6808fcd0f410f40d567bf22b9786234818c8992c5139113d80f31b9e3398f6af"
+      },
+      "measured_peak_kmh": 27.36945124402926,
+      "reason_seconds": {
+        "crosswalk_occupied": 10.4,
+        "crosswalk_clear": 24.1,
+        "light_yellow": 0.7,
+        "stop_sign": 12.7,
+        "route_clear": 3.1,
+        "light_red": 15.0
+      }
+    },
+    {
+      "name": "crosswalk_crowd-302-10",
+      "case": "crosswalk_crowd",
+      "seed": 302,
+      "speed": 10.0,
+      "result": {
+        "passed": false,
+        "failures": [
+          "max_acceleration_mps2: 8.92315 exceeds 3.0",
+          "max_deceleration_mps2: 20 exceeds 4.5"
+        ],
+        "metrics": {
+          "collisions": 0,
+          "red_light_entries": 0,
+          "occupied_crossing_entries": 0,
+          "stop_sign_passages": 1,
+          "stop_sign_violations": 0,
+          "offroad_seconds": 0.0,
+          "stopped_seconds": 4.999999999999995,
+          "progress_m": 154.87562107816063,
+          "minimum_clearance_m": 1.5655635149546707,
+          "completed": true,
+          "elapsed_seconds": 66.0,
+          "stop_episodes": 5,
+          "max_acceleration_mps2": 8.92315370338944,
+          "max_deceleration_mps2": 19.999999999998295,
+          "max_abs_jerk_mps3": 184.8721699372605,
+          "minimum_closing_ttc_s": 0.17100941480979
+        },
+        "events": [
+          {
+            "kind": "stop_sign_passage",
+            "time": 13.269175770115195,
+            "object_id": "947",
+            "passed": true,
+            "dwell_seconds": 1.0999999999999996,
+            "required_seconds": 1.0,
+            "line_s": 39.23221021029675
+          }
+        ],
+        "stop_lines": [
+          {
+            "id": "947",
+            "xy": [
+              55.33963437858046,
+              -66.28707192403391
+            ]
+          }
+        ],
+        "sim_seconds": 66.0,
+        "selection": {
+          "status": "selected",
+          "strategy": "road-rules",
+          "time": 0.0,
+          "previous": "ReferencePathPlanner",
+          "mode": "road",
+          "global_planner": "HDMapLaneFollowingPlanner",
+          "stages": [
+            "HDMapBehaviorPlanner",
+            "ReferencePathPlanner",
+            "HDMapRuleVelocityPlanner"
+          ]
+        },
+        "scope": "Town10HD lane geometry; native AVLite BasicSim; scripted lane actors and synthetic visibility; not CARLA physics",
+        "replay_mode": "exact",
+        "status": "failed",
+        "case_id": "f39cf310dcc72d534601e8dd958c899eceb03282848d3752a5a23987c5043db2",
+        "backend": "basicsim",
+        "scenario": "crosswalk_crowd-302-10",
+        "seed": 302,
+        "strategy": "road-rules",
+        "replay_command": null,
+        "source_fingerprint": "cf72e519521489f7fc12c4c0227e40b90023a73f7f4218130c15c0945cfb34fe",
+        "trace_sha256": "522598ddbbe33565d2fd83b3cd34625d52aec078249153f55fc60433ae8603ad"
+      },
+      "measured_peak_kmh": 27.379081059881507,
+      "reason_seconds": {
+        "crosswalk_occupied": 10.6,
+        "crosswalk_clear": 24.1,
+        "light_yellow": 0.7,
+        "stop_sign": 12.5,
+        "route_clear": 3.1,
+        "light_red": 15.0
+      }
+    },
+    {
+      "name": "occluded_crosswalk-301-10",
+      "case": "occluded_crosswalk",
+      "seed": 301,
+      "speed": 10,
+      "result": {
+        "passed": false,
+        "failures": [
+          "max_acceleration_mps2: 8.92315 exceeds 3.0",
+          "max_deceleration_mps2: 20 exceeds 4.5"
+        ],
+        "metrics": {
+          "collisions": 0,
+          "red_light_entries": 0,
+          "occupied_crossing_entries": 0,
+          "stop_sign_passages": 1,
+          "stop_sign_violations": 0,
+          "offroad_seconds": 0.0,
+          "stopped_seconds": 4.599999999999996,
+          "progress_m": 154.87562107816063,
+          "minimum_clearance_m": 0.6239920565429699,
+          "completed": true,
+          "elapsed_seconds": 66.0,
+          "stop_episodes": 5,
+          "max_acceleration_mps2": 8.92315370338944,
+          "max_deceleration_mps2": 19.999999999998295,
+          "max_abs_jerk_mps3": 184.85370849299457,
+          "minimum_closing_ttc_s": 0.18190583046811917
+        },
+        "events": [
+          {
+            "kind": "stop_sign_passage",
+            "time": 13.449235287877219,
+            "object_id": "947",
+            "passed": true,
+            "dwell_seconds": 1.0999999999999996,
+            "required_seconds": 1.0,
+            "line_s": 39.23221021029675
+          }
+        ],
+        "stop_lines": [
+          {
+            "id": "947",
+            "xy": [
+              55.33963437858046,
+              -66.28707192403391
+            ]
+          }
+        ],
+        "sim_seconds": 66.0,
+        "selection": {
+          "status": "selected",
+          "strategy": "road-rules",
+          "time": 0.0,
+          "previous": "ReferencePathPlanner",
+          "mode": "road",
+          "global_planner": "HDMapLaneFollowingPlanner",
+          "stages": [
+            "HDMapBehaviorPlanner",
+            "ReferencePathPlanner",
+            "HDMapRuleVelocityPlanner"
+          ]
+        },
+        "scope": "Town10HD lane geometry; native AVLite BasicSim; scripted lane actors and synthetic visibility; not CARLA physics",
+        "replay_mode": "exact",
+        "status": "failed",
+        "case_id": "14acd2c22ca65ae4c075a4b2354ee80217724ad87cb06f4993a108617adfa994",
+        "backend": "basicsim",
+        "scenario": "occluded_crosswalk-301-10",
+        "seed": 301,
+        "strategy": "road-rules",
+        "replay_command": null,
+        "source_fingerprint": "cf72e519521489f7fc12c4c0227e40b90023a73f7f4218130c15c0945cfb34fe",
+        "trace_sha256": "89e534b88a55bd0b1ac7c06ad4946fbab18e4c86e9e690cbf49df25b11bb4ae1"
+      },
+      "measured_peak_kmh": 27.281761824812104,
+      "reason_seconds": {
+        "crosswalk_occupied": 10.6,
+        "crosswalk_clear": 24.2,
+        "light_yellow": 0.6,
+        "stop_sign": 12.5,
+        "route_clear": 3.1,
+        "light_red": 15.0
+      }
+    },
+    {
+      "name": "occluded_crosswalk-302-10",
+      "case": "occluded_crosswalk",
+      "seed": 302,
+      "speed": 10,
+      "result": {
+        "passed": false,
+        "failures": [
+          "max_acceleration_mps2: 8.92315 exceeds 3.0",
+          "max_deceleration_mps2: 20 exceeds 4.5"
+        ],
+        "metrics": {
+          "collisions": 0,
+          "red_light_entries": 0,
+          "occupied_crossing_entries": 0,
+          "stop_sign_passages": 1,
+          "stop_sign_violations": 0,
+          "offroad_seconds": 0.0,
+          "stopped_seconds": 4.999999999999995,
+          "progress_m": 154.87562107816063,
+          "minimum_clearance_m": 0.6143298731606439,
+          "completed": true,
+          "elapsed_seconds": 66.0,
+          "stop_episodes": 5,
+          "max_acceleration_mps2": 8.92315370338944,
+          "max_deceleration_mps2": 19.999999999998295,
+          "max_abs_jerk_mps3": 184.87217525015404,
+          "minimum_closing_ttc_s": 0.17087586884958855
+        },
+        "events": [
+          {
+            "kind": "stop_sign_passage",
+            "time": 13.320279961889534,
+            "object_id": "947",
+            "passed": true,
+            "dwell_seconds": 1.0999999999999996,
+            "required_seconds": 1.0,
+            "line_s": 39.23221021029675
+          }
+        ],
+        "stop_lines": [
+          {
+            "id": "947",
+            "xy": [
+              55.33963437858046,
+              -66.28707192403391
+            ]
+          }
+        ],
+        "sim_seconds": 66.0,
+        "selection": {
+          "status": "selected",
+          "strategy": "road-rules",
+          "time": 0.0,
+          "previous": "ReferencePathPlanner",
+          "mode": "road",
+          "global_planner": "HDMapLaneFollowingPlanner",
+          "stages": [
+            "HDMapBehaviorPlanner",
+            "ReferencePathPlanner",
+            "HDMapRuleVelocityPlanner"
+          ]
+        },
+        "scope": "Town10HD lane geometry; native AVLite BasicSim; scripted lane actors and synthetic visibility; not CARLA physics",
+        "replay_mode": "exact",
+        "status": "failed",
+        "case_id": "ee838cc2d8c342eeded394bfbea95df80767c1ced0da5ff1c265fe8545071c6d",
+        "backend": "basicsim",
+        "scenario": "occluded_crosswalk-302-10",
+        "seed": 302,
+        "strategy": "road-rules",
+        "replay_command": null,
+        "source_fingerprint": "cf72e519521489f7fc12c4c0227e40b90023a73f7f4218130c15c0945cfb34fe",
+        "trace_sha256": "a0b3c139af2c48e7ee1061b9151f16d5b051b5cbc63cafb7885aa9c6a95d76b4"
+      },
+      "measured_peak_kmh": 27.380230251485813,
+      "reason_seconds": {
+        "crosswalk_occupied": 10.6,
+        "crosswalk_clear": 24.1,
+        "light_yellow": 0.7,
+        "stop_sign": 12.5,
+        "route_clear": 3.1,
+        "light_red": 15.0
+      }
+    },
+    {
+      "name": "stopped_bus-301-10",
+      "case": "stopped_bus",
+      "seed": 301,
+      "speed": 10,
+      "result": {
+        "passed": false,
+        "failures": [
+          "stopped_seconds: 82.9 exceeds 35.0",
+          "max_acceleration_mps2: 7.85605 exceeds 3.0",
+          "max_deceleration_mps2: 18 exceeds 4.5",
+          "Route not completed within the time budget"
+        ],
+        "metrics": {
+          "collisions": 0,
+          "red_light_entries": 0,
+          "occupied_crossing_entries": 0,
+          "stop_sign_passages": 0,
+          "stop_sign_violations": 0,
+          "offroad_seconds": 0.0,
+          "stopped_seconds": 82.89999999999999,
+          "progress_m": 21.754830130340366,
+          "minimum_clearance_m": 1.170402471932159,
+          "completed": false,
+          "elapsed_seconds": 90.0,
+          "stop_episodes": 1,
+          "max_acceleration_mps2": 7.856052234080325,
+          "max_deceleration_mps2": 18.000000000000064,
+          "max_abs_jerk_mps3": 175.40989429997103,
+          "minimum_closing_ttc_s": 0.172338916419614
+        },
+        "events": [],
+        "stop_lines": [
+          {
+            "id": "947",
+            "xy": [
+              55.33963437858046,
+              -66.28707192403391
+            ]
+          }
+        ],
+        "sim_seconds": 90.0,
+        "selection": {
+          "status": "selected",
+          "strategy": "road-rules",
+          "time": 0.0,
+          "previous": "ReferencePathPlanner",
+          "mode": "road",
+          "global_planner": "HDMapLaneFollowingPlanner",
+          "stages": [
+            "HDMapBehaviorPlanner",
+            "ReferencePathPlanner",
+            "HDMapRuleVelocityPlanner"
+          ]
+        },
+        "scope": "Town10HD lane geometry; native AVLite BasicSim; scripted lane actors and synthetic visibility; not CARLA physics",
+        "replay_mode": "exact",
+        "status": "failed",
+        "case_id": "b61aa7ad42046dc1f4c9994763d8bd922496f682b23429f86f5c905149db3446",
+        "backend": "basicsim",
+        "scenario": "stopped_bus-301-10",
+        "seed": 301,
+        "strategy": "road-rules",
+        "replay_command": null,
+        "source_fingerprint": "cf72e519521489f7fc12c4c0227e40b90023a73f7f4218130c15c0945cfb34fe",
+        "trace_sha256": "296c39be22f16693cfb8d9e2a0acec737b85374f4c29702caa2538cfe604b5f9"
+      },
+      "measured_peak_kmh": 23.733144862373962,
+      "reason_seconds": {
+        "stop_sign": 90.0
+      }
+    },
+    {
+      "name": "stopped_bus-302-10",
+      "case": "stopped_bus",
+      "seed": 302,
+      "speed": 10,
+      "result": {
+        "passed": false,
+        "failures": [
+          "collisions: 1 exceeds 0",
+          "stopped_seconds: 80 exceeds 35.0",
+          "max_acceleration_mps2: 7.85605 exceeds 3.0",
+          "max_deceleration_mps2: 18 exceeds 4.5",
+          "Route not completed within the time budget"
+        ],
+        "metrics": {
+          "collisions": 1,
+          "red_light_entries": 0,
+          "occupied_crossing_entries": 0,
+          "stop_sign_passages": 0,
+          "stop_sign_violations": 0,
+          "offroad_seconds": 0.0,
+          "stopped_seconds": 80.0,
+          "progress_m": 22.785867620594644,
+          "minimum_clearance_m": 0.0,
+          "completed": false,
+          "elapsed_seconds": 90.0,
+          "stop_episodes": 2,
+          "max_acceleration_mps2": 7.856052234080325,
+          "max_deceleration_mps2": 18.000000000000064,
+          "max_abs_jerk_mps3": 175.40989429997103,
+          "minimum_closing_ttc_s": 0.0
+        },
+        "events": [
+          {
+            "kind": "collisions",
+            "time": 33.2,
+            "object_id": "traffic_0"
+          }
+        ],
+        "stop_lines": [
+          {
+            "id": "947",
+            "xy": [
+              55.33963437858046,
+              -66.28707192403391
+            ]
+          }
+        ],
+        "sim_seconds": 90.0,
+        "selection": {
+          "status": "selected",
+          "strategy": "road-rules",
+          "time": 0.0,
+          "previous": "ReferencePathPlanner",
+          "mode": "road",
+          "global_planner": "HDMapLaneFollowingPlanner",
+          "stages": [
+            "HDMapBehaviorPlanner",
+            "ReferencePathPlanner",
+            "HDMapRuleVelocityPlanner"
+          ]
+        },
+        "scope": "Town10HD lane geometry; native AVLite BasicSim; scripted lane actors and synthetic visibility; not CARLA physics",
+        "replay_mode": "exact",
+        "status": "failed",
+        "case_id": "a0068ac7334d14777b26ac1223e1eea43c3db05f181fd10c1fccafd0e085d93f",
+        "backend": "basicsim",
+        "scenario": "stopped_bus-302-10",
+        "seed": 302,
+        "strategy": "road-rules",
+        "replay_command": null,
+        "source_fingerprint": "cf72e519521489f7fc12c4c0227e40b90023a73f7f4218130c15c0945cfb34fe",
+        "trace_sha256": "c6e0d6d12fdd63614dc1831cc266b69eb72e2097add6cc55f33613f59e24f8d4"
+      },
+      "measured_peak_kmh": 23.733144862373962,
+      "reason_seconds": {
+        "stop_sign": 90.0
+      }
+    },
+    {
+      "name": "queue_spillback-301-10",
+      "case": "queue_spillback",
+      "seed": 301,
+      "speed": 10,
+      "result": {
+        "passed": false,
+        "failures": [
+          "stopped_seconds: 80.5 exceeds 35.0",
+          "max_acceleration_mps2: 8.85196 exceeds 3.0",
+          "max_deceleration_mps2: 18 exceeds 4.5",
+          "Route not completed within the time budget"
+        ],
+        "metrics": {
+          "collisions": 0,
+          "red_light_entries": 0,
+          "occupied_crossing_entries": 0,
+          "stop_sign_passages": 0,
+          "stop_sign_violations": 0,
+          "offroad_seconds": 0.0,
+          "stopped_seconds": 80.5,
+          "progress_m": 25.409433524544408,
+          "minimum_clearance_m": 1.170402471932159,
+          "completed": false,
+          "elapsed_seconds": 90.0,
+          "stop_episodes": 1,
+          "max_acceleration_mps2": 8.851956785746925,
+          "max_deceleration_mps2": 18.000000000000064,
+          "max_abs_jerk_mps3": 180.00000000000128,
+          "minimum_closing_ttc_s": 0.16238759524745922
+        },
+        "events": [],
+        "stop_lines": [
+          {
+            "id": "947",
+            "xy": [
+              55.33963437858046,
+              -66.28707192403391
+            ]
+          }
+        ],
+        "sim_seconds": 90.0,
+        "selection": {
+          "status": "selected",
+          "strategy": "road-rules",
+          "time": 0.0,
+          "previous": "ReferencePathPlanner",
+          "mode": "road",
+          "global_planner": "HDMapLaneFollowingPlanner",
+          "stages": [
+            "HDMapBehaviorPlanner",
+            "ReferencePathPlanner",
+            "HDMapRuleVelocityPlanner"
+          ]
+        },
+        "scope": "Town10HD lane geometry; native AVLite BasicSim; scripted lane actors and synthetic visibility; not CARLA physics",
+        "replay_mode": "exact",
+        "status": "failed",
+        "case_id": "71d9c0fc7d77eb23475d3d8453939f23c23cf45a7ad28d187f31bb45f24d8513",
+        "backend": "basicsim",
+        "scenario": "queue_spillback-301-10",
+        "seed": 301,
+        "strategy": "road-rules",
+        "replay_command": null,
+        "source_fingerprint": "cf72e519521489f7fc12c4c0227e40b90023a73f7f4218130c15c0945cfb34fe",
+        "trace_sha256": "1017b495604a7add9c99b9daa0afcfaf88c1d82ee595170aaa4ea3e388536bab"
+      },
+      "measured_peak_kmh": 26.501316232531796,
+      "reason_seconds": {
+        "stop_sign": 90.0
+      }
+    },
+    {
+      "name": "queue_spillback-302-10",
+      "case": "queue_spillback",
+      "seed": 302,
+      "speed": 10,
+      "result": {
+        "passed": false,
+        "failures": [
+          "collisions: 1 exceeds 0",
+          "stopped_seconds: 78.6 exceeds 35.0",
+          "max_acceleration_mps2: 8.85196 exceeds 3.0",
+          "max_deceleration_mps2: 18 exceeds 4.5",
+          "Route not completed within the time budget"
+        ],
+        "metrics": {
+          "collisions": 1,
+          "red_light_entries": 0,
+          "occupied_crossing_entries": 0,
+          "stop_sign_passages": 0,
+          "stop_sign_violations": 0,
+          "offroad_seconds": 0.0,
+          "stopped_seconds": 78.6,
+          "progress_m": 25.97114286506116,
+          "minimum_clearance_m": 0.0,
+          "completed": false,
+          "elapsed_seconds": 90.0,
+          "stop_episodes": 2,
+          "max_acceleration_mps2": 8.851956785746925,
+          "max_deceleration_mps2": 18.000000000000064,
+          "max_abs_jerk_mps3": 180.00000000000128,
+          "minimum_closing_ttc_s": 0.0
+        },
+        "events": [
+          {
+            "kind": "collisions",
+            "time": 34.1,
+            "object_id": "traffic_0"
+          }
+        ],
+        "stop_lines": [
+          {
+            "id": "947",
+            "xy": [
+              55.33963437858046,
+              -66.28707192403391
+            ]
+          }
+        ],
+        "sim_seconds": 90.0,
+        "selection": {
+          "status": "selected",
+          "strategy": "road-rules",
+          "time": 0.0,
+          "previous": "ReferencePathPlanner",
+          "mode": "road",
+          "global_planner": "HDMapLaneFollowingPlanner",
+          "stages": [
+            "HDMapBehaviorPlanner",
+            "ReferencePathPlanner",
+            "HDMapRuleVelocityPlanner"
+          ]
+        },
+        "scope": "Town10HD lane geometry; native AVLite BasicSim; scripted lane actors and synthetic visibility; not CARLA physics",
+        "replay_mode": "exact",
+        "status": "failed",
+        "case_id": "f280a6c4c739b9c7a548e018ce7d1e0776b2fbb622123d06bfca5ca29002d396",
+        "backend": "basicsim",
+        "scenario": "queue_spillback-302-10",
+        "seed": 302,
+        "strategy": "road-rules",
+        "replay_command": null,
+        "source_fingerprint": "cf72e519521489f7fc12c4c0227e40b90023a73f7f4218130c15c0945cfb34fe",
+        "trace_sha256": "bee5adaff0a6c7ead6701196328a09a9f0ead2fda64c8a1af305a20fca74c83f"
+      },
+      "measured_peak_kmh": 26.501316232531796,
+      "reason_seconds": {
+        "stop_sign": 90.0
+      }
+    },
+    {
+      "name": "signal_and_dropout-301-10",
+      "case": "signal_and_dropout",
+      "seed": 301,
+      "speed": 10,
+      "result": {
+        "passed": false,
+        "failures": [
+          "max_acceleration_mps2: 8.92315 exceeds 3.0",
+          "max_deceleration_mps2: 20 exceeds 4.5"
+        ],
+        "metrics": {
+          "collisions": 0,
+          "red_light_entries": 0,
+          "occupied_crossing_entries": 0,
+          "stop_sign_passages": 1,
+          "stop_sign_violations": 0,
+          "offroad_seconds": 0.0,
+          "stopped_seconds": 5.70000000000001,
+          "progress_m": 154.87562107816063,
+          "minimum_clearance_m": 1.170402471932159,
+          "completed": true,
+          "elapsed_seconds": 65.9,
+          "stop_episodes": 5,
+          "max_acceleration_mps2": 8.92315370338944,
+          "max_deceleration_mps2": 20.000000000001137,
+          "max_abs_jerk_mps3": 184.8470065246859,
+          "minimum_closing_ttc_s": 0.16833842606410976
+        },
+        "events": [
+          {
+            "kind": "stop_sign_passage",
+            "time": 13.583362637285706,
+            "object_id": "947",
+            "passed": true,
+            "dwell_seconds": 1.0999999999999996,
+            "required_seconds": 1.0,
+            "line_s": 39.23221021029675
+          }
+        ],
+        "stop_lines": [
+          {
+            "id": "947",
+            "xy": [
+              55.33963437858046,
+              -66.28707192403391
+            ]
+          }
+        ],
+        "sim_seconds": 65.9,
+        "selection": {
+          "status": "selected",
+          "strategy": "road-rules",
+          "time": 0.0,
+          "previous": "ReferencePathPlanner",
+          "mode": "road",
+          "global_planner": "HDMapLaneFollowingPlanner",
+          "stages": [
+            "HDMapBehaviorPlanner",
+            "ReferencePathPlanner",
+            "HDMapRuleVelocityPlanner"
+          ]
+        },
+        "scope": "Town10HD lane geometry; native AVLite BasicSim; scripted lane actors and synthetic visibility; not CARLA physics",
+        "replay_mode": "exact",
+        "status": "failed",
+        "case_id": "a7d1bc0c31e6cda385abf696290d5f7f86daeeb464021f9d286d81ea2504746f",
+        "backend": "basicsim",
+        "scenario": "signal_and_dropout-301-10",
+        "seed": 301,
+        "strategy": "road-rules",
+        "replay_command": null,
+        "source_fingerprint": "cf72e519521489f7fc12c4c0227e40b90023a73f7f4218130c15c0945cfb34fe",
+        "trace_sha256": "e491de7f7bf9b603af7b143cc48c4042a6e8353d5c782794a67e38f947b04a7d"
+      },
+      "measured_peak_kmh": 27.37226109035003,
+      "reason_seconds": {
+        "crosswalk_occupied": 8.4,
+        "crosswalk_clear": 23.7,
+        "light_yellow": 1.0,
+        "sensor_dropout": 2.0,
+        "stop_sign": 12.7,
+        "route_clear": 3.1,
+        "light_red": 15.0
+      }
+    },
+    {
+      "name": "signal_and_dropout-302-10",
+      "case": "signal_and_dropout",
+      "seed": 302,
+      "speed": 10,
+      "result": {
+        "passed": false,
+        "failures": [
+          "max_acceleration_mps2: 8.92315 exceeds 3.0",
+          "max_deceleration_mps2: 20 exceeds 4.5"
+        ],
+        "metrics": {
+          "collisions": 0,
+          "red_light_entries": 0,
+          "occupied_crossing_entries": 0,
+          "stop_sign_passages": 1,
+          "stop_sign_violations": 0,
+          "offroad_seconds": 0.0,
+          "stopped_seconds": 5.80000000000001,
+          "progress_m": 154.87562107816063,
+          "minimum_clearance_m": 1.5655635149546707,
+          "completed": true,
+          "elapsed_seconds": 65.9,
+          "stop_episodes": 5,
+          "max_acceleration_mps2": 8.92315370338944,
+          "max_deceleration_mps2": 20.000000000001137,
+          "max_abs_jerk_mps3": 184.7552337722768,
+          "minimum_closing_ttc_s": 0.17100941480979
+        },
+        "events": [
+          {
+            "kind": "stop_sign_passage",
+            "time": 13.269175770115195,
+            "object_id": "947",
+            "passed": true,
+            "dwell_seconds": 1.0999999999999996,
+            "required_seconds": 1.0,
+            "line_s": 39.23221021029675
+          }
+        ],
+        "stop_lines": [
+          {
+            "id": "947",
+            "xy": [
+              55.33963437858046,
+              -66.28707192403391
+            ]
+          }
+        ],
+        "sim_seconds": 65.9,
+        "selection": {
+          "status": "selected",
+          "strategy": "road-rules",
+          "time": 0.0,
+          "previous": "ReferencePathPlanner",
+          "mode": "road",
+          "global_planner": "HDMapLaneFollowingPlanner",
+          "stages": [
+            "HDMapBehaviorPlanner",
+            "ReferencePathPlanner",
+            "HDMapRuleVelocityPlanner"
+          ]
+        },
+        "scope": "Town10HD lane geometry; native AVLite BasicSim; scripted lane actors and synthetic visibility; not CARLA physics",
+        "replay_mode": "exact",
+        "status": "failed",
+        "case_id": "257b6e0bbffd85613fd6c3aba7c0112da93ebed0c440aeaa7c4fd6ed28a4031b",
+        "backend": "basicsim",
+        "scenario": "signal_and_dropout-302-10",
+        "seed": 302,
+        "strategy": "road-rules",
+        "replay_command": null,
+        "source_fingerprint": "cf72e519521489f7fc12c4c0227e40b90023a73f7f4218130c15c0945cfb34fe",
+        "trace_sha256": "cc923c24ca0d1c23f762cd52338395054d31066809f4791663c73131c49d6448"
+      },
+      "measured_peak_kmh": 27.376572118816146,
+      "reason_seconds": {
+        "crosswalk_occupied": 8.6,
+        "crosswalk_clear": 23.8,
+        "light_yellow": 0.9,
+        "sensor_dropout": 2.0,
+        "stop_sign": 12.5,
+        "route_clear": 3.1,
+        "light_red": 15.0
+      }
+    }
+  ],
+  "replay_trace_matches": true,
+  "tests": "48 passed",
+  "scope": "Road baseline; not diffusion; synthetic observations"
+}

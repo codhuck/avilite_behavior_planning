@@ -1,0 +1,1158 @@
+{
+  "schema": 1,
+  "seed": 9137,
+  "records": [
+    {
+      "id": "prospective-9137-test-0000",
+      "split": "test",
+      "dx": 7.958782880826053,
+      "dy": 11.230308035801494,
+      "half_width": 1.7941065582415563,
+      "occupied": false,
+      "results": {
+        "coarse": {
+          "success": true,
+          "maneuver_seconds": 27.60000000000017,
+          "state": "COMPLETE",
+          "reason": "parked",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "ready",
+              "reason": "",
+              "wall_seconds": 0.5024231499992311,
+              "option": "bay",
+              "effort": "coarse"
+            }
+          ]
+        },
+        "full": {
+          "success": true,
+          "maneuver_seconds": 27.00000000000016,
+          "state": "COMPLETE",
+          "reason": "parked",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "ready",
+              "reason": "",
+              "wall_seconds": 0.5024771890002739,
+              "option": "bay",
+              "effort": "full"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "prospective-9137-test-0001",
+      "split": "test",
+      "dx": 8.211303357850142,
+      "dy": 10.512691304372135,
+      "half_width": 1.2430316432228055,
+      "occupied": false,
+      "results": {
+        "coarse": {
+          "success": true,
+          "maneuver_seconds": 26.90000000000016,
+          "state": "COMPLETE",
+          "reason": "parked",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "ready",
+              "reason": "",
+              "wall_seconds": 0.5025141360001726,
+              "option": "bay",
+              "effort": "coarse"
+            }
+          ]
+        },
+        "full": {
+          "success": true,
+          "maneuver_seconds": 26.30000000000015,
+          "state": "COMPLETE",
+          "reason": "parked",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "ready",
+              "reason": "",
+              "wall_seconds": 0.5023301900000661,
+              "option": "bay",
+              "effort": "full"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "prospective-9137-test-0002",
+      "split": "test",
+      "dx": 11.241096228948578,
+      "dy": 11.44614119376424,
+      "half_width": 1.6571681627511325,
+      "occupied": false,
+      "results": {
+        "coarse": {
+          "success": true,
+          "maneuver_seconds": 32.40000000000023,
+          "state": "COMPLETE",
+          "reason": "parked",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "ready",
+              "reason": "",
+              "wall_seconds": 0.5031245379996108,
+              "option": "bay",
+              "effort": "coarse"
+            }
+          ]
+        },
+        "full": {
+          "success": true,
+          "maneuver_seconds": 31.400000000000222,
+          "state": "COMPLETE",
+          "reason": "parked",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "ready",
+              "reason": "",
+              "wall_seconds": 0.503120231000139,
+              "option": "bay",
+              "effort": "full"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "prospective-9137-test-0003",
+      "split": "test",
+      "dx": 6.85438517528404,
+      "dy": 9.5079257697531,
+      "half_width": 1.9031669824570252,
+      "occupied": false,
+      "results": {
+        "coarse": {
+          "success": true,
+          "maneuver_seconds": 23.800000000000114,
+          "state": "COMPLETE",
+          "reason": "parked",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "ready",
+              "reason": "",
+              "wall_seconds": 0.5031600060010533,
+              "option": "bay",
+              "effort": "coarse"
+            }
+          ]
+        },
+        "full": {
+          "success": true,
+          "maneuver_seconds": 23.800000000000114,
+          "state": "COMPLETE",
+          "reason": "parked",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "ready",
+              "reason": "",
+              "wall_seconds": 0.5028190609991725,
+              "option": "bay",
+              "effort": "full"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "prospective-9137-test-0004",
+      "split": "test",
+      "dx": 7.220262240909656,
+      "dy": 7.509412236812805,
+      "half_width": 1.5244092358059165,
+      "occupied": false,
+      "results": {
+        "coarse": {
+          "success": false,
+          "maneuver_seconds": null,
+          "state": "BLOCKED",
+          "reason": "no_feasible_compute_motion_pair",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "infeasible",
+              "reason": "",
+              "wall_seconds": 0.5012757790009346,
+              "option": "bay",
+              "effort": "coarse"
+            }
+          ]
+        },
+        "full": {
+          "success": true,
+          "maneuver_seconds": 21.700000000000085,
+          "state": "COMPLETE",
+          "reason": "parked",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "ready",
+              "reason": "",
+              "wall_seconds": 0.5023316110000451,
+              "option": "bay",
+              "effort": "full"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "prospective-9137-test-0005",
+      "split": "test",
+      "dx": 10.066386748805723,
+      "dy": 10.188706176257556,
+      "half_width": 1.3200664918365013,
+      "occupied": false,
+      "results": {
+        "coarse": {
+          "success": true,
+          "maneuver_seconds": 29.20000000000019,
+          "state": "COMPLETE",
+          "reason": "parked",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "ready",
+              "reason": "",
+              "wall_seconds": 0.5025942270003725,
+              "option": "bay",
+              "effort": "coarse"
+            }
+          ]
+        },
+        "full": {
+          "success": true,
+          "maneuver_seconds": 28.30000000000018,
+          "state": "COMPLETE",
+          "reason": "parked",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "ready",
+              "reason": "",
+              "wall_seconds": 0.5037513480001508,
+              "option": "bay",
+              "effort": "full"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "prospective-9137-test-0006",
+      "split": "test",
+      "dx": 9.507183456551918,
+      "dy": 7.622985731051707,
+      "half_width": 1.8351313156835545,
+      "occupied": false,
+      "results": {
+        "coarse": {
+          "success": false,
+          "maneuver_seconds": null,
+          "state": "BLOCKED",
+          "reason": "no_feasible_compute_motion_pair",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "infeasible",
+              "reason": "",
+              "wall_seconds": 0.5012889089994133,
+              "option": "bay",
+              "effort": "coarse"
+            }
+          ]
+        },
+        "full": {
+          "success": false,
+          "maneuver_seconds": null,
+          "state": "BLOCKED",
+          "reason": "no_feasible_compute_motion_pair",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "infeasible",
+              "reason": "",
+              "wall_seconds": 0.501343377000012,
+              "option": "bay",
+              "effort": "full"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "prospective-9137-test-0007",
+      "split": "test",
+      "dx": 8.898082556694977,
+      "dy": 8.58101010034697,
+      "half_width": 1.3852413942937147,
+      "occupied": false,
+      "results": {
+        "coarse": {
+          "success": true,
+          "maneuver_seconds": 25.60000000000014,
+          "state": "COMPLETE",
+          "reason": "parked",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "ready",
+              "reason": "",
+              "wall_seconds": 0.502636519000589,
+              "option": "bay",
+              "effort": "coarse"
+            }
+          ]
+        },
+        "full": {
+          "success": true,
+          "maneuver_seconds": 25.300000000000136,
+          "state": "COMPLETE",
+          "reason": "parked",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "ready",
+              "reason": "",
+              "wall_seconds": 0.49973476699960884,
+              "option": "bay",
+              "effort": "full"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "prospective-9137-test-0008",
+      "split": "test",
+      "dx": 6.796281445906706,
+      "dy": 11.089405015601663,
+      "half_width": 1.0618266750560545,
+      "occupied": false,
+      "results": {
+        "coarse": {
+          "success": true,
+          "maneuver_seconds": 26.000000000000146,
+          "state": "COMPLETE",
+          "reason": "parked",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "ready",
+              "reason": "",
+              "wall_seconds": 0.5024715330000618,
+              "option": "bay",
+              "effort": "coarse"
+            }
+          ]
+        },
+        "full": {
+          "success": true,
+          "maneuver_seconds": 26.000000000000146,
+          "state": "COMPLETE",
+          "reason": "parked",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "ready",
+              "reason": "",
+              "wall_seconds": 0.5027079430001322,
+              "option": "bay",
+              "effort": "full"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "prospective-9137-test-0009",
+      "split": "test",
+      "dx": 8.259160030441205,
+      "dy": 9.370163982701955,
+      "half_width": 1.7577386059411964,
+      "occupied": false,
+      "results": {
+        "coarse": {
+          "success": true,
+          "maneuver_seconds": 25.50000000000014,
+          "state": "COMPLETE",
+          "reason": "parked",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "ready",
+              "reason": "",
+              "wall_seconds": 0.5027078780003649,
+              "option": "bay",
+              "effort": "coarse"
+            }
+          ]
+        },
+        "full": {
+          "success": true,
+          "maneuver_seconds": 24.90000000000013,
+          "state": "COMPLETE",
+          "reason": "parked",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "ready",
+              "reason": "",
+              "wall_seconds": 0.5028344309994282,
+              "option": "bay",
+              "effort": "full"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "prospective-9137-test-0010",
+      "split": "test",
+      "dx": 9.108891800050273,
+      "dy": 8.450543336160422,
+      "half_width": 1.3939826848628494,
+      "occupied": false,
+      "results": {
+        "coarse": {
+          "success": true,
+          "maneuver_seconds": 25.800000000000143,
+          "state": "COMPLETE",
+          "reason": "parked",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "ready",
+              "reason": "",
+              "wall_seconds": 0.5032756380005594,
+              "option": "bay",
+              "effort": "coarse"
+            }
+          ]
+        },
+        "full": {
+          "success": true,
+          "maneuver_seconds": 25.400000000000137,
+          "state": "COMPLETE",
+          "reason": "parked",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "ready",
+              "reason": "",
+              "wall_seconds": 0.5032554499994149,
+              "option": "bay",
+              "effort": "full"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "prospective-9137-test-0011",
+      "split": "test",
+      "dx": 10.020473780975557,
+      "dy": 10.849731803087082,
+      "half_width": 1.9472537705431021,
+      "occupied": false,
+      "results": {
+        "coarse": {
+          "success": true,
+          "maneuver_seconds": 29.9000000000002,
+          "state": "COMPLETE",
+          "reason": "parked",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "ready",
+              "reason": "",
+              "wall_seconds": 0.5026870239998971,
+              "option": "bay",
+              "effort": "coarse"
+            }
+          ]
+        },
+        "full": {
+          "success": true,
+          "maneuver_seconds": 29.10000000000019,
+          "state": "COMPLETE",
+          "reason": "parked",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "ready",
+              "reason": "",
+              "wall_seconds": 0.5034962729987456,
+              "option": "bay",
+              "effort": "full"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "prospective-9137-test-0012",
+      "split": "test",
+      "dx": 9.567476354902436,
+      "dy": 6.508735372401214,
+      "half_width": 1.6933968516969768,
+      "occupied": false,
+      "results": {
+        "coarse": {
+          "success": false,
+          "maneuver_seconds": null,
+          "state": "BLOCKED",
+          "reason": "no_feasible_compute_motion_pair",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "infeasible",
+              "reason": "",
+              "wall_seconds": 0.5006609339998249,
+              "option": "bay",
+              "effort": "coarse"
+            }
+          ]
+        },
+        "full": {
+          "success": false,
+          "maneuver_seconds": null,
+          "state": "BLOCKED",
+          "reason": "no_feasible_compute_motion_pair",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "infeasible",
+              "reason": "",
+              "wall_seconds": 0.5011101660002169,
+              "option": "bay",
+              "effort": "full"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "prospective-9137-test-0013",
+      "split": "test",
+      "dx": 11.445415341095558,
+      "dy": 10.867248472610525,
+      "half_width": 1.13875891094629,
+      "occupied": false,
+      "results": {
+        "coarse": {
+          "success": true,
+          "maneuver_seconds": 32.00000000000023,
+          "state": "COMPLETE",
+          "reason": "parked",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "ready",
+              "reason": "",
+              "wall_seconds": 0.5038351069997589,
+              "option": "bay",
+              "effort": "coarse"
+            }
+          ]
+        },
+        "full": {
+          "success": true,
+          "maneuver_seconds": 31.100000000000218,
+          "state": "COMPLETE",
+          "reason": "parked",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "ready",
+              "reason": "",
+              "wall_seconds": 0.5034823349997168,
+              "option": "bay",
+              "effort": "full"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "prospective-9137-test-0014",
+      "split": "test",
+      "dx": 9.899162761309789,
+      "dy": 8.872107484932501,
+      "half_width": 1.9914900206884996,
+      "occupied": false,
+      "results": {
+        "coarse": {
+          "success": true,
+          "maneuver_seconds": 27.400000000000166,
+          "state": "COMPLETE",
+          "reason": "parked",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "ready",
+              "reason": "",
+              "wall_seconds": 0.5030892049999238,
+              "option": "bay",
+              "effort": "coarse"
+            }
+          ]
+        },
+        "full": {
+          "success": true,
+          "maneuver_seconds": 27.10000000000016,
+          "state": "COMPLETE",
+          "reason": "parked",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "ready",
+              "reason": "",
+              "wall_seconds": 0.5030180360008671,
+              "option": "bay",
+              "effort": "full"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "prospective-9137-test-0015",
+      "split": "test",
+      "dx": 10.548909364068695,
+      "dy": 11.297399650721008,
+      "half_width": 1.2939476571508655,
+      "occupied": true,
+      "results": {
+        "coarse": {
+          "success": false,
+          "maneuver_seconds": null,
+          "state": "BLOCKED",
+          "reason": "no_feasible_compute_motion_pair",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "infeasible",
+              "reason": "",
+              "wall_seconds": 0.5011939209998673,
+              "option": "bay",
+              "effort": "coarse"
+            }
+          ]
+        },
+        "full": {
+          "success": false,
+          "maneuver_seconds": null,
+          "state": "BLOCKED",
+          "reason": "no_feasible_compute_motion_pair",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "infeasible",
+              "reason": "",
+              "wall_seconds": 0.50094917000024,
+              "option": "bay",
+              "effort": "full"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "prospective-9137-test-0016",
+      "split": "test",
+      "dx": 10.930133658896324,
+      "dy": 7.8093938270368675,
+      "half_width": 1.7846419190905043,
+      "occupied": false,
+      "results": {
+        "coarse": {
+          "success": false,
+          "maneuver_seconds": null,
+          "state": "BLOCKED",
+          "reason": "no_feasible_compute_motion_pair",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "infeasible",
+              "reason": "",
+              "wall_seconds": 0.5017000709995045,
+              "option": "bay",
+              "effort": "coarse"
+            }
+          ]
+        },
+        "full": {
+          "success": false,
+          "maneuver_seconds": null,
+          "state": "BLOCKED",
+          "reason": "no_feasible_compute_motion_pair",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "infeasible",
+              "reason": "",
+              "wall_seconds": 0.501119036000091,
+              "option": "bay",
+              "effort": "full"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "prospective-9137-test-0017",
+      "split": "test",
+      "dx": 6.698614626382202,
+      "dy": 10.920655042667496,
+      "half_width": 1.5726229974279171,
+      "occupied": false,
+      "results": {
+        "coarse": {
+          "success": true,
+          "maneuver_seconds": 25.70000000000014,
+          "state": "COMPLETE",
+          "reason": "parked",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "ready",
+              "reason": "",
+              "wall_seconds": 0.5033018289996107,
+              "option": "bay",
+              "effort": "coarse"
+            }
+          ]
+        },
+        "full": {
+          "success": true,
+          "maneuver_seconds": 25.70000000000014,
+          "state": "COMPLETE",
+          "reason": "parked",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "ready",
+              "reason": "",
+              "wall_seconds": 0.5022309709984256,
+              "option": "bay",
+              "effort": "full"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "prospective-9137-test-0018",
+      "split": "test",
+      "dx": 7.161099699671666,
+      "dy": 10.693601654777158,
+      "half_width": 1.1867892250479972,
+      "occupied": false,
+      "results": {
+        "coarse": {
+          "success": true,
+          "maneuver_seconds": 25.900000000000144,
+          "state": "COMPLETE",
+          "reason": "parked",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "ready",
+              "reason": "",
+              "wall_seconds": 0.5029330500001379,
+              "option": "bay",
+              "effort": "coarse"
+            }
+          ]
+        },
+        "full": {
+          "success": true,
+          "maneuver_seconds": 25.70000000000014,
+          "state": "COMPLETE",
+          "reason": "parked",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "ready",
+              "reason": "",
+              "wall_seconds": 0.502402684000117,
+              "option": "bay",
+              "effort": "full"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "prospective-9137-test-0019",
+      "split": "test",
+      "dx": 7.163245993879457,
+      "dy": 10.709144263876045,
+      "half_width": 1.9991894447436054,
+      "occupied": false,
+      "results": {
+        "coarse": {
+          "success": true,
+          "maneuver_seconds": 25.900000000000144,
+          "state": "COMPLETE",
+          "reason": "parked",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "ready",
+              "reason": "",
+              "wall_seconds": 0.5027840239999932,
+              "option": "bay",
+              "effort": "coarse"
+            }
+          ]
+        },
+        "full": {
+          "success": true,
+          "maneuver_seconds": 25.800000000000143,
+          "state": "COMPLETE",
+          "reason": "parked",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "ready",
+              "reason": "",
+              "wall_seconds": 0.5029674480010726,
+              "option": "bay",
+              "effort": "full"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "prospective-9137-test-0020",
+      "split": "test",
+      "dx": 7.398166349708997,
+      "dy": 6.503788137091818,
+      "half_width": 1.4513284918147966,
+      "occupied": false,
+      "results": {
+        "coarse": {
+          "success": false,
+          "maneuver_seconds": null,
+          "state": "BLOCKED",
+          "reason": "no_feasible_compute_motion_pair",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "infeasible",
+              "reason": "",
+              "wall_seconds": 0.5011723819989129,
+              "option": "bay",
+              "effort": "coarse"
+            }
+          ]
+        },
+        "full": {
+          "success": false,
+          "maneuver_seconds": null,
+          "state": "BLOCKED",
+          "reason": "no_feasible_compute_motion_pair",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "infeasible",
+              "reason": "",
+              "wall_seconds": 0.5008651190000819,
+              "option": "bay",
+              "effort": "full"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "prospective-9137-test-0021",
+      "split": "test",
+      "dx": 7.741773336926259,
+      "dy": 10.032966902058659,
+      "half_width": 1.428869548930552,
+      "occupied": false,
+      "results": {
+        "coarse": {
+          "success": true,
+          "maneuver_seconds": 25.70000000000014,
+          "state": "COMPLETE",
+          "reason": "parked",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "ready",
+              "reason": "",
+              "wall_seconds": 0.5026282859998901,
+              "option": "bay",
+              "effort": "coarse"
+            }
+          ]
+        },
+        "full": {
+          "success": true,
+          "maneuver_seconds": 25.100000000000133,
+          "state": "COMPLETE",
+          "reason": "parked",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "ready",
+              "reason": "",
+              "wall_seconds": 0.503010925000126,
+              "option": "bay",
+              "effort": "full"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "prospective-9137-test-0022",
+      "split": "test",
+      "dx": 9.04512990655126,
+      "dy": 9.016685145485765,
+      "half_width": 1.6109961093315208,
+      "occupied": false,
+      "results": {
+        "coarse": {
+          "success": true,
+          "maneuver_seconds": 26.30000000000015,
+          "state": "COMPLETE",
+          "reason": "parked",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "ready",
+              "reason": "",
+              "wall_seconds": 0.5025590540008125,
+              "option": "bay",
+              "effort": "coarse"
+            }
+          ]
+        },
+        "full": {
+          "success": true,
+          "maneuver_seconds": 25.50000000000014,
+          "state": "COMPLETE",
+          "reason": "parked",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "ready",
+              "reason": "",
+              "wall_seconds": 0.5028493010013335,
+              "option": "bay",
+              "effort": "full"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "prospective-9137-test-0023",
+      "split": "test",
+      "dx": 10.757755987581767,
+      "dy": 7.675330741277834,
+      "half_width": 1.2446962544879192,
+      "occupied": false,
+      "results": {
+        "coarse": {
+          "success": false,
+          "maneuver_seconds": null,
+          "state": "BLOCKED",
+          "reason": "no_feasible_compute_motion_pair",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "infeasible",
+              "reason": "",
+              "wall_seconds": 0.5012995200013393,
+              "option": "bay",
+              "effort": "coarse"
+            }
+          ]
+        },
+        "full": {
+          "success": false,
+          "maneuver_seconds": null,
+          "state": "BLOCKED",
+          "reason": "no_feasible_compute_motion_pair",
+          "collisions": 0,
+          "boundary_violations": 0,
+          "worker": [
+            {
+              "event": "worker_finished",
+              "time": 0.6,
+              "status": "infeasible",
+              "reason": "",
+              "wall_seconds": 0.5009901789999276,
+              "option": "bay",
+              "effort": "full"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

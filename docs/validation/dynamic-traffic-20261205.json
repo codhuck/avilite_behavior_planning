@@ -1,0 +1,241 @@
+{
+  "complete": true,
+  "expected_episodes": 12,
+  "records": [
+    {
+      "case": "clear",
+      "seed": 61,
+      "file": "clear-61.json",
+      "sha256": "af1aea98eef29ee1134fba4d0bccc292f3ebbc221a2b3892a2ad5dfe851dcbda",
+      "state": "COMPLETE",
+      "reason": "parked",
+      "seconds": 32.65000000000028,
+      "collisions": 0,
+      "contacts": 0,
+      "boundary": 0,
+      "clearance": null,
+      "peak_speed": 1.7597286528119658,
+      "yield_seconds": 0.45,
+      "dynamic_yield_events": 0,
+      "actor_travel_metres": {}
+    },
+    {
+      "case": "clear",
+      "seed": 62,
+      "file": "clear-62.json",
+      "sha256": "e9c558e806f73fd99ff027e1b146562d9f2a6862bb26d6b15566e5bcda8337ea",
+      "state": "COMPLETE",
+      "reason": "parked",
+      "seconds": 32.100000000000314,
+      "collisions": 0,
+      "contacts": 0,
+      "boundary": 0,
+      "clearance": null,
+      "peak_speed": 1.7596735907383816,
+      "yield_seconds": 0.45,
+      "dynamic_yield_events": 0,
+      "actor_travel_metres": {}
+    },
+    {
+      "case": "clear",
+      "seed": 63,
+      "file": "clear-63.json",
+      "sha256": "c41fa1ae0e362ae820704b849a6b5a39314f7b6488affd9ade8adc29fa434ded",
+      "state": "COMPLETE",
+      "reason": "parked",
+      "seconds": 32.20000000000031,
+      "collisions": 0,
+      "contacts": 0,
+      "boundary": 0,
+      "clearance": null,
+      "peak_speed": 1.7596940611122553,
+      "yield_seconds": 0.45,
+      "dynamic_yield_events": 0,
+      "actor_travel_metres": {}
+    },
+    {
+      "case": "pedestrian",
+      "seed": 61,
+      "file": "pedestrian-61.json",
+      "sha256": "228fb5d8b9adf160f5e5e74bbe13a100963bfe30a5d39d761c2dc7c84e7417a1",
+      "state": "COMPLETE",
+      "reason": "parked",
+      "seconds": 35.250000000000135,
+      "collisions": 0,
+      "contacts": 0,
+      "boundary": 0,
+      "clearance": 0.6138684614259811,
+      "peak_speed": 1.75970972343618,
+      "yield_seconds": 3.4000000000000004,
+      "dynamic_yield_events": 1,
+      "actor_travel_metres": {
+        "76": 27.07223510742189
+      }
+    },
+    {
+      "case": "pedestrian",
+      "seed": 62,
+      "file": "pedestrian-62.json",
+      "sha256": "7e4fc51c6264192d8dca7c9dc7153f660725f42d139f12386ab60147889f0c6f",
+      "state": "COMPLETE",
+      "reason": "parked",
+      "seconds": 35.800000000000104,
+      "collisions": 0,
+      "contacts": 0,
+      "boundary": 0,
+      "clearance": 0.6143933504910075,
+      "peak_speed": 1.7597262666460771,
+      "yield_seconds": 3.7,
+      "dynamic_yield_events": 1,
+      "actor_travel_metres": {
+        "80": 27.07223510742189
+      }
+    },
+    {
+      "case": "pedestrian",
+      "seed": 63,
+      "file": "pedestrian-63.json",
+      "sha256": "151c875e9c8dfbe6713b8f447740a626ce6da7b9aa2dd3fafa14dd84cd16d536",
+      "state": "COMPLETE",
+      "reason": "parked",
+      "seconds": 35.20000000000014,
+      "collisions": 0,
+      "contacts": 0,
+      "boundary": 0,
+      "clearance": 0.6146353096387909,
+      "peak_speed": 1.7597194815711334,
+      "yield_seconds": 3.5500000000000003,
+      "dynamic_yield_events": 1,
+      "actor_travel_metres": {
+        "83": 27.07223510742189
+      }
+    },
+    {
+      "case": "crossing_vehicle",
+      "seed": 61,
+      "file": "crossing-continuation/crossing_vehicle-61.json",
+      "sha256": "2ccfad16d2814cdcb58eb7f799c85cbaa27291d5ff4b1a6fcd33ff95b0f8d7d2",
+      "state": "COMPLETE",
+      "reason": "parked",
+      "seconds": 33.850000000000215,
+      "collisions": 0,
+      "contacts": 0,
+      "boundary": 0,
+      "clearance": 3.774074162962016,
+      "peak_speed": 1.759661390473306,
+      "yield_seconds": 2.35,
+      "dynamic_yield_events": 1,
+      "actor_travel_metres": {
+        "29": 32.227746106506366
+      }
+    },
+    {
+      "case": "crossing_vehicle",
+      "seed": 62,
+      "file": "crossing-continuation/crossing_vehicle-62.json",
+      "sha256": "b987de89c748ceb5df1f7b2746d2861ddb40db7d3aaf5290a552f5c311bb560d",
+      "state": "COMPLETE",
+      "reason": "parked",
+      "seconds": 34.30000000000019,
+      "collisions": 0,
+      "contacts": 0,
+      "boundary": 0,
+      "clearance": 3.773264660271746,
+      "peak_speed": 1.7596593143145587,
+      "yield_seconds": 2.5500000000000003,
+      "dynamic_yield_events": 1,
+      "actor_travel_metres": {
+        "33": 32.13589018659764
+      }
+    },
+    {
+      "case": "crossing_vehicle",
+      "seed": 63,
+      "file": "crossing-continuation/crossing_vehicle-63.json",
+      "sha256": "ed4104fd7cb733f726b3bfa478d8cbb9d7874b6fbe8ee33d0b27d2f29c283362",
+      "state": "COMPLETE",
+      "reason": "parked",
+      "seconds": 34.1000000000002,
+      "collisions": 0,
+      "contacts": 0,
+      "boundary": 0,
+      "clearance": 3.7655642860649143,
+      "peak_speed": 1.759665935835343,
+      "yield_seconds": 2.4000000000000004,
+      "dynamic_yield_events": 1,
+      "actor_travel_metres": {
+        "36": 32.20976240547809
+      }
+    },
+    {
+      "case": "mixed_occupied",
+      "seed": 61,
+      "file": "mixed-continuation/mixed_occupied-61.json",
+      "sha256": "0573589ccdf59813a900a80b22d4f5bb134a3c2149c7b8a47a0c3e18a6b95764",
+      "state": "COMPLETE",
+      "reason": "parked",
+      "seconds": 45.94999999999953,
+      "collisions": 0,
+      "contacts": 0,
+      "boundary": 0,
+      "clearance": 4.1827999433561365,
+      "peak_speed": 1.7598251139698384,
+      "yield_seconds": 10.200000000000001,
+      "dynamic_yield_events": 2,
+      "actor_travel_metres": {
+        "43": 27.067805290222182,
+        "44": 27.071212768554698,
+        "45": 29.064308166503913,
+        "46": 34.17384570705761
+      }
+    },
+    {
+      "case": "mixed_occupied",
+      "seed": 62,
+      "file": "mixed-continuation/mixed_occupied-62.json",
+      "sha256": "529e5f20211df5b919d52f4c3387730219bf67aa4b45666316f8dc2478c82c20",
+      "state": "COMPLETE",
+      "reason": "parked",
+      "seconds": 46.79999999999948,
+      "collisions": 0,
+      "contacts": 0,
+      "boundary": 0,
+      "clearance": 4.183758048500942,
+      "peak_speed": 1.759824049299311,
+      "yield_seconds": 10.3,
+      "dynamic_yield_events": 2,
+      "actor_travel_metres": {
+        "51": 27.07223510742189,
+        "52": 27.071212768554698,
+        "53": 29.064308166503913,
+        "54": 34.22555597766217
+      }
+    },
+    {
+      "case": "mixed_occupied",
+      "seed": 63,
+      "file": "mixed-continuation/mixed_occupied-63.json",
+      "sha256": "ee4bf17ea94a94a5acbd029a715d9415aa774b3a2524b1e4933d5c27b2210f59",
+      "state": "COMPLETE",
+      "reason": "parked",
+      "seconds": 46.19999999999951,
+      "collisions": 0,
+      "contacts": 0,
+      "boundary": 0,
+      "clearance": 4.191501456362418,
+      "peak_speed": 1.7598248999496562,
+      "yield_seconds": 10.3,
+      "dynamic_yield_events": 2,
+      "actor_travel_metres": {
+        "58": 27.07223510742189,
+        "59": 27.071212768554698,
+        "60": 29.064308166503913,
+        "61": 34.22775874189139
+      }
+    }
+  ],
+  "interruption": "interruption.json",
+  "sources_frozen_except_runner_resume_and_video": true,
+  "observations": "simulator tracks, not camera perception",
+  "parking_speed": 1.2
+}

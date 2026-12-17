@@ -135,8 +135,6 @@ class PlannerDispatcher(BehaviorPlanningPipeline):
             self._working_plan = None
             raise ValueError("Map changed: replace the global route before replanning")
         super().replan(pm, sensors)
-        if self.mode == "race" and self._working_plan.behavior_state == "OVERTAKE":
-            self._behavioral.passing_id = self._working_plan.race_leader
         if self.mode == "race":
             decision = (
                 self._working_plan.behavior_state,

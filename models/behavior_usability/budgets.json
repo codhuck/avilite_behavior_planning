@@ -1,0 +1,218 @@
+{
+  "schema": 1,
+  "actor_sha256": "cf4821a3d3afc9ab3142732012122deaccafb31b9b5b879cf5ff15dbd19b8b48",
+  "usability_sha256": "736b1370a758c2b87e74b069f96a1367438a0bce180f16057b7ae92d01c538c7",
+  "dataset_sha256": "720f4e680c647855d681304d22053a29086a70fdf1a3df1f51ef275057266a5c",
+  "geometry_ids": [
+    "validation-0006",
+    "validation-0012"
+  ],
+  "excluded_nominally_infeasible_groups": 6,
+  "split": "validation",
+  "supervision": "measured forced-action mission completion",
+  "entropy_edges": [
+    0.5,
+    0.8
+  ],
+  "guidance_strength": 2,
+  "table": [
+    {
+      "bucket": 0,
+      "steps": 2,
+      "draws": 8,
+      "count": 2,
+      "pooled": true,
+      "expected_utility": 1.0,
+      "p95_seconds": 0.0004767929008266947
+    },
+    {
+      "bucket": 0,
+      "steps": 6,
+      "draws": 16,
+      "count": 2,
+      "pooled": true,
+      "expected_utility": 1.0,
+      "p95_seconds": 0.0008095585496448621
+    },
+    {
+      "bucket": 0,
+      "steps": 12,
+      "draws": 24,
+      "count": 2,
+      "pooled": true,
+      "expected_utility": 1.0,
+      "p95_seconds": 0.0015366619989436003
+    },
+    {
+      "bucket": 0,
+      "steps": 12,
+      "draws": 48,
+      "count": 2,
+      "pooled": true,
+      "expected_utility": 1.0,
+      "p95_seconds": 0.0022711251002874634
+    },
+    {
+      "bucket": 1,
+      "steps": 2,
+      "draws": 8,
+      "count": 2,
+      "pooled": true,
+      "expected_utility": 1.0,
+      "p95_seconds": 0.0004767929008266947
+    },
+    {
+      "bucket": 1,
+      "steps": 6,
+      "draws": 16,
+      "count": 2,
+      "pooled": true,
+      "expected_utility": 1.0,
+      "p95_seconds": 0.0008095585496448621
+    },
+    {
+      "bucket": 1,
+      "steps": 12,
+      "draws": 24,
+      "count": 2,
+      "pooled": true,
+      "expected_utility": 1.0,
+      "p95_seconds": 0.0015366619989436003
+    },
+    {
+      "bucket": 1,
+      "steps": 12,
+      "draws": 48,
+      "count": 2,
+      "pooled": true,
+      "expected_utility": 1.0,
+      "p95_seconds": 0.0022711251002874634
+    },
+    {
+      "bucket": 2,
+      "steps": 2,
+      "draws": 8,
+      "count": 2,
+      "pooled": false,
+      "expected_utility": 1.0,
+      "p95_seconds": 0.0004767929008266947
+    },
+    {
+      "bucket": 2,
+      "steps": 6,
+      "draws": 16,
+      "count": 2,
+      "pooled": false,
+      "expected_utility": 1.0,
+      "p95_seconds": 0.0008095585496448621
+    },
+    {
+      "bucket": 2,
+      "steps": 12,
+      "draws": 24,
+      "count": 2,
+      "pooled": false,
+      "expected_utility": 1.0,
+      "p95_seconds": 0.0015366619989436003
+    },
+    {
+      "bucket": 2,
+      "steps": 12,
+      "draws": 48,
+      "count": 2,
+      "pooled": false,
+      "expected_utility": 1.0,
+      "p95_seconds": 0.0022711251002874634
+    }
+  ],
+  "measurements": [
+    {
+      "geometry": "validation-0006",
+      "action_index": 6,
+      "bucket": 2,
+      "entropy": 0.9999973015622156,
+      "steps": 2,
+      "draws": 8,
+      "seconds": 0.0004870690008829115,
+      "utility": 1.0,
+      "success": true
+    },
+    {
+      "geometry": "validation-0006",
+      "action_index": 6,
+      "bucket": 2,
+      "entropy": 0.9999973015622156,
+      "steps": 6,
+      "draws": 16,
+      "seconds": 0.0008158849996107165,
+      "utility": 1.0,
+      "success": true
+    },
+    {
+      "geometry": "validation-0006",
+      "action_index": 6,
+      "bucket": 2,
+      "entropy": 0.9999973015622156,
+      "steps": 12,
+      "draws": 24,
+      "seconds": 0.001535351000711671,
+      "utility": 1.0,
+      "success": true
+    },
+    {
+      "geometry": "validation-0006",
+      "action_index": 6,
+      "bucket": 2,
+      "entropy": 0.9999973015622156,
+      "steps": 12,
+      "draws": 48,
+      "seconds": 0.002114111000992125,
+      "utility": 1.0,
+      "success": true
+    },
+    {
+      "geometry": "validation-0012",
+      "action_index": 6,
+      "bucket": 2,
+      "entropy": 0.9999999999971044,
+      "steps": 2,
+      "draws": 8,
+      "seconds": 0.0002815469997585751,
+      "utility": 1.0,
+      "success": true
+    },
+    {
+      "geometry": "validation-0012",
+      "action_index": 6,
+      "bucket": 2,
+      "entropy": 0.9999999999971044,
+      "steps": 6,
+      "draws": 16,
+      "seconds": 0.0006893560002936283,
+      "utility": 1.0,
+      "success": true
+    },
+    {
+      "geometry": "validation-0012",
+      "action_index": 6,
+      "bucket": 2,
+      "entropy": 0.9999999999971044,
+      "steps": 12,
+      "draws": 24,
+      "seconds": 0.001536730998850544,
+      "utility": 1.0,
+      "success": true
+    },
+    {
+      "geometry": "validation-0012",
+      "action_index": 6,
+      "bucket": 2,
+      "entropy": 0.9999999999971044,
+      "steps": 12,
+      "draws": 48,
+      "seconds": 0.002279389000250376,
+      "utility": 1.0,
+      "success": true
+    }
+  ]
+}

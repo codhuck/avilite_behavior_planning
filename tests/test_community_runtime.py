@@ -28,6 +28,7 @@ def test_stopped_handover_runs_fresh_tick(demo, mode):
         original_perception = ex.perception
         ex.step(sim_dt=0.05, replan_dt=100, control_dt=100)
         assert task.last_result["status"] == "selected"
+        assert ex.local_planner.source_setting.c28_sample_distribution == 0
         demo.brake(ex)
         task.request(ex, "road-rules" if mode == "road" else "race")
         assert task.last_result["status"] == "selected"

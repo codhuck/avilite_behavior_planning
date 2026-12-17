@@ -43,6 +43,25 @@ def short_spec(api, **changes):
     return api.schema.ScenarioSpec.model_validate(data)
 
 
+def test_failed_backend_preserves_diagnostics_and_error_status(api, tmp_path):
+    class FailedBackend:
+        def run(self, emit):
+            emit(dict(time=0, note="last good frame"))
+            raise RuntimeError("lost walker")
+
+        def failure_diagnostics(self):
+            return {"contacts": [{"participant": "car", "other": "walker"}]}
+
+    result = api.runner.run_scenario(
+        short_spec(api), tmp_path / "failed", backend_factory=lambda spec: FailedBackend()
+    )
+    saved = json.loads((tmp_path / "failed/result.json").read_text())
+    assert result == saved
+    assert result["status"] == "error" and not result["passed"]
+    assert result["diagnostics"]["contacts"][0]["other"] == "walker"
+    assert "lost walker" in result["failures"][0]
+
+
 def test_seed_resolution_is_order_independent_and_replayable(api):
     schema = api.schema
     original = {

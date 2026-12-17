@@ -68,7 +68,12 @@ if not __name__.startswith("avlite.plugins."):
             ego, pm=pm, map=road_map, setting=ExecutionSettingsSchema(c46_npc_control=False)
         )
         task = plugin.PlanningCoordinatorTask()
-        local = ReferencePathPlanner(route, pm, PlanningSettings.model_copy(deep=True))
+        setting = PlanningSettings.model_copy(deep=True)
+        # Integration fixtures should not depend on RNG state from earlier tests.
+        # This changes only the demo, not the installed road/race profiles.
+        setting.c28_sample_distribution = 0
+        local = ReferencePathPlanner(route, pm, setting)
+        local.source_setting = setting
         tasks = [task]
         if mode == "race":
             tasks.append(plugin.RaceTrafficTask())
@@ -113,8 +118,13 @@ if not __name__.startswith("avlite.plugins."):
         ex.stop()
 
     def run(mode):
-        ex, task = create_stack(mode)
+        # The core lattice reads this field globally even when a copied setting
+        # is supplied. Bound the override to the standalone demo and restore it.
+        previous_distribution = PlanningSettings.c28_sample_distribution
+        PlanningSettings.c28_sample_distribution = 0
+        ex = None
         try:
+            ex, task = create_stack(mode)
             world = ex.world
             ex.task_runner.notify(ExecutionStarted())
             assert task.last_result["status"] == "selected", task.last_result
@@ -157,7 +167,11 @@ if not __name__.startswith("avlite.plugins."):
                 sim_seconds=ex.elapsed_sim_time,
             )
         finally:
-            ex.stop()
+            try:
+                if ex is not None:
+                    ex.stop()
+            finally:
+                PlanningSettings.c28_sample_distribution = previous_distribution
 
     def main():
         parser = argparse.ArgumentParser(description=__doc__)

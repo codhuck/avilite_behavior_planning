@@ -1,0 +1,76 @@
+{
+  "metadata": {
+    "schema": 1,
+    "features": [
+      "initial_distance_log",
+      "goal_forward",
+      "goal_lateral",
+      "full_search",
+      "elapsed",
+      "remaining_distance_log",
+      "distance_progress",
+      "recent_speed",
+      "speed",
+      "heading_error"
+    ],
+    "backend": "CARLA",
+    "label": "remaining time to parked; mission_deadline is right-censored",
+    "progress": false,
+    "ridge": 0.01,
+    "active_features": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "training_layouts": [
+      101,
+      102,
+      103
+    ],
+    "validation_layouts": [
+      104
+    ],
+    "source_protocol_sha256": "a751900d9c032dcde3b8a98cb42d2d5f61859ece3e7b579034a27f2f2e5e7ece",
+    "domain": "Audi A2, forward parking, generated CARLA pad; simulator localization"
+  },
+  "center": [
+    2.8560447039930894,
+    0.6044968771650583,
+    0.5532039985719657,
+    0.8330464716006885,
+    0.3816695352839927,
+    2.148331453882423,
+    0.42533523579844984,
+    0.23256095311951772,
+    0.2329415044043641,
+    0.31286666621429376
+  ],
+  "scale": [
+    0.05,
+    0.05,
+    0.05,
+    0.3729343745946896,
+    0.2386576074961595,
+    0.7230944770128046,
+    0.3137225625867019,
+    0.08705966885310949,
+    0.09643138656473998,
+    0.16741981737165096
+  ],
+  "coefficients": [
+    3.5392124514437797,
+    0.25613751454443734,
+    0.13183780676856205,
+    0.2155462643320871,
+    -0.06824582299209957,
+    -0.78476498682934,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "sigma": 0.49218959511328425
+}

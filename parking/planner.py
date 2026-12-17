@@ -63,6 +63,7 @@ class ParkingPlanner(LocalPlanningStrategy):
             raise ValueError("Parking requires a perception model")
         super().__init__(global_plan, pm)
         self.rear_offset = 0.0
+        self.cruise_speed = None  # None retains the validated legacy speed profile.
         self.sensor_occupancy = None
         self.sensor_ground_z = None
         self.request = None
@@ -104,6 +105,43 @@ class ParkingPlanner(LocalPlanningStrategy):
         self._obstacle_fingerprint = fingerprint
         self.obstacles = polygons
         self._observed_time = simulation_time
+
+    def export_solution(self):
+        """Detach a completed search result for asynchronous transport."""
+        from .precomputed import ParkingSolution
+
+        if self.poses is None or not self._segments:
+            raise ValueError("No parking solution to export")
+        return ParkingSolution(self._segments, rear_offset=self.rear_offset)
+
+    def install_solution(self, request, solution, obstacles, simulation_time):
+        """Validate against current observations before an atomic stopped handover.
+
+        A rejected result does not replace the current request or path. The
+        worker and controller must use the same rear-axle reference.
+        """
+        from .precomputed import ParkingSolution
+
+        if not isinstance(solution, ParkingSolution) or not math.isclose(
+            self.rear_offset, solution.rear_offset, abs_tol=1e-9
+        ):
+            raise ValueError("Unsupported asynchronous parking solution")
+        now = getattr(self.pm, "simulation_time", None)
+        if (
+            now is None
+            or not math.isfinite(now)
+            or not math.isfinite(simulation_time)
+            or not 0 <= now - simulation_time <= 0.3
+        ):
+            raise ValueError("Handover requires a fresh observation")
+        obstacles = None if obstacles is None else tuple(obstacles)
+        solution.validate(request, self.pm.ego_vehicle, obstacles)
+        self.request_parking(request)
+        self.update_obstacles(obstacles, simulation_time)
+        self._segments = [(d, np.asarray(p).copy()) for d, p in solution.segments]
+        self.poses = self._segments[0][1]
+        self._attempted_revision = self._revision
+        self.state, self.reason = "PARKING_APPROACH", "validated_async_handover"
 
     def _clear(self, poses, margin=0.15):
         ego = self.pm.ego_vehicle
@@ -162,8 +200,8 @@ class ParkingPlanner(LocalPlanningStrategy):
             distance = np.linalg.norm(entry - start)
             if distance < 0.5 or distance > 40:
                 continue
-            for scale in (0.25, 0.35, 0.5, 0.7, 0.9):
-                for end_scale in (0.35, 0.5, 0.7):
+            for scale in getattr(self, "curve_start_scales", (0.25, 0.35, 0.5, 0.7, 0.9)):
+                for end_scale in getattr(self, "curve_end_scales", (0.35, 0.5, 0.7)):
                     control = np.array(
                         [
                             start,
@@ -416,9 +454,12 @@ class ParkingPlanner(LocalPlanningStrategy):
                         "PARKING_APPROACH",
                         "following_" + self.request.parking_type.value,
                     )
-                    target_speed = min(
-                        0.4 if self.rear_offset else 0.6, remaining * 0.7, distance * 0.7
-                    )
+                    cruise = self.cruise_speed
+                    if cruise is None:
+                        cruise = 0.4 if self.rear_offset else 0.6
+                    if not math.isfinite(cruise) or not 0 < cruise <= 1.5:
+                        raise ValueError("Parking cruise speed must be in (0, 1.5] m/s")
+                    target_speed = min(cruise, remaining * 0.7, distance * 0.7)
         if (
             self.state == "PARKING_BLOCKED"
             and self.reason in ("goal_pose_not_reached", "tracking_error")

@@ -2,6 +2,7 @@
 
 import inspect
 import math
+from dataclasses import replace
 
 import numpy as np
 from avlite.c20_planning.c23_local_planning_strategy import (
@@ -61,7 +62,12 @@ class BehaviorPlanningPipeline(LocalPlanningPipeline):
                 for attr in ("pm", "env"):
                     if hasattr(stage, attr):
                         setattr(stage, attr, perception_model)
-        return super().replan(perception_model, sensors)
+        result = super().replan(perception_model, sensors)
+        # Report the selected path, not merely the behavior's initial request.
+        feedback = getattr(self._behavioral, "on_plan_selected", None)
+        if callable(feedback):
+            feedback(self._working_plan)
+        return result
 
 
 class PlanningSyncExecuter(SyncExecuter):
@@ -211,6 +217,13 @@ class PlanningBasicSim(BasicSim):
         if not math.isfinite(dt) or dt <= 0:
             raise ValueError("Control timestep must be positive")
         if not isinstance(cmd, DirectionalAckermannCommand):
+            # Core Euler integration updates heading after acceleration. Passing
+            # a negative terminal speed rotates a stationary braked car before
+            # the speed clamp below. Bound braking before that integration.
+            if isinstance(cmd, ControlCommand):
+                cmd = replace(
+                    cmd, acceleration=max(cmd.acceleration, -max(0.0, self.ego_state.velocity) / dt)
+                )
             super().control_ego_state(cmd, dt)
             # Negative acceleration is braking; reverse requires direction=-1.
             self.ego_state.velocity = max(0.0, self.ego_state.velocity)

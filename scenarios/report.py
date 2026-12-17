@@ -115,7 +115,8 @@ def write_report(directory):
             preview.append(frames[-1])
         visual.append(
             dict(
-                result=result,
+                # The local replay command contains absolute paths. Keep it in result.json only.
+                result={key: value for key, value in result.items() if key != "replay_command"},
                 route=route,
                 frames=preview,
                 frame_count=len(frames),

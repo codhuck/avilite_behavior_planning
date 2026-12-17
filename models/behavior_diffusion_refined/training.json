@@ -1,0 +1,2467 @@
+{
+  "protocol": "3 seeds; shared data and normalization; checkpoint and seed chosen on validation only; no test access",
+  "torch": "2.7.1+cu126",
+  "models": {
+    "d3pm-4401.npz": {
+      "history": [
+        {
+          "epoch": 1,
+          "training_loss": 3.018973445892334,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.5325,
+              "near_optimal_action_rate": 0.41,
+              "mean_surrogate_regret_on_success": 0.5517459923112896,
+              "median_inference_seconds": 0.0030478805010716314,
+              "p95_inference_seconds": 0.0031862627999544196,
+              "mean_proposal_entropy": 3.020401987561321
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.53,
+              "near_optimal_action_rate": 0.4075,
+              "mean_surrogate_regret_on_success": 0.5543201554496333,
+              "median_inference_seconds": 0.0030580789998566615,
+              "p95_inference_seconds": 0.003160867799851985,
+              "mean_proposal_entropy": 3.020266862818362
+            }
+          ],
+          "selection_key": [
+            0.40874999999999995,
+            0.53125,
+            -0.5530330738804614
+          ]
+        },
+        {
+          "epoch": 20,
+          "training_loss": 0.9375430202484131,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.8075,
+              "near_optimal_action_rate": 0.7975,
+              "mean_surrogate_regret_on_success": 0.05887682297650505,
+              "median_inference_seconds": 0.003099266999925021,
+              "p95_inference_seconds": 0.0032326116991498568,
+              "mean_proposal_entropy": 1.0515541447272208
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.805,
+              "near_optimal_action_rate": 0.7925,
+              "mean_surrogate_regret_on_success": 0.06976825998436591,
+              "median_inference_seconds": 0.0030984364993855706,
+              "p95_inference_seconds": 0.0032302009001796248,
+              "mean_proposal_entropy": 1.0453231102738294
+            }
+          ],
+          "selection_key": [
+            0.7949999999999999,
+            0.80625,
+            -0.06432254148043548
+          ]
+        },
+        {
+          "epoch": 40,
+          "training_loss": 0.7514268708229065,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9,
+              "near_optimal_action_rate": 0.895,
+              "mean_surrogate_regret_on_success": 0.03297661145528157,
+              "median_inference_seconds": 0.003165818000525178,
+              "p95_inference_seconds": 0.0033000501010064906,
+              "mean_proposal_entropy": 0.8624070756914061
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.8925,
+              "near_optimal_action_rate": 0.89,
+              "mean_surrogate_regret_on_success": 0.03262657678427817,
+              "median_inference_seconds": 0.0031418295002367813,
+              "p95_inference_seconds": 0.003257718800978182,
+              "mean_proposal_entropy": 0.8595910318934571
+            }
+          ],
+          "selection_key": [
+            0.8925000000000001,
+            0.89625,
+            -0.03280159411977987
+          ]
+        },
+        {
+          "epoch": 60,
+          "training_loss": 0.6798908114433289,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.895,
+              "near_optimal_action_rate": 0.89,
+              "mean_surrogate_regret_on_success": 0.030420063594200093,
+              "median_inference_seconds": 0.003140013000120234,
+              "p95_inference_seconds": 0.003248406348757271,
+              "mean_proposal_entropy": 0.7719829734545379
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.895,
+              "near_optimal_action_rate": 0.89,
+              "mean_surrogate_regret_on_success": 0.031918962574537905,
+              "median_inference_seconds": 0.0031330480005635764,
+              "p95_inference_seconds": 0.0032277597496431555,
+              "mean_proposal_entropy": 0.7657264317680432
+            }
+          ],
+          "selection_key": [
+            0.89,
+            0.895,
+            -0.031169513084369
+          ]
+        },
+        {
+          "epoch": 80,
+          "training_loss": 0.6417694568634034,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.8925,
+              "near_optimal_action_rate": 0.8875,
+              "mean_surrogate_regret_on_success": 0.030961477455972622,
+              "median_inference_seconds": 0.003139859000839351,
+              "p95_inference_seconds": 0.0032484662501701678,
+              "mean_proposal_entropy": 0.7119330866962372
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.8975,
+              "near_optimal_action_rate": 0.895,
+              "mean_surrogate_regret_on_success": 0.030295098392412192,
+              "median_inference_seconds": 0.0031513320000158274,
+              "p95_inference_seconds": 0.0032557561007706677,
+              "mean_proposal_entropy": 0.7006715588711643
+            }
+          ],
+          "selection_key": [
+            0.89125,
+            0.895,
+            -0.030628287924192407
+          ]
+        },
+        {
+          "epoch": 100,
+          "training_loss": 0.5978758978843689,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.925,
+              "near_optimal_action_rate": 0.925,
+              "mean_surrogate_regret_on_success": 0.017249122825828758,
+              "median_inference_seconds": 0.003101298500041594,
+              "p95_inference_seconds": 0.003189399049824715,
+              "mean_proposal_entropy": 0.6847381497428293
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.935,
+              "near_optimal_action_rate": 0.9325,
+              "mean_surrogate_regret_on_success": 0.0265435560501833,
+              "median_inference_seconds": 0.0030747249993510195,
+              "p95_inference_seconds": 0.0031775201990967617,
+              "mean_proposal_entropy": 0.6816323367751977
+            }
+          ],
+          "selection_key": [
+            0.92875,
+            0.93,
+            -0.021896339438006028
+          ]
+        },
+        {
+          "epoch": 120,
+          "training_loss": 0.5915745949745178,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.8975,
+              "near_optimal_action_rate": 0.8975,
+              "mean_surrogate_regret_on_success": 0.01921781258330704,
+              "median_inference_seconds": 0.003134410500024387,
+              "p95_inference_seconds": 0.003252115248596965,
+              "mean_proposal_entropy": 0.6637032273542275
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.8975,
+              "near_optimal_action_rate": 0.8975,
+              "mean_surrogate_regret_on_success": 0.022318757676148483,
+              "median_inference_seconds": 0.003132866499981901,
+              "p95_inference_seconds": 0.0032402937486040173,
+              "mean_proposal_entropy": 0.6599571539978523
+            }
+          ],
+          "selection_key": [
+            0.8975,
+            0.8975,
+            -0.02076828512972776
+          ]
+        },
+        {
+          "epoch": 140,
+          "training_loss": 0.5841681027412414,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9275,
+              "near_optimal_action_rate": 0.9275,
+              "mean_surrogate_regret_on_success": 0.019393679266670003,
+              "median_inference_seconds": 0.003120444500382291,
+              "p95_inference_seconds": 0.003205068849911186,
+              "mean_proposal_entropy": 0.6386284574423248
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9275,
+              "near_optimal_action_rate": 0.9275,
+              "mean_surrogate_regret_on_success": 0.023433633891720013,
+              "median_inference_seconds": 0.0031014215001050616,
+              "p95_inference_seconds": 0.00320090689965582,
+              "mean_proposal_entropy": 0.6381746134757811
+            }
+          ],
+          "selection_key": [
+            0.9275,
+            0.9275,
+            -0.021413656579195008
+          ]
+        },
+        {
+          "epoch": 160,
+          "training_loss": 0.5709310579299927,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.915,
+              "near_optimal_action_rate": 0.915,
+              "mean_surrogate_regret_on_success": 0.020451326839259414,
+              "median_inference_seconds": 0.003150616998937039,
+              "p95_inference_seconds": 0.0032562667500315,
+              "mean_proposal_entropy": 0.6276528713686932
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.92,
+              "near_optimal_action_rate": 0.92,
+              "mean_surrogate_regret_on_success": 0.016702330630758534,
+              "median_inference_seconds": 0.0031319479994635913,
+              "p95_inference_seconds": 0.003221072351152543,
+              "mean_proposal_entropy": 0.6346617656503604
+            }
+          ],
+          "selection_key": [
+            0.9175,
+            0.9175,
+            -0.018576828735008974
+          ]
+        }
+      ],
+      "selection_key": [
+        0.92875,
+        0.93,
+        -0.021896339438006028
+      ],
+      "numpy_max_logit_error": 3.24249267578125e-05,
+      "checkpoint_sha256": "cc571c57517beafde75923d7bfcefe92495edf1b2a72188acf05071544ede03a"
+    },
+    "d3pm-4402.npz": {
+      "history": [
+        {
+          "epoch": 1,
+          "training_loss": 3.097805070877075,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.52,
+              "near_optimal_action_rate": 0.4325,
+              "mean_surrogate_regret_on_success": 0.47016841631669265,
+              "median_inference_seconds": 0.0031120095009100623,
+              "p95_inference_seconds": 0.003209104149846098,
+              "mean_proposal_entropy": 3.1193078190809462
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.52,
+              "near_optimal_action_rate": 0.4325,
+              "mean_surrogate_regret_on_success": 0.47016841631669265,
+              "median_inference_seconds": 0.0030958084998928825,
+              "p95_inference_seconds": 0.003187073449316813,
+              "mean_proposal_entropy": 3.1192649511292667
+            }
+          ],
+          "selection_key": [
+            0.4325,
+            0.52,
+            -0.47016841631669265
+          ]
+        },
+        {
+          "epoch": 20,
+          "training_loss": 0.9267073321342468,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.805,
+              "near_optimal_action_rate": 0.8,
+              "mean_surrogate_regret_on_success": 0.040400516912803885,
+              "median_inference_seconds": 0.0031316525000875117,
+              "p95_inference_seconds": 0.00326208665037484,
+              "mean_proposal_entropy": 1.0119571410610961
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.8075,
+              "near_optimal_action_rate": 0.8025,
+              "mean_surrogate_regret_on_success": 0.04960622285541735,
+              "median_inference_seconds": 0.0031351590005215257,
+              "p95_inference_seconds": 0.00326134465094583,
+              "mean_proposal_entropy": 1.0039627693047364
+            }
+          ],
+          "selection_key": [
+            0.80125,
+            0.80625,
+            -0.04500336988411062
+          ]
+        },
+        {
+          "epoch": 40,
+          "training_loss": 0.7610679316520691,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.85,
+              "near_optimal_action_rate": 0.8475,
+              "mean_surrogate_regret_on_success": 0.03341540729298311,
+              "median_inference_seconds": 0.0031768284998179297,
+              "p95_inference_seconds": 0.0032849796503796823,
+              "mean_proposal_entropy": 0.876036067147893
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.85,
+              "near_optimal_action_rate": 0.8475,
+              "mean_surrogate_regret_on_success": 0.03608962227316464,
+              "median_inference_seconds": 0.003188306000083685,
+              "p95_inference_seconds": 0.003295846348555642,
+              "mean_proposal_entropy": 0.8717805199753164
+            }
+          ],
+          "selection_key": [
+            0.8475,
+            0.85,
+            -0.034752514783073875
+          ]
+        },
+        {
+          "epoch": 60,
+          "training_loss": 0.6700408697128296,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.91,
+              "near_optimal_action_rate": 0.9075,
+              "mean_surrogate_regret_on_success": 0.023108377561464416,
+              "median_inference_seconds": 0.003174182000293513,
+              "p95_inference_seconds": 0.0032850672499989742,
+              "mean_proposal_entropy": 0.7838871792025706
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9075,
+              "near_optimal_action_rate": 0.905,
+              "mean_surrogate_regret_on_success": 0.03365852944450273,
+              "median_inference_seconds": 0.0031707259995528148,
+              "p95_inference_seconds": 0.0032811162506732215,
+              "mean_proposal_entropy": 0.7776939611009607
+            }
+          ],
+          "selection_key": [
+            0.90625,
+            0.90875,
+            -0.028383453502983574
+          ]
+        },
+        {
+          "epoch": 80,
+          "training_loss": 0.6335106706619262,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9325,
+              "near_optimal_action_rate": 0.9325,
+              "mean_surrogate_regret_on_success": 0.020763397216796875,
+              "median_inference_seconds": 0.0031791414994586376,
+              "p95_inference_seconds": 0.0033033694004188864,
+              "mean_proposal_entropy": 0.7110466849452368
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9275,
+              "near_optimal_action_rate": 0.9275,
+              "mean_surrogate_regret_on_success": 0.026225467897811026,
+              "median_inference_seconds": 0.0031808950006961823,
+              "p95_inference_seconds": 0.003310559749661479,
+              "mean_proposal_entropy": 0.6996777767908827
+            }
+          ],
+          "selection_key": [
+            0.9299999999999999,
+            0.9299999999999999,
+            -0.02349443255730395
+          ]
+        },
+        {
+          "epoch": 100,
+          "training_loss": 0.6123340964317322,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9225,
+              "near_optimal_action_rate": 0.92,
+              "mean_surrogate_regret_on_success": 0.031248831813574483,
+              "median_inference_seconds": 0.0031475219993808423,
+              "p95_inference_seconds": 0.0032397227993897102,
+              "mean_proposal_entropy": 0.6752705797301343
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.92,
+              "near_optimal_action_rate": 0.92,
+              "mean_surrogate_regret_on_success": 0.03209284077519956,
+              "median_inference_seconds": 0.0031433340000148746,
+              "p95_inference_seconds": 0.003258276249289338,
+              "mean_proposal_entropy": 0.6731646766001725
+            }
+          ],
+          "selection_key": [
+            0.92,
+            0.92125,
+            -0.03167083629438702
+          ]
+        },
+        {
+          "epoch": 120,
+          "training_loss": 0.5932908368110656,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.94,
+              "near_optimal_action_rate": 0.94,
+              "mean_surrogate_regret_on_success": 0.03235763184567715,
+              "median_inference_seconds": 0.0031485879990214016,
+              "p95_inference_seconds": 0.0032816352014378935,
+              "mean_proposal_entropy": 0.6611332452867035
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9375,
+              "near_optimal_action_rate": 0.9375,
+              "mean_surrogate_regret_on_success": 0.028342488606770834,
+              "median_inference_seconds": 0.003143535500385042,
+              "p95_inference_seconds": 0.00326269055094599,
+              "mean_proposal_entropy": 0.6550383314295642
+            }
+          ],
+          "selection_key": [
+            0.93875,
+            0.93875,
+            -0.030350060226223993
+          ]
+        },
+        {
+          "epoch": 140,
+          "training_loss": 0.5918737256526947,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9325,
+              "near_optimal_action_rate": 0.9325,
+              "mean_surrogate_regret_on_success": 0.023907438999206707,
+              "median_inference_seconds": 0.0031555859995933133,
+              "p95_inference_seconds": 0.003260836201297934,
+              "mean_proposal_entropy": 0.6378287432907421
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9325,
+              "near_optimal_action_rate": 0.9325,
+              "mean_surrogate_regret_on_success": 0.025866761603879546,
+              "median_inference_seconds": 0.003165265999996336,
+              "p95_inference_seconds": 0.0032567997505793755,
+              "mean_proposal_entropy": 0.6369279301854591
+            }
+          ],
+          "selection_key": [
+            0.9325,
+            0.9325,
+            -0.024887100301543126
+          ]
+        },
+        {
+          "epoch": 160,
+          "training_loss": 0.5633550071716309,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9125,
+              "near_optimal_action_rate": 0.9125,
+              "mean_surrogate_regret_on_success": 0.02032823431981753,
+              "median_inference_seconds": 0.0031853090004005935,
+              "p95_inference_seconds": 0.003302071150210395,
+              "mean_proposal_entropy": 0.6116586560051096
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9125,
+              "near_optimal_action_rate": 0.9125,
+              "mean_surrogate_regret_on_success": 0.025802863134096746,
+              "median_inference_seconds": 0.0031813270006750827,
+              "p95_inference_seconds": 0.003281879650967312,
+              "mean_proposal_entropy": 0.6067187356193542
+            }
+          ],
+          "selection_key": [
+            0.9125,
+            0.9125,
+            -0.02306554872695714
+          ]
+        }
+      ],
+      "selection_key": [
+        0.93875,
+        0.93875,
+        -0.030350060226223993
+      ],
+      "numpy_max_logit_error": 4.76837158203125e-05,
+      "checkpoint_sha256": "354ef8fc0695084dcf5150a1b5cfd77a3a972f118cb8f59a3533fc66b2e9ac97"
+    },
+    "d3pm-4403.npz": {
+      "history": [
+        {
+          "epoch": 1,
+          "training_loss": 3.0366641426086427,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.5375,
+              "near_optimal_action_rate": 0.43,
+              "mean_surrogate_regret_on_success": 0.5566889474558275,
+              "median_inference_seconds": 0.0031454405007025343,
+              "p95_inference_seconds": 0.003232366850352264,
+              "mean_proposal_entropy": 3.014180342938543
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.5375,
+              "near_optimal_action_rate": 0.43,
+              "mean_surrogate_regret_on_success": 0.5566889474558275,
+              "median_inference_seconds": 0.003153140999529569,
+              "p95_inference_seconds": 0.003282608600966341,
+              "mean_proposal_entropy": 3.013917663730757
+            }
+          ],
+          "selection_key": [
+            0.43,
+            0.5375,
+            -0.5566889474558275
+          ]
+        },
+        {
+          "epoch": 20,
+          "training_loss": 0.9351714038848877,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.8,
+              "near_optimal_action_rate": 0.79,
+              "mean_surrogate_regret_on_success": 0.0681197464466095,
+              "median_inference_seconds": 0.003187678499671165,
+              "p95_inference_seconds": 0.0032733257507970848,
+              "mean_proposal_entropy": 1.0102388595113452
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.8025,
+              "near_optimal_action_rate": 0.79,
+              "mean_surrogate_regret_on_success": 0.06628132163549881,
+              "median_inference_seconds": 0.0031742334986120113,
+              "p95_inference_seconds": 0.003271976151245326,
+              "mean_proposal_entropy": 1.010518257003927
+            }
+          ],
+          "selection_key": [
+            0.79,
+            0.80125,
+            -0.06720053404105415
+          ]
+        },
+        {
+          "epoch": 40,
+          "training_loss": 0.7257259202003479,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.8925,
+              "near_optimal_action_rate": 0.89,
+              "mean_surrogate_regret_on_success": 0.023023316840163798,
+              "median_inference_seconds": 0.00311835149932449,
+              "p95_inference_seconds": 0.0032233447000180604,
+              "mean_proposal_entropy": 0.8535359901412248
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.895,
+              "near_optimal_action_rate": 0.8925,
+              "mean_surrogate_regret_on_success": 0.03425531014383838,
+              "median_inference_seconds": 0.003135137500066776,
+              "p95_inference_seconds": 0.0032622599994283517,
+              "mean_proposal_entropy": 0.8638887389495674
+            }
+          ],
+          "selection_key": [
+            0.89125,
+            0.89375,
+            -0.028639313492001092
+          ]
+        },
+        {
+          "epoch": 60,
+          "training_loss": 0.665878381729126,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.93,
+              "near_optimal_action_rate": 0.9275,
+              "mean_surrogate_regret_on_success": 0.02872661877703923,
+              "median_inference_seconds": 0.0032076714996946976,
+              "p95_inference_seconds": 0.003299261199481407,
+              "mean_proposal_entropy": 0.7348539845648281
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9275,
+              "near_optimal_action_rate": 0.925,
+              "mean_surrogate_regret_on_success": 0.029071257763474457,
+              "median_inference_seconds": 0.003209475498806569,
+              "p95_inference_seconds": 0.0033222775503418235,
+              "mean_proposal_entropy": 0.7437844139906935
+            }
+          ],
+          "selection_key": [
+            0.92625,
+            0.92875,
+            -0.028898938270256844
+          ]
+        },
+        {
+          "epoch": 80,
+          "training_loss": 0.6212302708625793,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.925,
+              "near_optimal_action_rate": 0.92,
+              "mean_surrogate_regret_on_success": 0.026009884396114864,
+              "median_inference_seconds": 0.0032034779997047735,
+              "p95_inference_seconds": 0.0033217426489500212,
+              "mean_proposal_entropy": 0.7196977975394386
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9275,
+              "near_optimal_action_rate": 0.925,
+              "mean_surrogate_regret_on_success": 0.018365237912077788,
+              "median_inference_seconds": 0.0031910235002214904,
+              "p95_inference_seconds": 0.0033106536500781656,
+              "mean_proposal_entropy": 0.7049812201508644
+            }
+          ],
+          "selection_key": [
+            0.9225000000000001,
+            0.92625,
+            -0.022187561154096327
+          ]
+        },
+        {
+          "epoch": 100,
+          "training_loss": 0.595092521905899,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9125,
+              "near_optimal_action_rate": 0.91,
+              "mean_surrogate_regret_on_success": 0.021139756294145978,
+              "median_inference_seconds": 0.0031066595001902897,
+              "p95_inference_seconds": 0.0031871504009359343,
+              "mean_proposal_entropy": 0.6748915221739893
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9125,
+              "near_optimal_action_rate": 0.91,
+              "mean_surrogate_regret_on_success": 0.021445418057376393,
+              "median_inference_seconds": 0.003122914499726903,
+              "p95_inference_seconds": 0.0032372983495406516,
+              "mean_proposal_entropy": 0.6768516677216635
+            }
+          ],
+          "selection_key": [
+            0.91,
+            0.9125,
+            -0.021292587175761185
+          ]
+        },
+        {
+          "epoch": 120,
+          "training_loss": 0.586315438747406,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9025,
+              "near_optimal_action_rate": 0.9025,
+              "mean_surrogate_regret_on_success": 0.02010326966684611,
+              "median_inference_seconds": 0.0031147925001278054,
+              "p95_inference_seconds": 0.003211572950658592,
+              "mean_proposal_entropy": 0.6581187122127312
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9075,
+              "near_optimal_action_rate": 0.9075,
+              "mean_surrogate_regret_on_success": 0.0228800024868043,
+              "median_inference_seconds": 0.003113790500719915,
+              "p95_inference_seconds": 0.0032000249499105848,
+              "mean_proposal_entropy": 0.6599778510635957
+            }
+          ],
+          "selection_key": [
+            0.905,
+            0.905,
+            -0.021491636076825207
+          ]
+        },
+        {
+          "epoch": 140,
+          "training_loss": 0.5730409955978394,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9175,
+              "near_optimal_action_rate": 0.915,
+              "mean_surrogate_regret_on_success": 0.02284089486020787,
+              "median_inference_seconds": 0.0031687475011494826,
+              "p95_inference_seconds": 0.0032564827001806407,
+              "mean_proposal_entropy": 0.6379754445338176
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.92,
+              "near_optimal_action_rate": 0.9175,
+              "mean_surrogate_regret_on_success": 0.02229917049407959,
+              "median_inference_seconds": 0.003164020499752951,
+              "p95_inference_seconds": 0.0032647157513565617,
+              "mean_proposal_entropy": 0.6333736541616082
+            }
+          ],
+          "selection_key": [
+            0.91625,
+            0.91875,
+            -0.02257003267714373
+          ]
+        },
+        {
+          "epoch": 160,
+          "training_loss": 0.5694358801841736,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9275,
+              "near_optimal_action_rate": 0.9275,
+              "mean_surrogate_regret_on_success": 0.025452323358335263,
+              "median_inference_seconds": 0.0031649874999857275,
+              "p95_inference_seconds": 0.0033010153490977243,
+              "mean_proposal_entropy": 0.6264525582778928
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9275,
+              "near_optimal_action_rate": 0.9275,
+              "mean_surrogate_regret_on_success": 0.022217537193606807,
+              "median_inference_seconds": 0.0031760159999976167,
+              "p95_inference_seconds": 0.0033025021000867125,
+              "mean_proposal_entropy": 0.6269462252346514
+            }
+          ],
+          "selection_key": [
+            0.9275,
+            0.9275,
+            -0.023834930275971035
+          ]
+        }
+      ],
+      "selection_key": [
+        0.9275,
+        0.9275,
+        -0.023834930275971035
+      ],
+      "numpy_max_logit_error": 2.574920654296875e-05,
+      "checkpoint_sha256": "b18f4c0112ed05003451b6022498136fdf57af56613dafea8a0eff4254b2df7b"
+    },
+    "classifier-4401.npz": {
+      "history": [
+        {
+          "epoch": 1,
+          "training_loss": 3.0205714321136474,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.535,
+              "near_optimal_action_rate": 0.4125,
+              "mean_surrogate_regret_on_success": 0.5506683955682772,
+              "median_inference_seconds": 0.0003268885002398747,
+              "p95_inference_seconds": 0.000347417148623208,
+              "mean_proposal_entropy": 3.0289378271388703
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.535,
+              "near_optimal_action_rate": 0.4125,
+              "mean_surrogate_regret_on_success": 0.5506683955682772,
+              "median_inference_seconds": 0.0003251395010011038,
+              "p95_inference_seconds": 0.00034349695088167206,
+              "mean_proposal_entropy": 3.0289378271388703
+            }
+          ],
+          "selection_key": [
+            0.4125,
+            0.535,
+            -0.5506683955682772
+          ]
+        },
+        {
+          "epoch": 20,
+          "training_loss": 1.0811784434318543,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.7725,
+              "near_optimal_action_rate": 0.7675,
+              "mean_surrogate_regret_on_success": 0.03382642060807608,
+              "median_inference_seconds": 0.00032118899980559945,
+              "p95_inference_seconds": 0.000337851950644108,
+              "mean_proposal_entropy": 1.1657278953406098
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.7725,
+              "near_optimal_action_rate": 0.7675,
+              "mean_surrogate_regret_on_success": 0.03382642060807608,
+              "median_inference_seconds": 0.00032034549985837657,
+              "p95_inference_seconds": 0.00033858280112326606,
+              "mean_proposal_entropy": 1.1657278953406098
+            }
+          ],
+          "selection_key": [
+            0.7675,
+            0.7725,
+            -0.03382642060807608
+          ]
+        },
+        {
+          "epoch": 40,
+          "training_loss": 0.9196347784996033,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9075,
+              "near_optimal_action_rate": 0.9,
+              "mean_surrogate_regret_on_success": 0.03131962085229963,
+              "median_inference_seconds": 0.00032264600031339796,
+              "p95_inference_seconds": 0.00034185174963567987,
+              "mean_proposal_entropy": 0.9796003122065209
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9075,
+              "near_optimal_action_rate": 0.9,
+              "mean_surrogate_regret_on_success": 0.03131962085229963,
+              "median_inference_seconds": 0.0003229455005566706,
+              "p95_inference_seconds": 0.00034280664931429783,
+              "mean_proposal_entropy": 0.9796003122065209
+            }
+          ],
+          "selection_key": [
+            0.9,
+            0.9075,
+            -0.03131962085229963
+          ]
+        },
+        {
+          "epoch": 60,
+          "training_loss": 0.8419841170310974,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9125,
+              "near_optimal_action_rate": 0.91,
+              "mean_surrogate_regret_on_success": 0.022408456671727847,
+              "median_inference_seconds": 0.0003190165007254109,
+              "p95_inference_seconds": 0.0003387456992641091,
+              "mean_proposal_entropy": 0.8688178916735109
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9125,
+              "near_optimal_action_rate": 0.91,
+              "mean_surrogate_regret_on_success": 0.022408456671727847,
+              "median_inference_seconds": 0.0003185145005772938,
+              "p95_inference_seconds": 0.0003359587987688428,
+              "mean_proposal_entropy": 0.8688178916735109
+            }
+          ],
+          "selection_key": [
+            0.91,
+            0.9125,
+            -0.022408456671727847
+          ]
+        },
+        {
+          "epoch": 80,
+          "training_loss": 0.7985846066474914,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.93,
+              "near_optimal_action_rate": 0.9275,
+              "mean_surrogate_regret_on_success": 0.013574738656320879,
+              "median_inference_seconds": 0.0003273924994573463,
+              "p95_inference_seconds": 0.000349588899371156,
+              "mean_proposal_entropy": 0.7914295207004067
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.93,
+              "near_optimal_action_rate": 0.9275,
+              "mean_surrogate_regret_on_success": 0.013574738656320879,
+              "median_inference_seconds": 0.00032683399967936566,
+              "p95_inference_seconds": 0.00034667345007619586,
+              "mean_proposal_entropy": 0.7914295207004067
+            }
+          ],
+          "selection_key": [
+            0.9275,
+            0.93,
+            -0.013574738656320879
+          ]
+        },
+        {
+          "epoch": 100,
+          "training_loss": 0.7699673438072204,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9125,
+              "near_optimal_action_rate": 0.9125,
+              "mean_surrogate_regret_on_success": 0.012867146322171981,
+              "median_inference_seconds": 0.0003214264997950522,
+              "p95_inference_seconds": 0.0003440562999458052,
+              "mean_proposal_entropy": 0.7700123725639346
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9125,
+              "near_optimal_action_rate": 0.9125,
+              "mean_surrogate_regret_on_success": 0.012867146322171981,
+              "median_inference_seconds": 0.00032071949954115553,
+              "p95_inference_seconds": 0.00033979705003730484,
+              "mean_proposal_entropy": 0.7700123725639346
+            }
+          ],
+          "selection_key": [
+            0.9125,
+            0.9125,
+            -0.012867146322171981
+          ]
+        },
+        {
+          "epoch": 120,
+          "training_loss": 0.7519867992401124,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9175,
+              "near_optimal_action_rate": 0.9175,
+              "mean_surrogate_regret_on_success": 0.014350402582568759,
+              "median_inference_seconds": 0.0003219284999431693,
+              "p95_inference_seconds": 0.00034542395005701107,
+              "mean_proposal_entropy": 0.7326930583077291
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9175,
+              "near_optimal_action_rate": 0.9175,
+              "mean_surrogate_regret_on_success": 0.014350402582568759,
+              "median_inference_seconds": 0.00032097749954118626,
+              "p95_inference_seconds": 0.00034038599978885025,
+              "mean_proposal_entropy": 0.7326930583077291
+            }
+          ],
+          "selection_key": [
+            0.9175,
+            0.9175,
+            -0.014350402582568759
+          ]
+        },
+        {
+          "epoch": 140,
+          "training_loss": 0.7403016996383667,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9125,
+              "near_optimal_action_rate": 0.9125,
+              "mean_surrogate_regret_on_success": 0.010969752481538956,
+              "median_inference_seconds": 0.00032437599929835415,
+              "p95_inference_seconds": 0.00034822244924725965,
+              "mean_proposal_entropy": 0.7091836257475224
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9125,
+              "near_optimal_action_rate": 0.9125,
+              "mean_surrogate_regret_on_success": 0.010969752481538956,
+              "median_inference_seconds": 0.0003242154998588376,
+              "p95_inference_seconds": 0.000348885800667631,
+              "mean_proposal_entropy": 0.7091836257475224
+            }
+          ],
+          "selection_key": [
+            0.9125,
+            0.9125,
+            -0.010969752481538956
+          ]
+        },
+        {
+          "epoch": 160,
+          "training_loss": 0.7281327986717224,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9125,
+              "near_optimal_action_rate": 0.9125,
+              "mean_surrogate_regret_on_success": 0.014201443815884524,
+              "median_inference_seconds": 0.00032120449941430707,
+              "p95_inference_seconds": 0.00034574355113363707,
+              "mean_proposal_entropy": 0.6794492816066408
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9125,
+              "near_optimal_action_rate": 0.9125,
+              "mean_surrogate_regret_on_success": 0.014201443815884524,
+              "median_inference_seconds": 0.00031966699953045463,
+              "p95_inference_seconds": 0.00034032415060210043,
+              "mean_proposal_entropy": 0.6794492816066408
+            }
+          ],
+          "selection_key": [
+            0.9125,
+            0.9125,
+            -0.014201443815884524
+          ]
+        }
+      ],
+      "selection_key": [
+        0.9275,
+        0.93,
+        -0.013574738656320879
+      ],
+      "numpy_max_logit_error": 2.6702880859375e-05,
+      "checkpoint_sha256": "299582c44bfe2e836ab9e8a2de9994b452cbeff8bb56ff0047f67ba02520289a"
+    },
+    "classifier-4402.npz": {
+      "history": [
+        {
+          "epoch": 1,
+          "training_loss": 3.0999095249176025,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.515,
+              "near_optimal_action_rate": 0.4325,
+              "mean_surrogate_regret_on_success": 0.45648604457818187,
+              "median_inference_seconds": 3.683799968712265e-05,
+              "p95_inference_seconds": 4.041580014018109e-05,
+              "mean_proposal_entropy": 3.1227377832137826
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.515,
+              "near_optimal_action_rate": 0.4325,
+              "mean_surrogate_regret_on_success": 0.45648604457818187,
+              "median_inference_seconds": 3.672399998322362e-05,
+              "p95_inference_seconds": 4.024870004286639e-05,
+              "mean_proposal_entropy": 3.1227377832137826
+            }
+          ],
+          "selection_key": [
+            0.4325,
+            0.515,
+            -0.45648604457818187
+          ]
+        },
+        {
+          "epoch": 20,
+          "training_loss": 1.0701133441925048,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.7875,
+              "near_optimal_action_rate": 0.785,
+              "mean_surrogate_regret_on_success": 0.026950230674138143,
+              "median_inference_seconds": 3.683250088215573e-05,
+              "p95_inference_seconds": 4.0236100176116445e-05,
+              "mean_proposal_entropy": 1.124280111192685
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.7875,
+              "near_optimal_action_rate": 0.785,
+              "mean_surrogate_regret_on_success": 0.026950230674138143,
+              "median_inference_seconds": 3.647250014182646e-05,
+              "p95_inference_seconds": 3.9189950257423334e-05,
+              "mean_proposal_entropy": 1.124280111192685
+            }
+          ],
+          "selection_key": [
+            0.785,
+            0.7875,
+            -0.026950230674138143
+          ]
+        },
+        {
+          "epoch": 40,
+          "training_loss": 0.9348913836479187,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.92,
+              "near_optimal_action_rate": 0.9125,
+              "mean_surrogate_regret_on_success": 0.04200039220892865,
+              "median_inference_seconds": 3.715349976118887e-05,
+              "p95_inference_seconds": 3.993365007772809e-05,
+              "mean_proposal_entropy": 0.9682224920593145
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.92,
+              "near_optimal_action_rate": 0.9125,
+              "mean_surrogate_regret_on_success": 0.04200039220892865,
+              "median_inference_seconds": 3.713799924298655e-05,
+              "p95_inference_seconds": 4.00256000830268e-05,
+              "mean_proposal_entropy": 0.9682224920593145
+            }
+          ],
+          "selection_key": [
+            0.9125,
+            0.92,
+            -0.04200039220892865
+          ]
+        },
+        {
+          "epoch": 60,
+          "training_loss": 0.8505552530288696,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.925,
+              "near_optimal_action_rate": 0.92,
+              "mean_surrogate_regret_on_success": 0.0257737804103542,
+              "median_inference_seconds": 3.674749950732803e-05,
+              "p95_inference_seconds": 4.020789956484805e-05,
+              "mean_proposal_entropy": 0.8610540092057272
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.925,
+              "near_optimal_action_rate": 0.92,
+              "mean_surrogate_regret_on_success": 0.0257737804103542,
+              "median_inference_seconds": 3.661599930637749e-05,
+              "p95_inference_seconds": 3.9748651215631976e-05,
+              "mean_proposal_entropy": 0.8610540092057272
+            }
+          ],
+          "selection_key": [
+            0.92,
+            0.925,
+            -0.0257737804103542
+          ]
+        },
+        {
+          "epoch": 80,
+          "training_loss": 0.8057746410369873,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9375,
+              "near_optimal_action_rate": 0.935,
+              "mean_surrogate_regret_on_success": 0.017759145100911457,
+              "median_inference_seconds": 3.7195501136011444e-05,
+              "p95_inference_seconds": 4.100405021745246e-05,
+              "mean_proposal_entropy": 0.7936615053416258
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9375,
+              "near_optimal_action_rate": 0.935,
+              "mean_surrogate_regret_on_success": 0.017759145100911457,
+              "median_inference_seconds": 3.708849908434786e-05,
+              "p95_inference_seconds": 4.0291500499733954e-05,
+              "mean_proposal_entropy": 0.7936615053416258
+            }
+          ],
+          "selection_key": [
+            0.935,
+            0.9375,
+            -0.017759145100911457
+          ]
+        },
+        {
+          "epoch": 100,
+          "training_loss": 0.7739089322090149,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.925,
+              "near_optimal_action_rate": 0.9225,
+              "mean_surrogate_regret_on_success": 0.019089152361895588,
+              "median_inference_seconds": 3.706350071297493e-05,
+              "p95_inference_seconds": 4.031705102534033e-05,
+              "mean_proposal_entropy": 0.7368357013733038
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.925,
+              "near_optimal_action_rate": 0.9225,
+              "mean_surrogate_regret_on_success": 0.019089152361895588,
+              "median_inference_seconds": 3.693049984576646e-05,
+              "p95_inference_seconds": 3.960745007134391e-05,
+              "mean_proposal_entropy": 0.7368357013733038
+            }
+          ],
+          "selection_key": [
+            0.9225,
+            0.925,
+            -0.019089152361895588
+          ]
+        },
+        {
+          "epoch": 120,
+          "training_loss": 0.7572432684898377,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.925,
+              "near_optimal_action_rate": 0.9225,
+              "mean_surrogate_regret_on_success": 0.020310876176163957,
+              "median_inference_seconds": 3.777950132644037e-05,
+              "p95_inference_seconds": 4.0803450519888426e-05,
+              "mean_proposal_entropy": 0.7135243775900756
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.925,
+              "near_optimal_action_rate": 0.9225,
+              "mean_surrogate_regret_on_success": 0.020310876176163957,
+              "median_inference_seconds": 3.760149957088288e-05,
+              "p95_inference_seconds": 4.029779993288685e-05,
+              "mean_proposal_entropy": 0.7135243775900756
+            }
+          ],
+          "selection_key": [
+            0.9225,
+            0.925,
+            -0.020310876176163957
+          ]
+        },
+        {
+          "epoch": 140,
+          "training_loss": 0.7420304489135742,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.92,
+              "near_optimal_action_rate": 0.92,
+              "mean_surrogate_regret_on_success": 0.01233542483785878,
+              "median_inference_seconds": 3.714250033226563e-05,
+              "p95_inference_seconds": 4.01172000238148e-05,
+              "mean_proposal_entropy": 0.6847922735360156
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.92,
+              "near_optimal_action_rate": 0.92,
+              "mean_surrogate_regret_on_success": 0.01233542483785878,
+              "median_inference_seconds": 3.690850007842528e-05,
+              "p95_inference_seconds": 3.9369399837596573e-05,
+              "mean_proposal_entropy": 0.6847922735360156
+            }
+          ],
+          "selection_key": [
+            0.92,
+            0.92,
+            -0.01233542483785878
+          ]
+        },
+        {
+          "epoch": 160,
+          "training_loss": 0.735641131401062,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.925,
+              "near_optimal_action_rate": 0.925,
+              "mean_surrogate_regret_on_success": 0.009797544737119933,
+              "median_inference_seconds": 3.74509991161176e-05,
+              "p95_inference_seconds": 4.032544966321438e-05,
+              "mean_proposal_entropy": 0.6801025574565549
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.925,
+              "near_optimal_action_rate": 0.925,
+              "mean_surrogate_regret_on_success": 0.009797544737119933,
+              "median_inference_seconds": 3.754249974008417e-05,
+              "p95_inference_seconds": 4.03816507969168e-05,
+              "mean_proposal_entropy": 0.6801025574565549
+            }
+          ],
+          "selection_key": [
+            0.925,
+            0.925,
+            -0.009797544737119933
+          ]
+        }
+      ],
+      "selection_key": [
+        0.935,
+        0.9375,
+        -0.017759145100911457
+      ],
+      "numpy_max_logit_error": 5.054473876953125e-05,
+      "numpy_max_probability_error": 4.161044057648944e-06,
+      "checkpoint_sha256": "485fb6507916aad78868ececc0d6649d2ac29cb820c3aad05600076ceef79e0f"
+    },
+    "classifier-4403.npz": {
+      "history": [
+        {
+          "epoch": 1,
+          "training_loss": 3.0359453105926515,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.545,
+              "near_optimal_action_rate": 0.44,
+              "mean_surrogate_regret_on_success": 0.5621784542678693,
+              "median_inference_seconds": 3.7087999771756586e-05,
+              "p95_inference_seconds": 3.992295069110696e-05,
+              "mean_proposal_entropy": 3.022817608159769
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.545,
+              "near_optimal_action_rate": 0.44,
+              "mean_surrogate_regret_on_success": 0.5621784542678693,
+              "median_inference_seconds": 3.658100013126386e-05,
+              "p95_inference_seconds": 3.917210133295157e-05,
+              "mean_proposal_entropy": 3.022817608159769
+            }
+          ],
+          "selection_key": [
+            0.44,
+            0.545,
+            -0.5621784542678693
+          ]
+        },
+        {
+          "epoch": 20,
+          "training_loss": 1.0799351954460144,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.8225,
+              "near_optimal_action_rate": 0.8125,
+              "mean_surrogate_regret_on_success": 0.042843520097819505,
+              "median_inference_seconds": 3.784849923249567e-05,
+              "p95_inference_seconds": 4.1000700730364766e-05,
+              "mean_proposal_entropy": 1.1722089385777286
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.8225,
+              "near_optimal_action_rate": 0.8125,
+              "mean_surrogate_regret_on_success": 0.042843520097819505,
+              "median_inference_seconds": 3.717749950737925e-05,
+              "p95_inference_seconds": 4.019780053567956e-05,
+              "mean_proposal_entropy": 1.1722089385777286
+            }
+          ],
+          "selection_key": [
+            0.8125,
+            0.8225,
+            -0.042843520097819505
+          ]
+        },
+        {
+          "epoch": 40,
+          "training_loss": 0.9117458534240722,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.915,
+              "near_optimal_action_rate": 0.9125,
+              "mean_surrogate_regret_on_success": 0.02018375084048412,
+              "median_inference_seconds": 3.724550060724141e-05,
+              "p95_inference_seconds": 4.0502650062990145e-05,
+              "mean_proposal_entropy": 0.9551364351319238
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.915,
+              "near_optimal_action_rate": 0.9125,
+              "mean_surrogate_regret_on_success": 0.02018375084048412,
+              "median_inference_seconds": 3.87780000892235e-05,
+              "p95_inference_seconds": 4.762484923048753e-05,
+              "mean_proposal_entropy": 0.9551364351319238
+            }
+          ],
+          "selection_key": [
+            0.9125,
+            0.915,
+            -0.02018375084048412
+          ]
+        },
+        {
+          "epoch": 60,
+          "training_loss": 0.8330545067787171,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9075,
+              "near_optimal_action_rate": 0.905,
+              "mean_surrogate_regret_on_success": 0.0171989514479624,
+              "median_inference_seconds": 3.7245000385155436e-05,
+              "p95_inference_seconds": 4.026469896416529e-05,
+              "mean_proposal_entropy": 0.8518622184862116
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9075,
+              "near_optimal_action_rate": 0.905,
+              "mean_surrogate_regret_on_success": 0.0171989514479624,
+              "median_inference_seconds": 3.726449995156145e-05,
+              "p95_inference_seconds": 3.992630017819465e-05,
+              "mean_proposal_entropy": 0.8518622184862116
+            }
+          ],
+          "selection_key": [
+            0.905,
+            0.9075,
+            -0.0171989514479624
+          ]
+        },
+        {
+          "epoch": 80,
+          "training_loss": 0.7900964212417603,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.8975,
+              "near_optimal_action_rate": 0.895,
+              "mean_surrogate_regret_on_success": 0.021463521675811174,
+              "median_inference_seconds": 3.807849952863762e-05,
+              "p95_inference_seconds": 3.988684939031372e-05,
+              "mean_proposal_entropy": 0.8019925662361709
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.8975,
+              "near_optimal_action_rate": 0.895,
+              "mean_surrogate_regret_on_success": 0.021463521675811174,
+              "median_inference_seconds": 3.666800057544606e-05,
+              "p95_inference_seconds": 3.990494997196947e-05,
+              "mean_proposal_entropy": 0.8019925662361709
+            }
+          ],
+          "selection_key": [
+            0.895,
+            0.8975,
+            -0.021463521675811174
+          ]
+        },
+        {
+          "epoch": 100,
+          "training_loss": 0.7703055572509766,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.915,
+              "near_optimal_action_rate": 0.9125,
+              "mean_surrogate_regret_on_success": 0.013977389518029052,
+              "median_inference_seconds": 3.74114997612196e-05,
+              "p95_inference_seconds": 4.032679971714969e-05,
+              "mean_proposal_entropy": 0.7503343020225227
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.915,
+              "near_optimal_action_rate": 0.9125,
+              "mean_surrogate_regret_on_success": 0.013977389518029052,
+              "median_inference_seconds": 3.6916999306413345e-05,
+              "p95_inference_seconds": 3.9661050686845555e-05,
+              "mean_proposal_entropy": 0.7503343020225227
+            }
+          ],
+          "selection_key": [
+            0.9125,
+            0.915,
+            -0.013977389518029052
+          ]
+        },
+        {
+          "epoch": 120,
+          "training_loss": 0.7511298298835755,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.92,
+              "near_optimal_action_rate": 0.9175,
+              "mean_surrogate_regret_on_success": 0.014427661895751953,
+              "median_inference_seconds": 3.706450024765218e-05,
+              "p95_inference_seconds": 3.969029958170722e-05,
+              "mean_proposal_entropy": 0.7030386515508136
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.92,
+              "near_optimal_action_rate": 0.9175,
+              "mean_surrogate_regret_on_success": 0.014427661895751953,
+              "median_inference_seconds": 3.67184993592673e-05,
+              "p95_inference_seconds": 3.904484992744983e-05,
+              "mean_proposal_entropy": 0.7030386515508136
+            }
+          ],
+          "selection_key": [
+            0.9175,
+            0.92,
+            -0.014427661895751953
+          ]
+        },
+        {
+          "epoch": 140,
+          "training_loss": 0.7381619048118592,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9075,
+              "near_optimal_action_rate": 0.9075,
+              "mean_surrogate_regret_on_success": 0.010826263217558217,
+              "median_inference_seconds": 3.731699962372659e-05,
+              "p95_inference_seconds": 4.041949960083002e-05,
+              "mean_proposal_entropy": 0.6879040210467872
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9075,
+              "near_optimal_action_rate": 0.9075,
+              "mean_surrogate_regret_on_success": 0.010826263217558217,
+              "median_inference_seconds": 3.662649942270946e-05,
+              "p95_inference_seconds": 3.945685020880773e-05,
+              "mean_proposal_entropy": 0.6879040210467872
+            }
+          ],
+          "selection_key": [
+            0.9075,
+            0.9075,
+            -0.010826263217558217
+          ]
+        },
+        {
+          "epoch": 160,
+          "training_loss": 0.7286344981193542,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.91,
+              "near_optimal_action_rate": 0.91,
+              "mean_surrogate_regret_on_success": 0.010728631700788225,
+              "median_inference_seconds": 3.687549997266615e-05,
+              "p95_inference_seconds": 4.0295398684975224e-05,
+              "mean_proposal_entropy": 0.682378321368185
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.91,
+              "near_optimal_action_rate": 0.91,
+              "mean_surrogate_regret_on_success": 0.010728631700788225,
+              "median_inference_seconds": 3.693999951792648e-05,
+              "p95_inference_seconds": 3.9784050477464904e-05,
+              "mean_proposal_entropy": 0.682378321368185
+            }
+          ],
+          "selection_key": [
+            0.91,
+            0.91,
+            -0.010728631700788225
+          ]
+        }
+      ],
+      "selection_key": [
+        0.9175,
+        0.92,
+        -0.014427661895751953
+      ],
+      "numpy_max_logit_error": 4.696846008300781e-05,
+      "numpy_max_probability_error": 3.1667711855587477e-06,
+      "checkpoint_sha256": "2d7d8cd5cc7940a5339efe7ac4d638faa82397277f3aecd3afed59da379f13a3"
+    },
+    "classifier64-4401.npz": {
+      "history": [
+        {
+          "epoch": 1,
+          "training_loss": 2.59034686088562,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.5575,
+              "near_optimal_action_rate": 0.515,
+              "mean_surrogate_regret_on_success": 0.25103085778753853,
+              "median_inference_seconds": 5.1607000386866275e-05,
+              "p95_inference_seconds": 5.527600069399341e-05,
+              "mean_proposal_entropy": 2.1173591420660665
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.5575,
+              "near_optimal_action_rate": 0.515,
+              "mean_surrogate_regret_on_success": 0.25103085778753853,
+              "median_inference_seconds": 5.198350027058041e-05,
+              "p95_inference_seconds": 5.5483349933638236e-05,
+              "mean_proposal_entropy": 2.1173591420660665
+            }
+          ],
+          "selection_key": [
+            0.515,
+            0.5575,
+            -0.25103085778753853
+          ]
+        },
+        {
+          "epoch": 20,
+          "training_loss": 0.9709386801719666,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.825,
+              "near_optimal_action_rate": 0.8225,
+              "mean_surrogate_regret_on_success": 0.027615581859241834,
+              "median_inference_seconds": 5.2182998842909e-05,
+              "p95_inference_seconds": 5.63006489755935e-05,
+              "mean_proposal_entropy": 1.0341418059562364
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.825,
+              "near_optimal_action_rate": 0.8225,
+              "mean_surrogate_regret_on_success": 0.027615581859241834,
+              "median_inference_seconds": 5.219000013312325e-05,
+              "p95_inference_seconds": 5.625489911835757e-05,
+              "mean_proposal_entropy": 1.0341418059562364
+            }
+          ],
+          "selection_key": [
+            0.8225,
+            0.825,
+            -0.027615581859241834
+          ]
+        },
+        {
+          "epoch": 40,
+          "training_loss": 0.8127465867996215,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9175,
+              "near_optimal_action_rate": 0.915,
+              "mean_surrogate_regret_on_success": 0.031361712421968134,
+              "median_inference_seconds": 5.189849889575271e-05,
+              "p95_inference_seconds": 5.6257199867104644e-05,
+              "mean_proposal_entropy": 0.8169921600828574
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9175,
+              "near_optimal_action_rate": 0.915,
+              "mean_surrogate_regret_on_success": 0.031361712421968134,
+              "median_inference_seconds": 5.1782500122499187e-05,
+              "p95_inference_seconds": 5.6150350064854135e-05,
+              "mean_proposal_entropy": 0.8169921600828574
+            }
+          ],
+          "selection_key": [
+            0.915,
+            0.9175,
+            -0.031361712421968134
+          ]
+        },
+        {
+          "epoch": 60,
+          "training_loss": 0.7610967826843261,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9125,
+              "near_optimal_action_rate": 0.91,
+              "mean_surrogate_regret_on_success": 0.023214653746722495,
+              "median_inference_seconds": 5.1956500101368874e-05,
+              "p95_inference_seconds": 5.579939970630221e-05,
+              "mean_proposal_entropy": 0.7530892033303949
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9125,
+              "near_optimal_action_rate": 0.91,
+              "mean_surrogate_regret_on_success": 0.023214653746722495,
+              "median_inference_seconds": 5.195099947741255e-05,
+              "p95_inference_seconds": 5.6111599315045154e-05,
+              "mean_proposal_entropy": 0.7530892033303949
+            }
+          ],
+          "selection_key": [
+            0.91,
+            0.9125,
+            -0.023214653746722495
+          ]
+        },
+        {
+          "epoch": 80,
+          "training_loss": 0.73205486536026,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9175,
+              "near_optimal_action_rate": 0.915,
+              "mean_surrogate_regret_on_success": 0.016411778712467538,
+              "median_inference_seconds": 5.227600013313349e-05,
+              "p95_inference_seconds": 5.670814935001544e-05,
+              "mean_proposal_entropy": 0.7183196230044763
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9175,
+              "near_optimal_action_rate": 0.915,
+              "mean_surrogate_regret_on_success": 0.016411778712467538,
+              "median_inference_seconds": 5.144549959368305e-05,
+              "p95_inference_seconds": 5.51825490219926e-05,
+              "mean_proposal_entropy": 0.7183196230044763
+            }
+          ],
+          "selection_key": [
+            0.915,
+            0.9175,
+            -0.016411778712467538
+          ]
+        },
+        {
+          "epoch": 100,
+          "training_loss": 0.7185214591026307,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9175,
+              "near_optimal_action_rate": 0.915,
+              "mean_surrogate_regret_on_success": 0.016180069634959875,
+              "median_inference_seconds": 5.161399985809112e-05,
+              "p95_inference_seconds": 5.589785005213344e-05,
+              "mean_proposal_entropy": 0.6975943408412523
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9175,
+              "near_optimal_action_rate": 0.915,
+              "mean_surrogate_regret_on_success": 0.016180069634959875,
+              "median_inference_seconds": 5.144500028109178e-05,
+              "p95_inference_seconds": 5.548184944927925e-05,
+              "mean_proposal_entropy": 0.6975943408412523
+            }
+          ],
+          "selection_key": [
+            0.915,
+            0.9175,
+            -0.016180069634959875
+          ]
+        },
+        {
+          "epoch": 120,
+          "training_loss": 0.7117461347579956,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.92,
+              "near_optimal_action_rate": 0.9175,
+              "mean_surrogate_regret_on_success": 0.015991065813147503,
+              "median_inference_seconds": 5.1860500207112636e-05,
+              "p95_inference_seconds": 5.620880028800457e-05,
+              "mean_proposal_entropy": 0.663622435619657
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.92,
+              "near_optimal_action_rate": 0.9175,
+              "mean_surrogate_regret_on_success": 0.015991065813147503,
+              "median_inference_seconds": 5.138500000612112e-05,
+              "p95_inference_seconds": 5.542395047086756e-05,
+              "mean_proposal_entropy": 0.663622435619657
+            }
+          ],
+          "selection_key": [
+            0.9175,
+            0.92,
+            -0.015991065813147503
+          ]
+        },
+        {
+          "epoch": 140,
+          "training_loss": 0.7078133702278138,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9225,
+              "near_optimal_action_rate": 0.92,
+              "mean_surrogate_regret_on_success": 0.016531414455837674,
+              "median_inference_seconds": 5.1498000175342895e-05,
+              "p95_inference_seconds": 5.552394995902432e-05,
+              "mean_proposal_entropy": 0.6503554349329286
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9225,
+              "near_optimal_action_rate": 0.92,
+              "mean_surrogate_regret_on_success": 0.016531414455837674,
+              "median_inference_seconds": 5.1417000577203e-05,
+              "p95_inference_seconds": 5.4597401049250036e-05,
+              "mean_proposal_entropy": 0.6503554349329286
+            }
+          ],
+          "selection_key": [
+            0.92,
+            0.9225,
+            -0.016531414455837674
+          ]
+        },
+        {
+          "epoch": 160,
+          "training_loss": 0.7024905014038086,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.92,
+              "near_optimal_action_rate": 0.9175,
+              "mean_surrogate_regret_on_success": 0.01953807084456734,
+              "median_inference_seconds": 5.1669000640686136e-05,
+              "p95_inference_seconds": 5.6161049997172086e-05,
+              "mean_proposal_entropy": 0.6390721755029772
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.92,
+              "near_optimal_action_rate": 0.9175,
+              "mean_surrogate_regret_on_success": 0.01953807084456734,
+              "median_inference_seconds": 5.146750118001364e-05,
+              "p95_inference_seconds": 5.5715149665047646e-05,
+              "mean_proposal_entropy": 0.6390721755029772
+            }
+          ],
+          "selection_key": [
+            0.9175,
+            0.92,
+            -0.01953807084456734
+          ]
+        }
+      ],
+      "selection_key": [
+        0.92,
+        0.9225,
+        -0.016531414455837674
+      ],
+      "numpy_max_logit_error": 3.0517578125e-05,
+      "numpy_max_probability_error": 5.2095548594977e-06,
+      "checkpoint_sha256": "9e27940049d2171559e067201bc3cf920d8ff9ee4f9c65af099ea23d90da5ae7"
+    },
+    "classifier64-4402.npz": {
+      "history": [
+        {
+          "epoch": 1,
+          "training_loss": 2.623863739967346,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.545,
+              "near_optimal_action_rate": 0.5025,
+              "mean_surrogate_regret_on_success": 0.2501734987311407,
+              "median_inference_seconds": 5.1457500376272947e-05,
+              "p95_inference_seconds": 5.5121249624789924e-05,
+              "mean_proposal_entropy": 2.1813364329780063
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.545,
+              "near_optimal_action_rate": 0.5025,
+              "mean_surrogate_regret_on_success": 0.2501734987311407,
+              "median_inference_seconds": 5.134550065122312e-05,
+              "p95_inference_seconds": 5.460604961626814e-05,
+              "mean_proposal_entropy": 2.1813364329780063
+            }
+          ],
+          "selection_key": [
+            0.5025,
+            0.545,
+            -0.2501734987311407
+          ]
+        },
+        {
+          "epoch": 20,
+          "training_loss": 0.9788832592964173,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.8525,
+              "near_optimal_action_rate": 0.8475,
+              "mean_surrogate_regret_on_success": 0.03112693406270047,
+              "median_inference_seconds": 5.170149961486459e-05,
+              "p95_inference_seconds": 5.549079987758886e-05,
+              "mean_proposal_entropy": 1.0097042492683528
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.8525,
+              "near_optimal_action_rate": 0.8475,
+              "mean_surrogate_regret_on_success": 0.03112693406270047,
+              "median_inference_seconds": 5.1500001063686796e-05,
+              "p95_inference_seconds": 5.4848649324412686e-05,
+              "mean_proposal_entropy": 1.0097042492683528
+            }
+          ],
+          "selection_key": [
+            0.8475,
+            0.8525,
+            -0.03112693406270047
+          ]
+        },
+        {
+          "epoch": 40,
+          "training_loss": 0.827994990348816,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9275,
+              "near_optimal_action_rate": 0.92,
+              "mean_surrogate_regret_on_success": 0.02319288125256644,
+              "median_inference_seconds": 5.1958999392809346e-05,
+              "p95_inference_seconds": 5.536949975066818e-05,
+              "mean_proposal_entropy": 0.8521868838373022
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9275,
+              "near_optimal_action_rate": 0.92,
+              "mean_surrogate_regret_on_success": 0.02319288125256644,
+              "median_inference_seconds": 5.1854000048479065e-05,
+              "p95_inference_seconds": 5.674625144820311e-05,
+              "mean_proposal_entropy": 0.8521868838373022
+            }
+          ],
+          "selection_key": [
+            0.92,
+            0.9275,
+            -0.02319288125256644
+          ]
+        },
+        {
+          "epoch": 60,
+          "training_loss": 0.7645958042144776,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9275,
+              "near_optimal_action_rate": 0.925,
+              "mean_surrogate_regret_on_success": 0.014581993905039168,
+              "median_inference_seconds": 5.177449929760769e-05,
+              "p95_inference_seconds": 5.588224985331179e-05,
+              "mean_proposal_entropy": 0.7534291633424399
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9275,
+              "near_optimal_action_rate": 0.925,
+              "mean_surrogate_regret_on_success": 0.014581993905039168,
+              "median_inference_seconds": 5.154650079930434e-05,
+              "p95_inference_seconds": 5.461285090859746e-05,
+              "mean_proposal_entropy": 0.7534291633424399
+            }
+          ],
+          "selection_key": [
+            0.925,
+            0.9275,
+            -0.014581993905039168
+          ]
+        },
+        {
+          "epoch": 80,
+          "training_loss": 0.7373194813728332,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.94,
+              "near_optimal_action_rate": 0.935,
+              "mean_surrogate_regret_on_success": 0.030268207509466943,
+              "median_inference_seconds": 5.157249961484922e-05,
+              "p95_inference_seconds": 5.593390014837496e-05,
+              "mean_proposal_entropy": 0.7307344704436086
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.94,
+              "near_optimal_action_rate": 0.935,
+              "mean_surrogate_regret_on_success": 0.030268207509466943,
+              "median_inference_seconds": 5.138000051374547e-05,
+              "p95_inference_seconds": 5.501835157701862e-05,
+              "mean_proposal_entropy": 0.7307344704436086
+            }
+          ],
+          "selection_key": [
+            0.935,
+            0.94,
+            -0.030268207509466943
+          ]
+        },
+        {
+          "epoch": 100,
+          "training_loss": 0.7213496065139771,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.925,
+              "near_optimal_action_rate": 0.925,
+              "mean_surrogate_regret_on_success": 0.013189625095676732,
+              "median_inference_seconds": 5.170149961486459e-05,
+              "p95_inference_seconds": 5.569495124291279e-05,
+              "mean_proposal_entropy": 0.6840908934025508
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.925,
+              "near_optimal_action_rate": 0.925,
+              "mean_surrogate_regret_on_success": 0.013189625095676732,
+              "median_inference_seconds": 5.184849942452274e-05,
+              "p95_inference_seconds": 5.6000300355663056e-05,
+              "mean_proposal_entropy": 0.6840908934025508
+            }
+          ],
+          "selection_key": [
+            0.925,
+            0.925,
+            -0.013189625095676732
+          ]
+        },
+        {
+          "epoch": 120,
+          "training_loss": 0.7132678985595703,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.925,
+              "near_optimal_action_rate": 0.925,
+              "mean_surrogate_regret_on_success": 0.018163845990155195,
+              "median_inference_seconds": 5.163650075701298e-05,
+              "p95_inference_seconds": 5.522659994312562e-05,
+              "mean_proposal_entropy": 0.6750969382000198
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.925,
+              "near_optimal_action_rate": 0.925,
+              "mean_surrogate_regret_on_success": 0.018163845990155195,
+              "median_inference_seconds": 5.223500011197757e-05,
+              "p95_inference_seconds": 5.8958100453310174e-05,
+              "mean_proposal_entropy": 0.6750969382000198
+            }
+          ],
+          "selection_key": [
+            0.925,
+            0.925,
+            -0.018163845990155195
+          ]
+        },
+        {
+          "epoch": 140,
+          "training_loss": 0.7069346761703491,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.915,
+              "near_optimal_action_rate": 0.9125,
+              "mean_surrogate_regret_on_success": 0.019592451918971996,
+              "median_inference_seconds": 5.1531001190596726e-05,
+              "p95_inference_seconds": 5.564619996221154e-05,
+              "mean_proposal_entropy": 0.6584053494558306
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.915,
+              "near_optimal_action_rate": 0.9125,
+              "mean_surrogate_regret_on_success": 0.019592451918971996,
+              "median_inference_seconds": 5.146750118001364e-05,
+              "p95_inference_seconds": 5.541504924622131e-05,
+              "mean_proposal_entropy": 0.6584053494558306
+            }
+          ],
+          "selection_key": [
+            0.9125,
+            0.915,
+            -0.019592451918971996
+          ]
+        },
+        {
+          "epoch": 160,
+          "training_loss": 0.7043138456344604,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9275,
+              "near_optimal_action_rate": 0.925,
+              "mean_surrogate_regret_on_success": 0.022086727008665347,
+              "median_inference_seconds": 5.2137499551463407e-05,
+              "p95_inference_seconds": 5.5977799729589595e-05,
+              "mean_proposal_entropy": 0.6505935569915187
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9275,
+              "near_optimal_action_rate": 0.925,
+              "mean_surrogate_regret_on_success": 0.022086727008665347,
+              "median_inference_seconds": 5.1731000894505996e-05,
+              "p95_inference_seconds": 5.541185119000146e-05,
+              "mean_proposal_entropy": 0.6505935569915187
+            }
+          ],
+          "selection_key": [
+            0.925,
+            0.9275,
+            -0.022086727008665347
+          ]
+        }
+      ],
+      "selection_key": [
+        0.935,
+        0.94,
+        -0.030268207509466943
+      ],
+      "numpy_max_logit_error": 3.24249267578125e-05,
+      "numpy_max_probability_error": 2.561429957748107e-06,
+      "checkpoint_sha256": "718978b50bba9765964d4f13a94592ac470bca859b0a88b751ef9255dffc534d"
+    },
+    "classifier64-4403.npz": {
+      "history": [
+        {
+          "epoch": 1,
+          "training_loss": 2.609730954170227,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.53,
+              "near_optimal_action_rate": 0.4825,
+              "mean_surrogate_regret_on_success": 0.27789741192223893,
+              "median_inference_seconds": 5.2076499741815496e-05,
+              "p95_inference_seconds": 5.6286500512214834e-05,
+              "mean_proposal_entropy": 2.0649269493083806
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.53,
+              "near_optimal_action_rate": 0.4825,
+              "mean_surrogate_regret_on_success": 0.27789741192223893,
+              "median_inference_seconds": 5.2154499826428946e-05,
+              "p95_inference_seconds": 5.6131500696210426e-05,
+              "mean_proposal_entropy": 2.0649269493083806
+            }
+          ],
+          "selection_key": [
+            0.4825,
+            0.53,
+            -0.27789741192223893
+          ]
+        },
+        {
+          "epoch": 20,
+          "training_loss": 0.9661617612838745,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.8625,
+              "near_optimal_action_rate": 0.86,
+              "mean_surrogate_regret_on_success": 0.018028038135473278,
+              "median_inference_seconds": 5.31585001226631e-05,
+              "p95_inference_seconds": 5.8248448476660995e-05,
+              "mean_proposal_entropy": 1.0145006203794664
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.8625,
+              "near_optimal_action_rate": 0.86,
+              "mean_surrogate_regret_on_success": 0.018028038135473278,
+              "median_inference_seconds": 5.27694992342731e-05,
+              "p95_inference_seconds": 5.644884968205588e-05,
+              "mean_proposal_entropy": 1.0145006203794664
+            }
+          ],
+          "selection_key": [
+            0.86,
+            0.8625,
+            -0.018028038135473278
+          ]
+        },
+        {
+          "epoch": 40,
+          "training_loss": 0.8168846440315246,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9225,
+              "near_optimal_action_rate": 0.92,
+              "mean_surrogate_regret_on_success": 0.03679395949614404,
+              "median_inference_seconds": 5.219750073592877e-05,
+              "p95_inference_seconds": 5.639675018755952e-05,
+              "mean_proposal_entropy": 0.8174158171532316
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9225,
+              "near_optimal_action_rate": 0.92,
+              "mean_surrogate_regret_on_success": 0.03679395949614404,
+              "median_inference_seconds": 5.180300013307715e-05,
+              "p95_inference_seconds": 5.603739900834625e-05,
+              "mean_proposal_entropy": 0.8174158171532316
+            }
+          ],
+          "selection_key": [
+            0.92,
+            0.9225,
+            -0.03679395949614404
+          ]
+        },
+        {
+          "epoch": 60,
+          "training_loss": 0.7572434377670288,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.915,
+              "near_optimal_action_rate": 0.9125,
+              "mean_surrogate_regret_on_success": 0.025620674174991462,
+              "median_inference_seconds": 5.199099996389123e-05,
+              "p95_inference_seconds": 5.597825092991115e-05,
+              "mean_proposal_entropy": 0.7468881256413258
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.915,
+              "near_optimal_action_rate": 0.9125,
+              "mean_surrogate_regret_on_success": 0.025620674174991462,
+              "median_inference_seconds": 5.1679500757018104e-05,
+              "p95_inference_seconds": 5.5532000715174945e-05,
+              "mean_proposal_entropy": 0.7468881256413258
+            }
+          ],
+          "selection_key": [
+            0.9125,
+            0.915,
+            -0.025620674174991462
+          ]
+        },
+        {
+          "epoch": 80,
+          "training_loss": 0.7316143989562989,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.925,
+              "near_optimal_action_rate": 0.9225,
+              "mean_surrogate_regret_on_success": 0.025669695879961995,
+              "median_inference_seconds": 5.1768499361060094e-05,
+              "p95_inference_seconds": 5.542105009226361e-05,
+              "mean_proposal_entropy": 0.7092536862027089
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.925,
+              "near_optimal_action_rate": 0.9225,
+              "mean_surrogate_regret_on_success": 0.025669695879961995,
+              "median_inference_seconds": 5.161700028111227e-05,
+              "p95_inference_seconds": 5.545614985749124e-05,
+              "mean_proposal_entropy": 0.7092536862027089
+            }
+          ],
+          "selection_key": [
+            0.9225,
+            0.925,
+            -0.025669695879961995
+          ]
+        },
+        {
+          "epoch": 100,
+          "training_loss": 0.7182354664802552,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9225,
+              "near_optimal_action_rate": 0.92,
+              "mean_surrogate_regret_on_success": 0.025866841882224975,
+              "median_inference_seconds": 5.200600026000757e-05,
+              "p95_inference_seconds": 5.654590004269266e-05,
+              "mean_proposal_entropy": 0.6791052303489132
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9225,
+              "near_optimal_action_rate": 0.92,
+              "mean_surrogate_regret_on_success": 0.025866841882224975,
+              "median_inference_seconds": 5.1746000281127635e-05,
+              "p95_inference_seconds": 5.568249962379923e-05,
+              "mean_proposal_entropy": 0.6791052303489132
+            }
+          ],
+          "selection_key": [
+            0.92,
+            0.9225,
+            -0.025866841882224975
+          ]
+        },
+        {
+          "epoch": 120,
+          "training_loss": 0.7126159405708313,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.925,
+              "near_optimal_action_rate": 0.925,
+              "mean_surrogate_regret_on_success": 0.01710177756644584,
+              "median_inference_seconds": 5.164950016478542e-05,
+              "p95_inference_seconds": 5.569564864345011e-05,
+              "mean_proposal_entropy": 0.6558777178025146
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.925,
+              "near_optimal_action_rate": 0.925,
+              "mean_surrogate_regret_on_success": 0.01710177756644584,
+              "median_inference_seconds": 5.136900108482223e-05,
+              "p95_inference_seconds": 5.586344941548302e-05,
+              "mean_proposal_entropy": 0.6558777178025146
+            }
+          ],
+          "selection_key": [
+            0.925,
+            0.925,
+            -0.01710177756644584
+          ]
+        },
+        {
+          "epoch": 140,
+          "training_loss": 0.7071111702919006,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9175,
+              "near_optimal_action_rate": 0.9175,
+              "mean_surrogate_regret_on_success": 0.022547636110061522,
+              "median_inference_seconds": 5.193900051381206e-05,
+              "p95_inference_seconds": 5.607439952655113e-05,
+              "mean_proposal_entropy": 0.661516437767678
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9175,
+              "near_optimal_action_rate": 0.9175,
+              "mean_surrogate_regret_on_success": 0.022547636110061522,
+              "median_inference_seconds": 5.1755500862782355e-05,
+              "p95_inference_seconds": 5.607825087281526e-05,
+              "mean_proposal_entropy": 0.661516437767678
+            }
+          ],
+          "selection_key": [
+            0.9175,
+            0.9175,
+            -0.022547636110061522
+          ]
+        },
+        {
+          "epoch": 160,
+          "training_loss": 0.7028978943824769,
+          "validation": [
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9275,
+              "near_optimal_action_rate": 0.9275,
+              "mean_surrogate_regret_on_success": 0.017003200767496524,
+              "median_inference_seconds": 5.297549978422467e-05,
+              "p95_inference_seconds": 5.680079921148717e-05,
+              "mean_proposal_entropy": 0.6376795970498434
+            },
+            {
+              "contexts": 400,
+              "measured_branch_success_rate": 0.9275,
+              "near_optimal_action_rate": 0.9275,
+              "mean_surrogate_regret_on_success": 0.017003200767496524,
+              "median_inference_seconds": 5.2189499911037274e-05,
+              "p95_inference_seconds": 5.6617299287609056e-05,
+              "mean_proposal_entropy": 0.6376795970498434
+            }
+          ],
+          "selection_key": [
+            0.9275,
+            0.9275,
+            -0.017003200767496524
+          ]
+        }
+      ],
+      "selection_key": [
+        0.9275,
+        0.9275,
+        -0.017003200767496524
+      ],
+      "numpy_max_logit_error": 1.811981201171875e-05,
+      "numpy_max_probability_error": 1.8412562410030642e-06,
+      "checkpoint_sha256": "397cb74f63697388f62971d34721d2bfa585754f6ed868aa1e31302a9969fd96"
+    }
+  },
+  "selected": {
+    "d3pm": "d3pm-4402.npz",
+    "classifier": "classifier-4402.npz",
+    "classifier64": "classifier64-4402.npz"
+  },
+  "training_source_versions": [
+    "b6a219450886f52e25c8446515ab7a5bb2e4d1f6c5a181c63defb4babc82f544"
+  ]
+}

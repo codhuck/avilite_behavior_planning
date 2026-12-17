@@ -1,0 +1,278 @@
+{
+  "schema": 1,
+  "splits": {
+    "train": [
+      101,
+      102,
+      103
+    ],
+    "validation": [
+      104
+    ],
+    "retrospective_test": [
+      105
+    ]
+  },
+  "source_protocol_sha256": "a751900d9c032dcde3b8a98cb42d2d5f61859ece3e7b579034a27f2f2e5e7ece",
+  "trace_sha256": {
+    "layout-101-open-joint-41.json": "5f90fc65dfe2a056af199658caff2eb05d5360f2e3ce649fe6d87b5c7aa4417d",
+    "layout-101-open-diffusion-41.json": "c65344cce8458f00f9405efa5454052d1084bf9b5afc98cc5f07d465a54d674e",
+    "layout-101-open-classifier-41.json": "242143ad6cba2686355b877db513b4049d8bd9039c403742b4dc66893c0408ff",
+    "layout-101-open-stop-41.json": "f35096716515964ab302f22f5c4355155c4fe03b88dba83b861b612dc915c9cd",
+    "layout-101-changed_obstacle-diffusion-41.json": "9abfc91d5391217fdf129b5267a85315741e31df7b792782ff15946e7d7dcfa4",
+    "layout-101-changed_obstacle-classifier-41.json": "25463763a8f779b4277b64cfc07ebcecf69a43770088a70b295fa0013c2a4296",
+    "layout-101-changed_obstacle-stop-41.json": "08a32b37a9af9ccf55d24e000c3330f2e75ac7506a13e5a940140f97463ead82",
+    "layout-101-changed_obstacle-joint-41.json": "d664de72b0dbac9bc25ccdb61ff3edb94b4c2065ce5b740b5431958111f1f697",
+    "layout-101-tight_deadline-classifier-41.json": "f72d19ca203a435f18267b8445daf4f6c11504de3c11556b243b99ee80f96f04",
+    "layout-101-tight_deadline-stop-41.json": "19fd0badeb6e288bc83b44e016511a5ca4ab551feb03230925e9a75334bd53de",
+    "layout-101-tight_deadline-joint-41.json": "b74f186915e271919cce1960f4630de7a533a59cb018dabad9520c52fd9b6357",
+    "layout-101-tight_deadline-diffusion-41.json": "8566e9eb1cd8b0dafa2a472ccc5558c4c55d78012f4714409baa0b8df3a81830",
+    "layout-102-open-stop-41.json": "11dfdd59611d075f3d5aab565c5276400d7474dd7b3d7438f3b3151b1c70f923",
+    "layout-102-open-joint-41.json": "2fe4b1c5a70ffc65aa711743c7ed570216547df0fcd2fe319f6fb398a22ea6dd",
+    "layout-102-open-diffusion-41.json": "d3bc3653426fbf353b63a5809efa9e70c757fd4cb21049957c454129370cb01f",
+    "layout-102-open-classifier-41.json": "df621313882ef43fdf3a587910bad28d145c6c81e26e32fd712c6f97116fed14",
+    "layout-102-changed_obstacle-joint-41.json": "3dce709015a3125f4c78f91663e76510147239a9bc57405f207d95b0041fe79f",
+    "layout-102-changed_obstacle-diffusion-41.json": "08822494e0ca6f3d4c6c9f71ad4769baee5ea00521fa3f5908dc2dac4d2c5192",
+    "layout-102-changed_obstacle-classifier-41.json": "d610e5da5a7e9d1609594ed01f1943d28679ae22e2de281ae3d1a1e3c93e8d5a",
+    "layout-102-changed_obstacle-stop-41.json": "d5bf0d1be34952fc0d85976b3e991b96fe700d547e2364e2ec814fd18909e034",
+    "layout-102-tight_deadline-diffusion-41.json": "8eeb1e2aa3d236170b6009691e2d743ae57e3f3ab01191b91a997fb7804d9a45",
+    "layout-102-tight_deadline-classifier-41.json": "8380a351907af13136511cf3bd82c45ae3c0ef62a25eaf34f7d7045de5140e66",
+    "layout-102-tight_deadline-stop-41.json": "fefebd7c071ee60556f9810108361f6677e94442cb5ea0c6e493400fb42172bd",
+    "layout-102-tight_deadline-joint-41.json": "1b8c4c6a5b0cedc8d2d0bc1d99eb2d9ec5468ec87af52c9868a7e60e2089bb67",
+    "layout-103-open-classifier-41.json": "829538dd836eca2204a1e519927698f21f7526794c2e7ea60ad4e34bd7bf645c",
+    "layout-103-open-stop-41.json": "783a664f0ad08d836c02e8c2455b83fbd2f7b6d9af49374c843004168a515584",
+    "layout-103-open-joint-41.json": "0618a9f89fc844518febffed3c7af1d1c5ea23a699d0c921c4da1f98be5b6806",
+    "layout-103-open-diffusion-41.json": "5cd33d489b154dbbf77f86260d06b111f80cd4a02caff91159bc58f46f25d43d",
+    "layout-103-changed_obstacle-stop-41.json": "d7ca0ba8ae325b06ee79ff496e025720fffff15a65650f02a01c9844a3c3f230",
+    "layout-103-changed_obstacle-joint-41.json": "d0a462e3c1b6677870e805a9af78ec72ea8fa0703d764a7408ad1e7824519d5a",
+    "layout-103-changed_obstacle-diffusion-41.json": "f6ff7cab8a1c676c5c701939a9163cb360c6cfd8ed0f07e32225d0347c5b74c8",
+    "layout-103-changed_obstacle-classifier-41.json": "256ab0085390b7ee890222b374b241666e1bb29d38570b258616a4bfc89c1d0b",
+    "layout-103-tight_deadline-joint-41.json": "4e00d0e3bd5b47c543b0e655a407f882472de0cd4b7c10f38e4178c689f84643",
+    "layout-103-tight_deadline-diffusion-41.json": "43ad753623a7465b5b9e924f62a0136626186e5a8bcc5f2130d7929fe730c3c0",
+    "layout-103-tight_deadline-classifier-41.json": "ae1614b1f8e62e55d83c7eefa0065d2cfe70e1f9e955b3b0296110b3697df749",
+    "layout-103-tight_deadline-stop-41.json": "7e7a7ab0d78111be546f0cb67478f1e4040f9c8dcdab48aa0451d5c3e8c8521b",
+    "layout-104-open-diffusion-41.json": "20764cfad43ec266516c80473939543ac80241cf2e6815acbebd0cdb2bff6af4",
+    "layout-104-open-classifier-41.json": "28a896195968ea9393d2155f54eb1b6fc8ec75367bea34745dd2eae54adf4eb9",
+    "layout-104-open-stop-41.json": "956efa69c11b3a96e77738e4d1722181aea387d73337b9dfdebb6b8d3083f4a4",
+    "layout-104-open-joint-41.json": "ca07efbea729b52ec9b588616f0a2b41c19f03a3afaa1c89f7c66f9e41be058e",
+    "layout-104-changed_obstacle-classifier-41.json": "4b92d2f2faa7280bd3a87ea2ccdc986fda22cd493e585e1080db6b7362f7b9f0",
+    "layout-104-changed_obstacle-stop-41.json": "9cfdb81b9119710b56c2dc6f72c30e5639b696de05068a0f12d9886c45d9a3d3",
+    "layout-104-changed_obstacle-joint-41.json": "1e4958bc3221f3871ab9774f8940e7368f5ff80eed749c24ef247bd302df0b66",
+    "layout-104-changed_obstacle-diffusion-41.json": "9737d801bf29c55c2d04947edce1d9d9060bda22f4ed99694ca2604f99ca8cb4",
+    "layout-104-tight_deadline-stop-41.json": "73eea7135dabfb76c02767cb14860993bf2f0b9a66c67b6cdc1ccdac30221812",
+    "layout-104-tight_deadline-joint-41.json": "70bf26018feff1997c097ebcd87860ca1fe5fac28f9d5be91d870fd1170113a5",
+    "layout-104-tight_deadline-diffusion-41.json": "477226425ec6d3515bfd4773259be0488aec5000ffd1cae33d2762aac9ebe6bb",
+    "layout-104-tight_deadline-classifier-41.json": "cf3902ddf46699bf0c48c2d1362f9756719431c84209ffe6b3c8ab497fb0df4a",
+    "layout-105-open-joint-41.json": "051980f1fbb7765866089f124aa121e6ec9e5cc281bc42ce65d93ca81f24d782",
+    "layout-105-open-diffusion-41.json": "985e0ef03c4b8efc705f08f2b084c8ebf09cdcf842634b54b00944f8ea95d33d",
+    "layout-105-open-classifier-41.json": "7c979308b36430a82768ca6fc244b906d70c20da785432c2e2888914a1de07b0",
+    "layout-105-open-stop-41.json": "6ae3d8100a5c30255be4ebe3b5d96079f1dc3119792fb4b020c8045faec3aa57",
+    "layout-105-changed_obstacle-diffusion-41.json": "6f8bb3cf64e035a93b5ff68fe582cd3e138a56b5e4037d6ddcd1d1d614d3cbd3",
+    "layout-105-changed_obstacle-classifier-41.json": "c61550de9317dc3faff008fc5d4341288448bbb7a41549a403fd3d1355c8e0a8",
+    "layout-105-changed_obstacle-stop-41.json": "2a09c0b6ab5c7f8d2629156a7fbf8345cfda11425a1403eb04ce286cad55a83f",
+    "layout-105-changed_obstacle-joint-41.json": "aaabd0956909e05b58e02db9ad839e79d5c4bd8517d84bbcf5a083b6ad69f47f",
+    "layout-105-tight_deadline-classifier-41.json": "f39916e8567793fcd98b6eb8d36266ac9e7064cf60b29770142315e093496127",
+    "layout-105-tight_deadline-stop-41.json": "347be25d1ca566c59e9a1b67156e3fb7beff14999f0b06678a20950eeb45ab93",
+    "layout-105-tight_deadline-joint-41.json": "2eeeff74f1c4f270f1925654f3eb7743acf2c176e37d111a710cf3f47be630eb",
+    "layout-105-tight_deadline-diffusion-41.json": "8d51a2132bc1a6a5779ea855a6529103f37fee8d6b9ee1c39b95cd978882cea1"
+  },
+  "excluded_competing_failures": [],
+  "models": {
+    "age_only": {
+      "selected_ridge": 0.01,
+      "sigma": 0.49218959511328425,
+      "checkpoint_sha256": "a56a0ce8d24d580a496b466cea76977d4f8b1c96c42addfaa68119ead07611ef",
+      "scores": {
+        "train": {
+          "landmarks": 581,
+          "event_landmarks": 416,
+          "trajectory_weighted_nll": 3.14063035794293,
+          "uncensored_mae": 10.574817789715102,
+          "uncensored_p90_coverage": 0.9838056680161943,
+          "known_horizon_brier": {
+            "10": {
+              "known": 562,
+              "unknown": 19,
+              "score": 0.0459941259548955
+            },
+            "20": {
+              "known": 542,
+              "unknown": 39,
+              "score": 0.059336700264481464
+            },
+            "40": {
+              "known": 502,
+              "unknown": 79,
+              "score": 0.06774967482283432
+            }
+          }
+        },
+        "validation": {
+          "landmarks": 185,
+          "event_landmarks": 169,
+          "trajectory_weighted_nll": 3.7533231086874665,
+          "uncensored_mae": 7.582994344029306,
+          "uncensored_p90_coverage": 1.0,
+          "known_horizon_brier": {
+            "10": {
+              "known": 183,
+              "unknown": 2,
+              "score": 0.0427211851973852
+            },
+            "20": {
+              "known": 181,
+              "unknown": 4,
+              "score": 0.06669566009981652
+            },
+            "40": {
+              "known": 177,
+              "unknown": 8,
+              "score": 0.07376149370391458
+            }
+          }
+        },
+        "retrospective_test": {
+          "landmarks": 183,
+          "event_landmarks": 167,
+          "trajectory_weighted_nll": 3.7268307975094253,
+          "uncensored_mae": 7.110014992022035,
+          "uncensored_p90_coverage": 1.0,
+          "known_horizon_brier": {
+            "10": {
+              "known": 181,
+              "unknown": 2,
+              "score": 0.04247238599518688
+            },
+            "20": {
+              "known": 179,
+              "unknown": 4,
+              "score": 0.061890741343682366
+            },
+            "40": {
+              "known": 175,
+              "unknown": 8,
+              "score": 0.06838292468166743
+            }
+          }
+        }
+      },
+      "validation_candidates": [
+        {
+          "ridge": 0.001,
+          "nll": 3.775644461494411
+        },
+        {
+          "ridge": 0.01,
+          "nll": 3.7533231086874665
+        },
+        {
+          "ridge": 0.1,
+          "nll": 3.783659837704031
+        },
+        {
+          "ridge": 1.0,
+          "nll": 4.0878592102252505
+        }
+      ]
+    },
+    "progress": {
+      "selected_ridge": 0.001,
+      "sigma": 0.10425878010910972,
+      "checkpoint_sha256": "3e39fef7ccfc1a4de0a733191ae42a9cdfc23168644b2bf96507dbfa1563cc69",
+      "scores": {
+        "train": {
+          "landmarks": 581,
+          "event_landmarks": 416,
+          "trajectory_weighted_nll": 1.9481050706836116,
+          "uncensored_mae": 1.910322807100377,
+          "uncensored_p90_coverage": 0.946934786060173,
+          "known_horizon_brier": {
+            "10": {
+              "known": 562,
+              "unknown": 19,
+              "score": 0.001101276442828769
+            },
+            "20": {
+              "known": 542,
+              "unknown": 39,
+              "score": 0.007123119781408855
+            },
+            "40": {
+              "known": 502,
+              "unknown": 79,
+              "score": 0.010848198030494157
+            }
+          }
+        },
+        "validation": {
+          "landmarks": 185,
+          "event_landmarks": 169,
+          "trajectory_weighted_nll": 2.9619763755823114,
+          "uncensored_mae": 1.6468557308953473,
+          "uncensored_p90_coverage": 0.9346956964604022,
+          "known_horizon_brier": {
+            "10": {
+              "known": 183,
+              "unknown": 2,
+              "score": 0.003925727562483593
+            },
+            "20": {
+              "known": 181,
+              "unknown": 4,
+              "score": 0.007004801395825404
+            },
+            "40": {
+              "known": 177,
+              "unknown": 8,
+              "score": 0.015303426172533385
+            }
+          }
+        },
+        "retrospective_test": {
+          "landmarks": 183,
+          "event_landmarks": 167,
+          "trajectory_weighted_nll": 2.623230307921863,
+          "uncensored_mae": 1.257984148534466,
+          "uncensored_p90_coverage": 0.9340367965367965,
+          "known_horizon_brier": {
+            "10": {
+              "known": 181,
+              "unknown": 2,
+              "score": 0.005422392898936396
+            },
+            "20": {
+              "known": 179,
+              "unknown": 4,
+              "score": 0.009289233649465399
+            },
+            "40": {
+              "known": 175,
+              "unknown": 8,
+              "score": 0.01694136466511658
+            }
+          }
+        }
+      },
+      "validation_candidates": [
+        {
+          "ridge": 0.001,
+          "nll": 2.9619763755823114
+        },
+        {
+          "ridge": 0.01,
+          "nll": 2.969852778955282
+        },
+        {
+          "ridge": 0.1,
+          "nll": 2.992409883067587
+        },
+        {
+          "ridge": 1.0,
+          "nll": 3.114084577160261
+        }
+      ]
+    }
+  },
+  "selection": "validation trajectory-weighted censored log likelihood; no test selection",
+  "caveat": "Prior cohort already inspected; retrospective results are development diagnostics"
+}

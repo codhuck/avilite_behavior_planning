@@ -1,0 +1,339 @@
+{
+  "version": 1,
+  "hypotheses": [
+    "latent_0",
+    "latent_1",
+    "latent_2",
+    "latent_3"
+  ],
+  "prior": [
+    0.25286729670663116,
+    0.25645897941801005,
+    0.2586841490044974,
+    0.23198957487085511
+  ],
+  "actions": [
+    {
+      "name": "check_bay",
+      "kind": "inspect",
+      "duration": 1,
+      "outcomes": [
+        "occupied",
+        "clear"
+      ],
+      "goal": "",
+      "target": "A",
+      "strategy": "",
+      "requires": [],
+      "provides": [],
+      "success": "success",
+      "max_attempts": 1
+    },
+    {
+      "name": "check_access",
+      "kind": "inspect",
+      "duration": 1,
+      "outcomes": [
+        "closed",
+        "open"
+      ],
+      "goal": "",
+      "target": "AB",
+      "strategy": "",
+      "requires": [],
+      "provides": [],
+      "success": "success",
+      "max_attempts": 1
+    },
+    {
+      "name": "check_frame",
+      "kind": "inspect",
+      "duration": 1,
+      "outcomes": [
+        "stale",
+        "fresh"
+      ],
+      "goal": "",
+      "target": "camera",
+      "strategy": "",
+      "requires": [],
+      "provides": [],
+      "success": "success",
+      "max_attempts": 1
+    },
+    {
+      "name": "use_B",
+      "kind": "execute",
+      "duration": 2,
+      "outcomes": [
+        "success",
+        "failure"
+      ],
+      "goal": "dropoff",
+      "target": "B",
+      "strategy": "road",
+      "requires": [],
+      "provides": [
+        "near"
+      ],
+      "success": "success",
+      "max_attempts": 1
+    },
+    {
+      "name": "use_C",
+      "kind": "execute",
+      "duration": 2,
+      "outcomes": [
+        "success",
+        "failure"
+      ],
+      "goal": "dropoff",
+      "target": "C",
+      "strategy": "road",
+      "requires": [],
+      "provides": [
+        "far"
+      ],
+      "success": "success",
+      "max_attempts": 1
+    },
+    {
+      "name": "alternate_solver",
+      "kind": "execute",
+      "duration": 2,
+      "outcomes": [
+        "success",
+        "failure"
+      ],
+      "goal": "dropoff",
+      "target": "A",
+      "strategy": "lattice",
+      "requires": [],
+      "provides": [
+        "near"
+      ],
+      "success": "success",
+      "max_attempts": 1
+    },
+    {
+      "name": "refresh_and_retry",
+      "kind": "execute",
+      "duration": 2,
+      "outcomes": [
+        "success",
+        "failure"
+      ],
+      "goal": "dropoff",
+      "target": "A",
+      "strategy": "refresh",
+      "requires": [],
+      "provides": [
+        "near"
+      ],
+      "success": "success",
+      "max_attempts": 1
+    },
+    {
+      "name": "park_near",
+      "kind": "execute",
+      "duration": 1,
+      "outcomes": [
+        "success",
+        "failure"
+      ],
+      "goal": "park",
+      "target": "near",
+      "strategy": "parking",
+      "requires": [
+        "dropoff",
+        "near"
+      ],
+      "provides": [],
+      "success": "success",
+      "max_attempts": 1
+    },
+    {
+      "name": "park_far",
+      "kind": "execute",
+      "duration": 1,
+      "outcomes": [
+        "success",
+        "failure"
+      ],
+      "goal": "park",
+      "target": "far",
+      "strategy": "parking",
+      "requires": [
+        "dropoff",
+        "far"
+      ],
+      "provides": [],
+      "success": "success",
+      "max_attempts": 1
+    }
+  ],
+  "likelihoods": [
+    [
+      [
+        0.030800772406133166,
+        0.9691992275938669
+      ],
+      [
+        0.04979083290605502,
+        0.950209167093945
+      ],
+      [
+        0.029268565245851065,
+        0.970731434754149
+      ],
+      [
+        0.9563133692376823,
+        0.04368663076231774
+      ]
+    ],
+    [
+      [
+        0.0297679051209232,
+        0.9702320948790769
+      ],
+      [
+        0.03993107028570327,
+        0.9600689297142968
+      ],
+      [
+        0.9499049728688217,
+        0.05009502713117833
+      ],
+      [
+        0.046901470911986515,
+        0.9530985290880135
+      ]
+    ],
+    [
+      [
+        0.951017024650946,
+        0.048982975349054006
+      ],
+      [
+        0.03997429507302849,
+        0.9600257049269715
+      ],
+      [
+        0.05381101006501228,
+        0.9461889899349878
+      ],
+      [
+        0.04188194660392355,
+        0.9581180533960765
+      ]
+    ],
+    [
+      [
+        0.013800191002668865,
+        0.9861998089973312
+      ],
+      [
+        0.022770001734052536,
+        0.9772299982659474
+      ],
+      [
+        0.0159816673011736,
+        0.9840183326988264
+      ],
+      [
+        0.9691125415750834,
+        0.03088745842491658
+      ]
+    ],
+    [
+      [
+        0.029802767514777957,
+        0.970197232485222
+      ],
+      [
+        0.019458611773741703,
+        0.9805413882262582
+      ],
+      [
+        0.9773172685747834,
+        0.022682731425216686
+      ],
+      [
+        0.022125816827258192,
+        0.9778741831727418
+      ]
+    ],
+    [
+      [
+        0.01869557234416151,
+        0.9813044276558385
+      ],
+      [
+        0.9844524145544754,
+        0.015547585445524556
+      ],
+      [
+        0.012713102687728592,
+        0.9872868973122715
+      ],
+      [
+        0.01573689735020561,
+        0.9842631026497943
+      ]
+    ],
+    [
+      [
+        0.9844002299453505,
+        0.015599770054649504
+      ],
+      [
+        0.020220077283653656,
+        0.9797799227163464
+      ],
+      [
+        0.019973059815636147,
+        0.9800269401843639
+      ],
+      [
+        0.031452864449403234,
+        0.9685471355505968
+      ]
+    ],
+    [
+      [
+        0.9729527316768707,
+        0.027047268323129443
+      ],
+      [
+        0.9799891393807225,
+        0.020010860619277607
+      ],
+      [
+        0.023080090537047987,
+        0.976919909462952
+      ],
+      [
+        0.9750383678429698,
+        0.024961632157030178
+      ]
+    ],
+    [
+      [
+        0.9720445551781983,
+        0.0279554448218018
+      ],
+      [
+        0.9820257177264681,
+        0.01797428227353186
+      ],
+      [
+        0.9745643464559063,
+        0.025435653544093644
+      ],
+      [
+        0.9778725109916171,
+        0.022127489008382913
+      ]
+    ]
+  ]
+}

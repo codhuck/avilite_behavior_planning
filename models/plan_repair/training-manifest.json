@@ -1,0 +1,17 @@
+{
+  "counts": {
+    "train": 96,
+    "validation": 24,
+    "test": 24
+  },
+  "data_sha256": "b5dccfa60b3064d500803de36cdc84d97655cec184c34f76147fab8c917d2b4b",
+  "contexts_without_feasible_candidate": 10,
+  "supervision": "finite observed-CV geometry search, NOT physical outcome labels",
+  "limitations": [
+    "four fixed maneuver slots",
+    "three choices per slot",
+    "no future actor script",
+    "no infeasibility proof",
+    "range of bus positions separated by split"
+  ]
+}

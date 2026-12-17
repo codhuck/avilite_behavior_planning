@@ -44,6 +44,11 @@ class RaceBehaviorPlanner(LocalBehavioralPlanningStrategy):
         self.passing_id = None
         self.returning = False
 
+    def on_plan_selected(self, plan):
+        """Remember the rival only after the path stage accepts an overtake."""
+        if plan.behavior_state == "OVERTAKE" and plan.race_leader is not None:
+            self.passing_id = plan.race_leader
+
     def plan_behavior(self, plan):
         ego = self.env.ego_vehicle
         tj = self.global_plan.trajectory

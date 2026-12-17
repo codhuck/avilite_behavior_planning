@@ -54,7 +54,7 @@ git clone https://github.com/AV-Lab/avlite.git /tmp/avlite-core-review
 git -C /tmp/avlite-core-review checkout --detach 1df512a3718d78a4d737e07178a9db03cf5d4f05
 
 # Set this to the community plugin checkout.
-PLUGIN_REVIEW=/home/iaroslav/avlite/main-plugin
+PLUGIN_REVIEW=~/avlite/main-plugin
 for patch in "$PLUGIN_REVIEW"/docs/proposals/upstream-review-20261126/0*.patch; do
   git -C /tmp/avlite-core-review apply --check "$patch" || exit 1
   git -C /tmp/avlite-core-review apply "$patch" || exit 1

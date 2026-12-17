@@ -1,0 +1,1474 @@
+{
+  "scope": "CARLA urban engineering follow-up, not diffusion evaluation",
+  "source_identity": "bb106e81d8b76307d3a6665c98929e990e78a3c3e86d5c896c7d09d030703e38",
+  "runs": [
+    {
+      "case": "junction_crossflow",
+      "group": "a",
+      "result": {
+        "passed": false,
+        "failures": [
+          "max_acceleration_mps2: 8.01753 exceeds 3.0",
+          "max_deceleration_mps2: 13.034 exceeds 4.5"
+        ],
+        "metrics": {
+          "collisions": 0,
+          "red_light_entries": 0,
+          "occupied_crossing_entries": 0,
+          "stop_sign_passages": 1,
+          "stop_sign_violations": 0,
+          "offroad_seconds": 0.0,
+          "stopped_seconds": 7.700000000000008,
+          "progress_m": 154.87562107816063,
+          "minimum_clearance_m": 1.4035965884554387,
+          "completed": true,
+          "elapsed_seconds": 68.9,
+          "stop_episodes": 3,
+          "max_acceleration_mps2": 8.017534181709449,
+          "max_deceleration_mps2": 13.03402918618922,
+          "max_abs_jerk_mps3": 124.55171116955664,
+          "minimum_closing_ttc_s": 0.21507308154929658
+        },
+        "events": [
+          {
+            "kind": "stop_sign_passage",
+            "time": 17.101653740373237,
+            "object_id": "947",
+            "passed": true,
+            "dwell_seconds": 2.9000000000000004,
+            "required_seconds": 1.0,
+            "line_s": 39.23221021029675
+          }
+        ],
+        "stop_lines": [
+          {
+            "id": "947",
+            "xy": [
+              55.33963437858046,
+              -66.28707192403391
+            ]
+          }
+        ],
+        "sim_seconds": 68.9,
+        "selection": {
+          "status": "selected",
+          "strategy": "road-rules",
+          "time": 0.0,
+          "previous": "ReferencePathPlanner",
+          "mode": "road",
+          "global_planner": "HDMapLaneFollowingPlanner",
+          "stages": [
+            "HDMapBehaviorPlanner",
+            "ReferencePathPlanner",
+            "HDMapRuleVelocityPlanner"
+          ]
+        },
+        "scope": "Town10 CARLA physics; Traffic Manager vehicles; simulator-state observations, not camera perception",
+        "replay_mode": "criteria",
+        "carla_version": "0.9.16",
+        "physical_map_sha256": "5d883b799f634030af92be1e9d79d107845540ba04338e8c60e095be1aef7be7",
+        "collision_sensor_events": [],
+        "traffic_collision_events": [],
+        "traffic_guard_events": [],
+        "walker_events": [],
+        "background_policy": "Traffic Manager with pedestrian-conflict guard; walkers wait before occupied paths",
+        "blockage_events": [
+          {
+            "time": 0.0,
+            "state": "unknown",
+            "wait_seconds": 0.0
+          },
+          {
+            "time": 0.1,
+            "state": "clear",
+            "wait_seconds": 0.0
+          }
+        ],
+        "environment_failures": [],
+        "frames_written": 689,
+        "npc_blueprints": {
+          "traffic_0": "vehicle.audi.a2",
+          "traffic_1": "vehicle.audi.a2",
+          "traffic_2": "vehicle.audi.a2",
+          "traffic_3": "vehicle.audi.a2",
+          "traffic_4": "vehicle.audi.a2",
+          "traffic_5": "vehicle.audi.a2",
+          "traffic_6": "vehicle.audi.a2",
+          "traffic_7": "vehicle.audi.a2",
+          "traffic_8": "vehicle.audi.a2",
+          "traffic_9": "vehicle.audi.a2"
+        },
+        "status": "failed",
+        "case_id": "c40d4bd7703c44fbf222040b1268338d902a4eee20012be6da22cf749bd720e2",
+        "backend": "carla",
+        "scenario": "junction_crossflow-301-10",
+        "seed": 301,
+        "strategy": "road-rules",
+        "replay_command": null,
+        "source_fingerprint": "bb106e81d8b76307d3a6665c98929e990e78a3c3e86d5c896c7d09d030703e38",
+        "trace_sha256": "f33358b668b1f2e8720b89463acc324226be234e94969a0c4f95c3daae638ed0"
+      },
+      "video": {
+        "width": 960,
+        "height": 540,
+        "duration": "68.900000",
+        "nb_frames": "689"
+      },
+      "artifacts": "logs/urban-development-final-a/junction_crossflow-301-10",
+      "video_sha256": "733b787dff1721ddca47dd7fabb7a28945b839b09d4f122f0aa199031c81db93",
+      "peak_speed_kmh": 28.561736698489668,
+      "launch_peak_acceleration": 2.1392669140207157
+    },
+    {
+      "case": "occluded_crosswalk",
+      "group": "a",
+      "result": {
+        "passed": false,
+        "failures": [
+          "stopped_seconds: 73.4 exceeds 35.0",
+          "max_acceleration_mps2: 8.15694 exceeds 3.0",
+          "max_deceleration_mps2: 12.1593 exceeds 4.5",
+          "Route not completed within the time budget"
+        ],
+        "metrics": {
+          "collisions": 0,
+          "red_light_entries": 0,
+          "occupied_crossing_entries": 0,
+          "stop_sign_passages": 1,
+          "stop_sign_violations": 0,
+          "offroad_seconds": 0.0,
+          "stopped_seconds": 73.39999999999999,
+          "progress_m": 47.69733613531584,
+          "minimum_clearance_m": 0.7055126465186943,
+          "completed": false,
+          "elapsed_seconds": 90.0,
+          "stop_episodes": 3,
+          "max_acceleration_mps2": 8.156936247042214,
+          "max_deceleration_mps2": 12.15928651304074,
+          "max_abs_jerk_mps3": 121.68404530096707,
+          "minimum_closing_ttc_s": 0.2306410748301052
+        },
+        "events": [
+          {
+            "kind": "stop_sign_passage",
+            "time": 20.69200524220869,
+            "object_id": "947",
+            "passed": true,
+            "dwell_seconds": 3.5,
+            "required_seconds": 1.0,
+            "line_s": 39.23221021029675
+          }
+        ],
+        "stop_lines": [
+          {
+            "id": "947",
+            "xy": [
+              55.33963437858046,
+              -66.28707192403391
+            ]
+          }
+        ],
+        "sim_seconds": 90.0,
+        "selection": {
+          "status": "selected",
+          "strategy": "road-rules",
+          "time": 0.0,
+          "previous": "ReferencePathPlanner",
+          "mode": "road",
+          "global_planner": "HDMapLaneFollowingPlanner",
+          "stages": [
+            "HDMapBehaviorPlanner",
+            "ReferencePathPlanner",
+            "HDMapRuleVelocityPlanner"
+          ]
+        },
+        "scope": "Town10 CARLA physics; Traffic Manager vehicles; simulator-state observations, not camera perception",
+        "replay_mode": "criteria",
+        "carla_version": "0.9.16",
+        "physical_map_sha256": "5d883b799f634030af92be1e9d79d107845540ba04338e8c60e095be1aef7be7",
+        "collision_sensor_events": [],
+        "traffic_collision_events": [],
+        "traffic_guard_events": [
+          {
+            "time": 10.600000000000001,
+            "actor": "traffic_0",
+            "action": "yield",
+            "pedestrians": [
+              "walker_0"
+            ]
+          },
+          {
+            "time": 16.8,
+            "actor": "traffic_3",
+            "action": "yield",
+            "pedestrians": [
+              "walker_0"
+            ]
+          }
+        ],
+        "walker_events": [
+          {
+            "time": 17.8,
+            "actor": "walker_0",
+            "action": "wait"
+          },
+          {
+            "time": 18.1,
+            "actor": "walker_1",
+            "action": "wait"
+          },
+          {
+            "time": 18.7,
+            "actor": "walker_2",
+            "action": "wait"
+          }
+        ],
+        "background_policy": "Traffic Manager with pedestrian-conflict guard; walkers wait before occupied paths",
+        "blockage_events": [
+          {
+            "time": 0.0,
+            "state": "unknown",
+            "wait_seconds": 0.0
+          },
+          {
+            "time": 0.1,
+            "state": "clear",
+            "wait_seconds": 0.0
+          }
+        ],
+        "environment_failures": [],
+        "frames_written": 900,
+        "npc_blueprints": {
+          "traffic_0": "vehicle.audi.a2",
+          "traffic_1": "vehicle.audi.a2",
+          "traffic_2": "vehicle.audi.a2",
+          "traffic_3": "vehicle.audi.a2",
+          "traffic_4": "vehicle.audi.a2",
+          "traffic_5": "vehicle.audi.a2",
+          "traffic_6": "vehicle.audi.a2",
+          "traffic_7": "vehicle.audi.a2",
+          "traffic_8": "vehicle.audi.a2",
+          "traffic_9": "vehicle.audi.a2",
+          "walker_0": "walker.pedestrian.0042",
+          "walker_1": "walker.pedestrian.0042",
+          "walker_2": "walker.pedestrian.0042",
+          "walker_3": "walker.pedestrian.0042",
+          "walker_4": "walker.pedestrian.0042",
+          "occluding_van": "vehicle.mercedes.sprinter"
+        },
+        "status": "failed",
+        "case_id": "3e856ce2dbb9f98e6613b3b8c6cfbc5a0d9fbe9e2d718a5d02f6942f246bc2b4",
+        "backend": "carla",
+        "scenario": "occluded_crosswalk-301-10",
+        "seed": 301,
+        "strategy": "road-rules",
+        "replay_command": null,
+        "source_fingerprint": "bb106e81d8b76307d3a6665c98929e990e78a3c3e86d5c896c7d09d030703e38",
+        "trace_sha256": "8cdcc098b8d204f7efe087521a68b26099bd753173dabf2aa2c578b7c858d505"
+      },
+      "video": {
+        "width": 960,
+        "height": 540,
+        "duration": "90.000000",
+        "nb_frames": "900"
+      },
+      "artifacts": "logs/urban-development-final-a/occluded_crosswalk-301-10",
+      "video_sha256": "20e31987135b82c337435391820e5cfa55b06ab0d5ad6300c3fdfdc6f8ba8ab4",
+      "peak_speed_kmh": 28.891206681681357,
+      "launch_peak_acceleration": 1.7280109737127367
+    },
+    {
+      "case": "crosswalk_crowd",
+      "group": "b",
+      "result": {
+        "passed": false,
+        "failures": [
+          "max_acceleration_mps2: 8.76508 exceeds 3.0",
+          "max_deceleration_mps2: 12.2463 exceeds 4.5"
+        ],
+        "metrics": {
+          "collisions": 0,
+          "red_light_entries": 0,
+          "occupied_crossing_entries": 0,
+          "stop_sign_passages": 1,
+          "stop_sign_violations": 0,
+          "offroad_seconds": 0.0,
+          "stopped_seconds": 10.400000000000006,
+          "progress_m": 154.87562107816063,
+          "minimum_clearance_m": 1.4059946564181491,
+          "completed": true,
+          "elapsed_seconds": 68.60000000000001,
+          "stop_episodes": 3,
+          "max_acceleration_mps2": 8.76508334281256,
+          "max_deceleration_mps2": 12.246326978944742,
+          "max_abs_jerk_mps3": 121.88067672616411,
+          "minimum_closing_ttc_s": 0.2306410748301052
+        },
+        "events": [
+          {
+            "kind": "stop_sign_passage",
+            "time": 20.925659399471588,
+            "object_id": "947",
+            "passed": true,
+            "dwell_seconds": 4.9,
+            "required_seconds": 1.0,
+            "line_s": 39.23221021029675
+          }
+        ],
+        "stop_lines": [
+          {
+            "id": "947",
+            "xy": [
+              55.33963437858046,
+              -66.28707192403391
+            ]
+          }
+        ],
+        "sim_seconds": 68.60000000000001,
+        "selection": {
+          "status": "selected",
+          "strategy": "road-rules",
+          "time": 0.0,
+          "previous": "ReferencePathPlanner",
+          "mode": "road",
+          "global_planner": "HDMapLaneFollowingPlanner",
+          "stages": [
+            "HDMapBehaviorPlanner",
+            "ReferencePathPlanner",
+            "HDMapRuleVelocityPlanner"
+          ]
+        },
+        "scope": "Town10 CARLA physics; Traffic Manager vehicles; simulator-state observations, not camera perception",
+        "replay_mode": "criteria",
+        "carla_version": "0.9.16",
+        "physical_map_sha256": "5d883b799f634030af92be1e9d79d107845540ba04338e8c60e095be1aef7be7",
+        "collision_sensor_events": [],
+        "traffic_collision_events": [],
+        "traffic_guard_events": [
+          {
+            "time": 3.5,
+            "actor": "traffic_0",
+            "action": "yield",
+            "pedestrians": [
+              "walker_3",
+              "walker_4"
+            ]
+          },
+          {
+            "time": 4.6000000000000005,
+            "actor": "traffic_0",
+            "action": "resume"
+          },
+          {
+            "time": 51.900000000000006,
+            "actor": "traffic_0",
+            "action": "yield",
+            "pedestrians": [
+              "walker_1",
+              "walker_2"
+            ]
+          },
+          {
+            "time": 54.1,
+            "actor": "traffic_0",
+            "action": "resume"
+          }
+        ],
+        "walker_events": [],
+        "background_policy": "Traffic Manager with pedestrian-conflict guard; walkers wait before occupied paths",
+        "blockage_events": [
+          {
+            "time": 0.0,
+            "state": "unknown",
+            "wait_seconds": 0.0
+          },
+          {
+            "time": 0.1,
+            "state": "clear",
+            "wait_seconds": 0.0
+          }
+        ],
+        "environment_failures": [],
+        "frames_written": 686,
+        "npc_blueprints": {
+          "traffic_0": "vehicle.audi.a2",
+          "traffic_1": "vehicle.audi.a2",
+          "traffic_2": "vehicle.audi.a2",
+          "traffic_3": "vehicle.audi.a2",
+          "traffic_4": "vehicle.audi.a2",
+          "traffic_5": "vehicle.audi.a2",
+          "traffic_6": "vehicle.audi.a2",
+          "traffic_7": "vehicle.audi.a2",
+          "traffic_8": "vehicle.audi.a2",
+          "traffic_9": "vehicle.audi.a2",
+          "walker_0": "walker.pedestrian.0042",
+          "walker_1": "walker.pedestrian.0042",
+          "walker_2": "walker.pedestrian.0042",
+          "walker_3": "walker.pedestrian.0042",
+          "walker_4": "walker.pedestrian.0042"
+        },
+        "status": "failed",
+        "case_id": "00438eb80f07ce3fd7c6e2b76b3807006fdc935d4ca25bfcfaf2da9c4ff401d6",
+        "backend": "carla",
+        "scenario": "crosswalk_crowd-301-10",
+        "seed": 301,
+        "strategy": "road-rules",
+        "replay_command": null,
+        "source_fingerprint": "bb106e81d8b76307d3a6665c98929e990e78a3c3e86d5c896c7d09d030703e38",
+        "trace_sha256": "03647a6e8974c924a6d9892c7e10b2e41aba529e2385a340b1e3ebd548264967"
+      },
+      "video": {
+        "width": 960,
+        "height": 540,
+        "duration": "68.600000",
+        "nb_frames": "686"
+      },
+      "artifacts": "logs/urban-development-final-b/crosswalk_crowd-301-10",
+      "video_sha256": "d1a278d165169d654be3d44e6ea9841150f1da0083b46025f8a95068da858fd4",
+      "peak_speed_kmh": 27.73769764637077,
+      "launch_peak_acceleration": 1.7280109737127367
+    },
+    {
+      "case": "signal_and_dropout",
+      "group": "c",
+      "result": {
+        "passed": false,
+        "failures": [
+          "stopped_seconds: 72.1 exceeds 35.0",
+          "max_acceleration_mps2: 8.07916 exceeds 3.0",
+          "max_deceleration_mps2: 12.3023 exceeds 4.5",
+          "Route not completed within the time budget",
+          "CARLA collision sensor reported contact",
+          "Background traffic collision reported"
+        ],
+        "metrics": {
+          "collisions": 0,
+          "red_light_entries": 0,
+          "occupied_crossing_entries": 0,
+          "stop_sign_passages": 1,
+          "stop_sign_violations": 0,
+          "offroad_seconds": 0.0,
+          "stopped_seconds": 72.1,
+          "progress_m": 47.45979587325147,
+          "minimum_clearance_m": 1.3394939207364256,
+          "completed": false,
+          "elapsed_seconds": 90.0,
+          "stop_episodes": 3,
+          "max_acceleration_mps2": 8.079158363149459,
+          "max_deceleration_mps2": 12.302302236126758,
+          "max_abs_jerk_mps3": 122.63975216947856,
+          "minimum_closing_ttc_s": 0.21035999687748308
+        },
+        "events": [
+          {
+            "kind": "stop_sign_passage",
+            "time": 15.189914715796034,
+            "object_id": "947",
+            "passed": true,
+            "dwell_seconds": 2.5999999999999996,
+            "required_seconds": 1.0,
+            "line_s": 39.23221021029675
+          }
+        ],
+        "stop_lines": [
+          {
+            "id": "947",
+            "xy": [
+              55.33963437858046,
+              -66.28707192403391
+            ]
+          }
+        ],
+        "sim_seconds": 90.0,
+        "selection": {
+          "status": "selected",
+          "strategy": "road-rules",
+          "time": 0.0,
+          "previous": "ReferencePathPlanner",
+          "mode": "road",
+          "global_planner": "HDMapLaneFollowingPlanner",
+          "stages": [
+            "HDMapBehaviorPlanner",
+            "ReferencePathPlanner",
+            "HDMapRuleVelocityPlanner"
+          ]
+        },
+        "scope": "Town10 CARLA physics; Traffic Manager vehicles; simulator-state observations, not camera perception",
+        "replay_mode": "criteria",
+        "carla_version": "0.9.16",
+        "physical_map_sha256": "5d883b799f634030af92be1e9d79d107845540ba04338e8c60e095be1aef7be7",
+        "collision_sensor_events": [
+          {
+            "frame": 1287599,
+            "time": 0.1,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 136.47891235351562
+          },
+          {
+            "frame": 1287600,
+            "time": 0.2,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 21.324504852294922
+          },
+          {
+            "frame": 1287601,
+            "time": 0.30000000000000004,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 48.94689178466797
+          },
+          {
+            "frame": 1287602,
+            "time": 0.4,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 53.04068374633789
+          },
+          {
+            "frame": 1287603,
+            "time": 0.5,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 45.60258102416992
+          },
+          {
+            "frame": 1287604,
+            "time": 0.6000000000000001,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 34.23590087890625
+          },
+          {
+            "frame": 1287605,
+            "time": 0.7000000000000001,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 39.54695129394531
+          },
+          {
+            "frame": 1287606,
+            "time": 0.8,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 44.058006286621094
+          },
+          {
+            "frame": 1287607,
+            "time": 0.9,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 48.57619094848633
+          },
+          {
+            "frame": 1287608,
+            "time": 1.0,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 51.78630065917969
+          },
+          {
+            "frame": 1287609,
+            "time": 1.1,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 51.97343063354492
+          },
+          {
+            "frame": 1287610,
+            "time": 1.2000000000000002,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 56.87207794189453
+          },
+          {
+            "frame": 1287611,
+            "time": 1.3,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 60.077598571777344
+          },
+          {
+            "frame": 1287612,
+            "time": 1.4000000000000001,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 57.66266632080078
+          },
+          {
+            "frame": 1287613,
+            "time": 1.5,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 55.969974517822266
+          },
+          {
+            "frame": 1287614,
+            "time": 1.6,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 57.73329544067383
+          },
+          {
+            "frame": 1287615,
+            "time": 1.7000000000000002,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 51.95553207397461
+          },
+          {
+            "frame": 1287616,
+            "time": 1.8,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 52.75830078125
+          },
+          {
+            "frame": 1287617,
+            "time": 1.9000000000000001,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 57.1081657409668
+          },
+          {
+            "frame": 1287618,
+            "time": 2.0,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 57.51264953613281
+          },
+          {
+            "frame": 1287619,
+            "time": 2.1,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 71.61604309082031
+          },
+          {
+            "frame": 1287620,
+            "time": 2.2,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 70.98439025878906
+          },
+          {
+            "frame": 1287621,
+            "time": 2.3000000000000003,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 65.8352279663086
+          },
+          {
+            "frame": 1287622,
+            "time": 2.4000000000000004,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 75.5597915649414
+          },
+          {
+            "frame": 1287623,
+            "time": 2.5,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 75.78679656982422
+          },
+          {
+            "frame": 1287624,
+            "time": 2.6,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 78.88191223144531
+          },
+          {
+            "frame": 1287625,
+            "time": 2.7,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 76.68511199951172
+          },
+          {
+            "frame": 1287626,
+            "time": 2.8000000000000003,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 80.19092559814453
+          },
+          {
+            "frame": 1287627,
+            "time": 2.9000000000000004,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 80.14773559570312
+          },
+          {
+            "frame": 1287628,
+            "time": 3.0,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 82.1126708984375
+          },
+          {
+            "frame": 1287629,
+            "time": 3.1,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 81.4804916381836
+          },
+          {
+            "frame": 1287630,
+            "time": 3.2,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 79.85001373291016
+          },
+          {
+            "frame": 1287631,
+            "time": 3.3000000000000003,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 83.65880584716797
+          },
+          {
+            "frame": 1287632,
+            "time": 3.4000000000000004,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 80.84283447265625
+          },
+          {
+            "frame": 1287633,
+            "time": 3.5,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 80.17225646972656
+          },
+          {
+            "frame": 1287634,
+            "time": 3.6,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 77.65503692626953
+          },
+          {
+            "frame": 1287635,
+            "time": 3.7,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 76.0720443725586
+          },
+          {
+            "frame": 1287636,
+            "time": 3.8000000000000003,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 72.50391387939453
+          },
+          {
+            "frame": 1287637,
+            "time": 3.9000000000000004,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 68.165771484375
+          },
+          {
+            "frame": 1287638,
+            "time": 4.0,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 65.62015533447266
+          },
+          {
+            "frame": 1287639,
+            "time": 4.1000000000000005,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 64.46111297607422
+          },
+          {
+            "frame": 1287640,
+            "time": 4.2,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 61.387508392333984
+          },
+          {
+            "frame": 1287641,
+            "time": 4.3,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 60.82772445678711
+          },
+          {
+            "frame": 1287642,
+            "time": 4.4,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 58.19110107421875
+          },
+          {
+            "frame": 1287643,
+            "time": 4.5,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 56.22840881347656
+          },
+          {
+            "frame": 1287644,
+            "time": 4.6000000000000005,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 53.00067901611328
+          },
+          {
+            "frame": 1287645,
+            "time": 4.7,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 80.1617660522461
+          },
+          {
+            "frame": 1287646,
+            "time": 4.800000000000001,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 53.97417449951172
+          },
+          {
+            "frame": 1287647,
+            "time": 4.9,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 51.192630767822266
+          },
+          {
+            "frame": 1287648,
+            "time": 5.0,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 50.96071243286133
+          },
+          {
+            "frame": 1287649,
+            "time": 5.1000000000000005,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 49.53901290893555
+          },
+          {
+            "frame": 1287650,
+            "time": 5.2,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 45.27505111694336
+          },
+          {
+            "frame": 1287651,
+            "time": 5.300000000000001,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 45.44135284423828
+          },
+          {
+            "frame": 1287652,
+            "time": 5.4,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 41.39044189453125
+          },
+          {
+            "frame": 1287653,
+            "time": 5.5,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 39.57272720336914
+          },
+          {
+            "frame": 1287654,
+            "time": 5.6000000000000005,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 37.4781494140625
+          },
+          {
+            "frame": 1287655,
+            "time": 5.7,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 37.74889373779297
+          },
+          {
+            "frame": 1287656,
+            "time": 5.800000000000001,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 17.97783660888672
+          },
+          {
+            "frame": 1287657,
+            "time": 5.9,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 37.419132232666016
+          },
+          {
+            "frame": 1287658,
+            "time": 6.0,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 41.628299713134766
+          },
+          {
+            "frame": 1287659,
+            "time": 6.1000000000000005,
+            "participant": "ego",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 316,
+            "impulse": 31.52297019958496
+          }
+        ],
+        "traffic_collision_events": [
+          {
+            "frame": 1287643,
+            "time": 4.5,
+            "participant": "traffic_2",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 315,
+            "impulse": 480.0876770019531
+          },
+          {
+            "frame": 1287644,
+            "time": 4.6000000000000005,
+            "participant": "traffic_2",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 315,
+            "impulse": 102.44956970214844
+          },
+          {
+            "frame": 1287645,
+            "time": 4.7,
+            "participant": "traffic_2",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 315,
+            "impulse": 76.87844848632812
+          },
+          {
+            "frame": 1287646,
+            "time": 4.800000000000001,
+            "participant": "traffic_2",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 315,
+            "impulse": 210.88633728027344
+          },
+          {
+            "frame": 1287648,
+            "time": 5.0,
+            "participant": "traffic_2",
+            "other": "vehicle.audi.a2",
+            "other_type": "vehicle.audi.a2",
+            "other_id": 315,
+            "impulse": 501.0933837890625
+          }
+        ],
+        "traffic_guard_events": [
+          {
+            "time": 10.0,
+            "actor": "traffic_0",
+            "action": "yield",
+            "pedestrians": [
+              "walker_0"
+            ]
+          },
+          {
+            "time": 15.9,
+            "actor": "traffic_3",
+            "action": "yield",
+            "pedestrians": [
+              "walker_0"
+            ]
+          }
+        ],
+        "walker_events": [
+          {
+            "time": 16.8,
+            "actor": "walker_4",
+            "action": "wait"
+          },
+          {
+            "time": 17.5,
+            "actor": "walker_3",
+            "action": "wait"
+          },
+          {
+            "time": 18.5,
+            "actor": "walker_1",
+            "action": "wait"
+          },
+          {
+            "time": 18.5,
+            "actor": "walker_2",
+            "action": "wait"
+          },
+          {
+            "time": 26.8,
+            "actor": "walker_0",
+            "action": "wait"
+          }
+        ],
+        "background_policy": "Traffic Manager with pedestrian-conflict guard; walkers wait before occupied paths",
+        "blockage_events": [
+          {
+            "time": 0.0,
+            "state": "unknown",
+            "wait_seconds": 0.0
+          },
+          {
+            "time": 0.1,
+            "state": "clear",
+            "wait_seconds": 0.0
+          },
+          {
+            "time": 18.1,
+            "state": "unknown",
+            "wait_seconds": 0.0
+          },
+          {
+            "time": 20.1,
+            "state": "clear",
+            "wait_seconds": 0.0
+          }
+        ],
+        "environment_failures": [],
+        "frames_written": 900,
+        "npc_blueprints": {
+          "traffic_0": "vehicle.audi.a2",
+          "traffic_1": "vehicle.audi.a2",
+          "traffic_2": "vehicle.audi.a2",
+          "traffic_3": "vehicle.audi.a2",
+          "traffic_4": "vehicle.audi.a2",
+          "traffic_5": "vehicle.audi.a2",
+          "traffic_6": "vehicle.audi.a2",
+          "traffic_7": "vehicle.audi.a2",
+          "traffic_8": "vehicle.audi.a2",
+          "traffic_9": "vehicle.audi.a2",
+          "walker_0": "walker.pedestrian.0042",
+          "walker_1": "walker.pedestrian.0042",
+          "walker_2": "walker.pedestrian.0042",
+          "walker_3": "walker.pedestrian.0042",
+          "walker_4": "walker.pedestrian.0042"
+        },
+        "status": "failed",
+        "case_id": "ac41beb2e4890bc50da8feb627336d853013204664b0b7d592505de3c87e78b0",
+        "backend": "carla",
+        "scenario": "signal_and_dropout-301-10",
+        "seed": 301,
+        "strategy": "road-rules",
+        "replay_command": null,
+        "source_fingerprint": "bb106e81d8b76307d3a6665c98929e990e78a3c3e86d5c896c7d09d030703e38",
+        "trace_sha256": "6aa2abf62a2344ebde8416d9138207fc84d9c0cb02bf41ee60140ae7712bd753"
+      },
+      "video": {
+        "width": 960,
+        "height": 540,
+        "duration": "90.000000",
+        "nb_frames": "900"
+      },
+      "artifacts": "logs/urban-development-final-c/signal_and_dropout-301-10",
+      "video_sha256": "649d7f5af057d166e460f1cc8a24e1a82f7229bd40e4a7c72fa7605ae3fc95e5",
+      "peak_speed_kmh": 25.720611153305377,
+      "launch_peak_acceleration": 3.708735521111103
+    },
+    {
+      "case": "stopped_bus",
+      "group": "d",
+      "result": {
+        "passed": false,
+        "failures": [
+          "stopped_seconds: 81.6 exceeds 35.0",
+          "max_deceleration_mps2: 12.3126 exceeds 4.5",
+          "Route not completed within the time budget"
+        ],
+        "metrics": {
+          "collisions": 0,
+          "red_light_entries": 0,
+          "occupied_crossing_entries": 0,
+          "stop_sign_passages": 0,
+          "stop_sign_violations": 0,
+          "offroad_seconds": 0.0,
+          "stopped_seconds": 81.6,
+          "progress_m": 19.98937045888333,
+          "minimum_clearance_m": 1.6018704907687686,
+          "completed": false,
+          "elapsed_seconds": 90.0,
+          "stop_episodes": 2,
+          "max_acceleration_mps2": 2.1805675573276004,
+          "max_deceleration_mps2": 12.312601211906578,
+          "max_abs_jerk_mps3": 122.9300326143896,
+          "minimum_closing_ttc_s": 0.34747698208391636
+        },
+        "events": [],
+        "stop_lines": [
+          {
+            "id": "947",
+            "xy": [
+              55.33963437858046,
+              -66.28707192403391
+            ]
+          }
+        ],
+        "sim_seconds": 90.0,
+        "selection": {
+          "status": "selected",
+          "strategy": "road-rules",
+          "time": 0.0,
+          "previous": "ReferencePathPlanner",
+          "mode": "road",
+          "global_planner": "HDMapLaneFollowingPlanner",
+          "stages": [
+            "HDMapBehaviorPlanner",
+            "ReferencePathPlanner",
+            "HDMapRuleVelocityPlanner"
+          ]
+        },
+        "scope": "Town10 CARLA physics; Traffic Manager vehicles; simulator-state observations, not camera perception",
+        "replay_mode": "criteria",
+        "carla_version": "0.9.16",
+        "physical_map_sha256": "5d883b799f634030af92be1e9d79d107845540ba04338e8c60e095be1aef7be7",
+        "collision_sensor_events": [],
+        "traffic_collision_events": [],
+        "traffic_guard_events": [],
+        "walker_events": [],
+        "background_policy": "Traffic Manager with pedestrian-conflict guard; walkers wait before occupied paths",
+        "blockage_events": [
+          {
+            "time": 0.0,
+            "state": "unknown",
+            "wait_seconds": 0.0
+          },
+          {
+            "time": 0.1,
+            "state": "clear",
+            "wait_seconds": 0.0
+          },
+          {
+            "time": 10.8,
+            "state": "waiting",
+            "wait_seconds": 0.0,
+            "gap_m": 17.5765276716258,
+            "obstacle_xy": [
+              50.19832992553711,
+              -64.94002532958984
+            ]
+          },
+          {
+            "time": 15.8,
+            "state": "reroute_required",
+            "wait_seconds": 5.0,
+            "gap_m": 17.580792509437636,
+            "obstacle_xy": [
+              50.19832992553711,
+              -64.94002532958984
+            ]
+          }
+        ],
+        "environment_failures": [],
+        "frames_written": 900,
+        "npc_blueprints": {
+          "traffic_0": "vehicle.audi.a2",
+          "traffic_1": "vehicle.audi.a2",
+          "traffic_2": "vehicle.audi.a2",
+          "traffic_3": "vehicle.audi.a2",
+          "traffic_4": "vehicle.audi.a2",
+          "traffic_5": "vehicle.audi.a2",
+          "traffic_6": "vehicle.audi.a2",
+          "traffic_7": "vehicle.audi.a2",
+          "traffic_8": "vehicle.audi.a2",
+          "traffic_9": "vehicle.audi.a2",
+          "blocker_0": "vehicle.mitsubishi.fusorosa"
+        },
+        "status": "failed",
+        "case_id": "134a1fb9dbe512b0b6e577598615c20acecefef217bbc3b041a891fcb7c9cf78",
+        "backend": "carla",
+        "scenario": "stopped_bus-301-10",
+        "seed": 301,
+        "strategy": "road-rules",
+        "replay_command": null,
+        "source_fingerprint": "bb106e81d8b76307d3a6665c98929e990e78a3c3e86d5c896c7d09d030703e38",
+        "trace_sha256": "197f6752ef0c990c0d35fdbd5c77c9403fd47b1c85e4f0ea8fb793eebe98022a"
+      },
+      "video": {
+        "width": 960,
+        "height": 540,
+        "duration": "90.000000",
+        "nb_frames": "900"
+      },
+      "artifacts": "logs/urban-development-final-d/stopped_bus-301-10",
+      "video_sha256": "d948ceb7a09a30f6fddbc2cfd3a16f4abd488a2f58177c8f04c837471dd9720b",
+      "peak_speed_kmh": 18.17362952760758,
+      "launch_peak_acceleration": 2.1805675573276004
+    },
+    {
+      "case": "queue_spillback",
+      "group": "d",
+      "result": {
+        "passed": false,
+        "failures": [
+          "stopped_seconds: 80.7 exceeds 35.0",
+          "max_acceleration_mps2: 8.01324 exceeds 3.0",
+          "max_deceleration_mps2: 11.846 exceeds 4.5",
+          "Route not completed within the time budget"
+        ],
+        "metrics": {
+          "collisions": 0,
+          "red_light_entries": 0,
+          "occupied_crossing_entries": 0,
+          "stop_sign_passages": 0,
+          "stop_sign_violations": 0,
+          "offroad_seconds": 0.0,
+          "stopped_seconds": 80.69999999999999,
+          "progress_m": 27.057738864185236,
+          "minimum_clearance_m": 1.4050905984020639,
+          "completed": false,
+          "elapsed_seconds": 90.0,
+          "stop_episodes": 1,
+          "max_acceleration_mps2": 8.013236125665994,
+          "max_deceleration_mps2": 11.845966171190957,
+          "max_abs_jerk_mps3": 118.56672606722132,
+          "minimum_closing_ttc_s": 0.23051652297441147
+        },
+        "events": [],
+        "stop_lines": [
+          {
+            "id": "947",
+            "xy": [
+              55.33963437858046,
+              -66.28707192403391
+            ]
+          }
+        ],
+        "sim_seconds": 90.0,
+        "selection": {
+          "status": "selected",
+          "strategy": "road-rules",
+          "time": 0.0,
+          "previous": "ReferencePathPlanner",
+          "mode": "road",
+          "global_planner": "HDMapLaneFollowingPlanner",
+          "stages": [
+            "HDMapBehaviorPlanner",
+            "ReferencePathPlanner",
+            "HDMapRuleVelocityPlanner"
+          ]
+        },
+        "scope": "Town10 CARLA physics; Traffic Manager vehicles; simulator-state observations, not camera perception",
+        "replay_mode": "criteria",
+        "carla_version": "0.9.16",
+        "physical_map_sha256": "5d883b799f634030af92be1e9d79d107845540ba04338e8c60e095be1aef7be7",
+        "collision_sensor_events": [],
+        "traffic_collision_events": [],
+        "traffic_guard_events": [],
+        "walker_events": [],
+        "background_policy": "Traffic Manager with pedestrian-conflict guard; walkers wait before occupied paths",
+        "blockage_events": [
+          {
+            "time": 0.0,
+            "state": "unknown",
+            "wait_seconds": 0.0
+          },
+          {
+            "time": 0.1,
+            "state": "clear",
+            "wait_seconds": 0.0
+          },
+          {
+            "time": 11.0,
+            "state": "waiting",
+            "wait_seconds": 0.0,
+            "gap_m": 14.23203399863516,
+            "obstacle_xy": [
+              49.87553787231445,
+              -64.61105346679688
+            ]
+          },
+          {
+            "time": 16.0,
+            "state": "reroute_required",
+            "wait_seconds": 5.0,
+            "gap_m": 14.236405443026786,
+            "obstacle_xy": [
+              49.87553787231445,
+              -64.61105346679688
+            ]
+          }
+        ],
+        "environment_failures": [],
+        "frames_written": 900,
+        "npc_blueprints": {
+          "traffic_0": "vehicle.audi.a2",
+          "traffic_1": "vehicle.audi.a2",
+          "traffic_2": "vehicle.audi.a2",
+          "traffic_3": "vehicle.audi.a2",
+          "traffic_4": "vehicle.audi.a2",
+          "traffic_5": "vehicle.audi.a2",
+          "traffic_6": "vehicle.audi.a2",
+          "traffic_7": "vehicle.audi.a2",
+          "traffic_8": "vehicle.audi.a2",
+          "traffic_9": "vehicle.audi.a2",
+          "blocker_0": "vehicle.audi.a2",
+          "blocker_1": "vehicle.audi.a2",
+          "blocker_2": "vehicle.audi.a2",
+          "blocker_3": "vehicle.audi.a2"
+        },
+        "status": "failed",
+        "case_id": "6516659f9a6f49128cf0428f7f95f54436a3d19f6403c2bfe92149e15713c64a",
+        "backend": "carla",
+        "scenario": "queue_spillback-301-10",
+        "seed": 301,
+        "strategy": "road-rules",
+        "replay_command": null,
+        "source_fingerprint": "bb106e81d8b76307d3a6665c98929e990e78a3c3e86d5c896c7d09d030703e38",
+        "trace_sha256": "9c455d3cbcdb318c52b2959f6a023a2766392608a02bcfc8474438815326ef6e"
+      },
+      "video": {
+        "width": 960,
+        "height": 540,
+        "duration": "90.000000",
+        "nb_frames": "900"
+      },
+      "artifacts": "logs/urban-development-final-d/queue_spillback-301-10",
+      "video_sha256": "2a43e26866da70aaaaf40b47af967f86547846c592f8f7e8396000f86b30a2fc",
+      "peak_speed_kmh": 26.828748318279757,
+      "launch_peak_acceleration": 2.744083303596083
+    }
+  ],
+  "completed": 2,
+  "passed": 0,
+  "execution_errors": 0,
+  "interrupted_batch": "final-b: signal_and_dropout interrupted by SIGTERM; completed crosswalk_crowd retained; signal rerun in final-c",
+  "tests": "69 passed; Ruff and format checks passed"
+}

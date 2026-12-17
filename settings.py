@@ -108,6 +108,10 @@ class PluginSettingsSchema(SettingsSchema):
         gt=0.0,
         description="Comfortable deceleration used for the stop velocity envelope (m/s^2).",
     )
+    profile_clear_crossings: bool = Field(
+        default=False,
+        description="Taper speed toward a confirmed clear crossing instead of crawling from the lookahead boundary.",
+    )
     crosswalk_speed: float = Field(
         default=2.0, gt=0, description="Approach speed at mapped crossings (m/s)."
     )

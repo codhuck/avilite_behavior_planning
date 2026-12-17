@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "fallback": 5.0,
+  "samples": [
+    {
+      "effort": "coarse",
+      "seconds": 0.4378682940005092,
+      "completed": true
+    },
+    {
+      "effort": "coarse",
+      "seconds": 0.450286581999535,
+      "completed": true
+    },
+    {
+      "effort": "coarse",
+      "seconds": 0.4417847320000874,
+      "completed": true
+    },
+    {
+      "effort": "full",
+      "seconds": 0.441566502000569,
+      "completed": true
+    },
+    {
+      "effort": "full",
+      "seconds": 0.44000219800000195,
+      "completed": true
+    },
+    {
+      "effort": "full",
+      "seconds": 0.4480687309987843,
+      "completed": true
+    }
+  ]
+}

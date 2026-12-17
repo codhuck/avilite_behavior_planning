@@ -253,6 +253,21 @@ def test_basicsim_drives_after_coordinated_handover(demo, mode):
         assert result["max_scripted_rivals"] == 2
 
 
+def test_demo_bounds_global_sampling_override_on_failure(demo, monkeypatch):
+    original = demo.PlanningSettings.c28_sample_distribution
+    monkeypatch.setattr(demo.PlanningSettings, "c28_sample_distribution", 2)
+
+    def fail(mode):
+        assert demo.PlanningSettings.c28_sample_distribution == 0
+        raise RuntimeError("fixture setup failed")
+
+    monkeypatch.setattr(demo, "create_stack", fail)
+    with pytest.raises(RuntimeError, match="fixture setup failed"):
+        demo.run("race")
+    assert demo.PlanningSettings.c28_sample_distribution == 2
+    demo.PlanningSettings.c28_sample_distribution = original
+
+
 def sensor_frame(stamp=10.0):
     from avlite.c50_common.c52_world_sensor_datatypes import Camera, Lidar, SensorFrame
 

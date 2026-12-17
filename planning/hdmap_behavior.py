@@ -232,6 +232,13 @@ class HDMapBehaviorPlanner(LocalBehavioralPlanningStrategy):
             area = Polygon(f.polygon).buffer(PluginSettings.pedestrian_margin)
             occupied = any(area.covers(Point(p[0], p[1])) for p in obs.pedestrians)
         if occupied is False:
+            if PluginSettings.profile_clear_crossings:
+                # Multiple clear crossings can share the same lookahead.
+                # The nearest one must continue to constrain the approach.
+                prior = getattr(plan, "clear_crossing_distance", None)
+                if prior is not None and prior <= distance:
+                    return None
+                plan.clear_crossing_distance = distance
             plan.speed_limit = PluginSettings.crosswalk_speed
             plan.behavior_state, plan.behavior_reason = "SLOW_CROSSWALK", "crosswalk_clear"
             plan.rule_id, plan.rule_distance = f.id, distance
@@ -251,6 +258,7 @@ class HDMapBehaviorPlanner(LocalBehavioralPlanningStrategy):
         plan.behavior = LocalBehavior.CRUISE
         plan.behavior_state, plan.behavior_reason = "CRUISE", "route_clear"
         plan.rule_id, plan.rule_distance, plan.speed_limit = None, None, None
+        plan.clear_crossing_distance = None
         plan.decision_time = now
         required_origin = PluginSettings.required_observation_origin
         origin_mismatch = (
@@ -387,6 +395,13 @@ class HDMapRuleVelocityPlanner(VelocityLocalPlanner):
             )
         return result
 
+    @staticmethod
+    def clear_crossing_cap(limit, distance, offsets):
+        """Reach the crossing cap two metres before the buffered stop target."""
+        remaining = np.maximum(0.0, distance - 2.0 - np.maximum(0.0, offsets))
+        decel = min(0.8, PluginSettings.max_deceleration)
+        return np.minimum(max(limit, 4.5), np.sqrt(limit**2 + 2 * decel * remaining))
+
     def plan_velocity(self, plan):
         source = plan.as_trajectory()
         if source is not None:
@@ -410,7 +425,13 @@ class HDMapRuleVelocityPlanner(VelocityLocalPlanner):
         if PluginSettings.cruise_speed_limit is not None:
             velocity = np.minimum(velocity, PluginSettings.cruise_speed_limit)
         if getattr(plan, "speed_limit", None) is not None:
-            velocity = np.minimum(velocity, plan.speed_limit)
+            cap = plan.speed_limit
+            distance = getattr(plan, "clear_crossing_distance", None)
+            if distance is not None and getattr(plan.behavior, "name", None) == "CRUISE":
+                ego = self.pm.ego_vehicle
+                ego_s, _ = tj.convert_xy_to_sd(ego.x, ego.y)
+                cap = self.clear_crossing_cap(cap, distance, np.asarray(tj.path_s) - ego_s)
+            velocity = np.minimum(velocity, cap)
         if getattr(plan.behavior, "name", None) == "STOP" and hasattr(plan, "stop_distance"):
             ego = self.pm.ego_vehicle
             ego_s, _ = tj.convert_xy_to_sd(ego.x, ego.y)

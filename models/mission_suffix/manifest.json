@@ -1,0 +1,19 @@
+{
+  "note": "Checkpoint and data digests recorded after training; not a timestamped preregistration.",
+  "sha256": {
+    "models/mission_suffix/ar-7103.npz": "13986e8877c22ed06d5e8a70e4ed7944763e50a2e84f6c7190e078cea661cbf6",
+    "models/mission_suffix/ar-7102.npz": "c306e374ac31952cfcc1e9847559974d6d3540a232c451bc3f744e607985c0b6",
+    "models/mission_suffix/ar-7101.npz": "575243adbc9a892c51c6cfdd22b2c9876c165029a021a32ae134a65d3e09f95c",
+    "models/mission_suffix/shared-model.json": "7629d1d67ec0418f593e84192ff9f8c49b3fc437d923e5bd863d56efcaec141d",
+    "models/mission_suffix/training.json": "44af347757c154e0603c097642683dd8fd3c399f709aea9864aa20c4a1ff574b",
+    "models/mission_suffix/diffusion-7102.npz": "1c3a6c440bd9998b29fa6a869de2d19ccf9396c692d3e138c39643913ebe4cd7",
+    "models/mission_suffix/latent-selection.json": "33bfefce123f8e45282a69f1a55ea96fd1f794c7cf70396ef8f0b99c411952a0",
+    "models/mission_suffix/ar.npz": "c306e374ac31952cfcc1e9847559974d6d3540a232c451bc3f744e607985c0b6",
+    "models/mission_suffix/diffusion-7103.npz": "d067a8c889a29c4077d83eb08723682183e60f664a354bf57845c05f1bc2c8b0",
+    "models/mission_suffix/diffusion-7101.npz": "4bdd4e0816af0450f7a66f9a2c1731dfa2644d4e9f719ef8ad16d6447c4ad3c9",
+    "models/mission_suffix/branches.npz": "942c629ec8365d6e5285045e986c114678115a779f60d966db3f78d9501b120b",
+    "models/mission_suffix/diffusion.npz": "1c3a6c440bd9998b29fa6a869de2d19ccf9396c692d3e138c39643913ebe4cd7",
+    "data/mission_suffix/sequences.npz": "db9fdf322ce6b6290bf9cb39890d3c1380b1dc2fea171091ec4d6edab4cb6229",
+    "data/mission_suffix/branches.npz": "942c629ec8365d6e5285045e986c114678115a779f60d966db3f78d9501b120b"
+  }
+}

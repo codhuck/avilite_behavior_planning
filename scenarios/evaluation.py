@@ -29,6 +29,7 @@ class ScenarioAudit:
     def __init__(self, spec, route, crossings, lights, drivable, stops=None):
         self.spec, self.route = spec, route
         self.crossings, self.lights, self.drivable = crossings, lights, drivable
+        self._road_with_tolerance = drivable.buffer(0.05)
         self.previous = None
         self.contacts = set()
         self.crossing_inside = set()
@@ -71,7 +72,7 @@ class ScenarioAudit:
             and abs(ego["speed"]) <= 0.1
         )
         self.metrics["stopped_seconds"] += dt if abs(ego["speed"]) <= 0.1 else 0
-        self.metrics["offroad_seconds"] += dt if not self.drivable.buffer(0.05).covers(body) else 0
+        self.metrics["offroad_seconds"] += dt if not self._road_with_tolerance.covers(body) else 0
         self.metrics["elapsed_seconds"] = now
         if previous is not None and dt > 0:
             acceleration = (ego["speed"] - previous["ego"]["speed"]) / dt

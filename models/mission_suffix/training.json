@@ -1,0 +1,440 @@
+[
+  {
+    "seed": 7101,
+    "kind": "diffusion",
+    "history": [
+      {
+        "epoch": 1,
+        "train": 2.1446227623244463,
+        "validation": 2.110297918319702
+      },
+      {
+        "epoch": 11,
+        "train": 1.5313097036491006,
+        "validation": 1.7176685333251953
+      },
+      {
+        "epoch": 21,
+        "train": 1.4353076522633181,
+        "validation": 1.6213219165802002
+      },
+      {
+        "epoch": 31,
+        "train": 1.3554755408885115,
+        "validation": 1.5550270080566406
+      },
+      {
+        "epoch": 41,
+        "train": 1.3136444334256447,
+        "validation": 1.56734037399292
+      },
+      {
+        "epoch": 51,
+        "train": 1.284988508386127,
+        "validation": 1.590245008468628
+      },
+      {
+        "epoch": 61,
+        "train": 1.2677166502354509,
+        "validation": 1.6152766942977905
+      },
+      {
+        "epoch": 71,
+        "train": 1.2307624756279638,
+        "validation": 1.6508102416992188
+      },
+      {
+        "epoch": 81,
+        "train": 1.232751951379291,
+        "validation": 1.6844886541366577
+      },
+      {
+        "epoch": 91,
+        "train": 1.2121857384503898,
+        "validation": 1.7194745540618896
+      },
+      {
+        "epoch": 100,
+        "train": 1.2123212026337447,
+        "validation": 1.7537121772766113
+      }
+    ],
+    "metadata": {
+      "schema": 1,
+      "actions": 9,
+      "steps": 8,
+      "width": 128,
+      "kind": "diffusion",
+      "seed": 7101,
+      "validation_loss": 1.5550270080566406,
+      "training_examples": 7462,
+      "selection": "validation cross entropy; no test access",
+      "export_max_error": 1.1824627910161922e-06
+    }
+  },
+  {
+    "seed": 7101,
+    "kind": "ar",
+    "history": [
+      {
+        "epoch": 1,
+        "train": 2.184128425889096,
+        "validation": 2.1795523166656494
+      },
+      {
+        "epoch": 11,
+        "train": 1.3988746445057756,
+        "validation": 1.555565357208252
+      },
+      {
+        "epoch": 21,
+        "train": 1.2937046632928364,
+        "validation": 1.5226311683654785
+      },
+      {
+        "epoch": 31,
+        "train": 1.2447687508696217,
+        "validation": 1.5201587677001953
+      },
+      {
+        "epoch": 41,
+        "train": 1.180164640232668,
+        "validation": 1.5330886840820312
+      },
+      {
+        "epoch": 51,
+        "train": 1.1592977653115482,
+        "validation": 1.5525264739990234
+      },
+      {
+        "epoch": 61,
+        "train": 1.0900025094969799,
+        "validation": 1.5727622509002686
+      },
+      {
+        "epoch": 71,
+        "train": 1.0604094721503177,
+        "validation": 1.5917208194732666
+      },
+      {
+        "epoch": 81,
+        "train": 1.0176017850132313,
+        "validation": 1.6255741119384766
+      },
+      {
+        "epoch": 91,
+        "train": 0.9959389042046111,
+        "validation": 1.6579958200454712
+      },
+      {
+        "epoch": 100,
+        "train": 0.9578739697650328,
+        "validation": 1.6709144115447998
+      }
+    ],
+    "metadata": {
+      "schema": 1,
+      "actions": 9,
+      "steps": 8,
+      "width": 128,
+      "kind": "ar",
+      "seed": 7101,
+      "validation_loss": 1.5201587677001953,
+      "training_examples": 7462,
+      "selection": "validation cross entropy; no test access",
+      "export_max_error": 1.9861183604419352e-06
+    }
+  },
+  {
+    "seed": 7102,
+    "kind": "diffusion",
+    "history": [
+      {
+        "epoch": 1,
+        "train": 2.1435979301646606,
+        "validation": 2.1121389865875244
+      },
+      {
+        "epoch": 11,
+        "train": 1.543492830405801,
+        "validation": 1.707769513130188
+      },
+      {
+        "epoch": 21,
+        "train": 1.407910304554438,
+        "validation": 1.6293411254882812
+      },
+      {
+        "epoch": 31,
+        "train": 1.3536697120989782,
+        "validation": 1.5543220043182373
+      },
+      {
+        "epoch": 41,
+        "train": 1.3103945922043363,
+        "validation": 1.5691310167312622
+      },
+      {
+        "epoch": 51,
+        "train": 1.2880139957040042,
+        "validation": 1.5888372659683228
+      },
+      {
+        "epoch": 61,
+        "train": 1.2651203042369779,
+        "validation": 1.619781255722046
+      },
+      {
+        "epoch": 71,
+        "train": 1.2535095517918216,
+        "validation": 1.6604042053222656
+      },
+      {
+        "epoch": 81,
+        "train": 1.2226855370957972,
+        "validation": 1.6879581212997437
+      },
+      {
+        "epoch": 91,
+        "train": 1.2070575972734872,
+        "validation": 1.7254050970077515
+      },
+      {
+        "epoch": 100,
+        "train": 1.1980943639399642,
+        "validation": 1.7538654804229736
+      }
+    ],
+    "metadata": {
+      "schema": 1,
+      "actions": 9,
+      "steps": 8,
+      "width": 128,
+      "kind": "diffusion",
+      "seed": 7102,
+      "validation_loss": 1.5543220043182373,
+      "training_examples": 7462,
+      "selection": "validation cross entropy; no test access",
+      "export_max_error": 1.4725524826175729e-06
+    }
+  },
+  {
+    "seed": 7102,
+    "kind": "ar",
+    "history": [
+      {
+        "epoch": 1,
+        "train": 2.1808463193602483,
+        "validation": 2.1779680252075195
+      },
+      {
+        "epoch": 11,
+        "train": 1.378339139081664,
+        "validation": 1.5635592937469482
+      },
+      {
+        "epoch": 21,
+        "train": 1.3019396470764937,
+        "validation": 1.5248844623565674
+      },
+      {
+        "epoch": 31,
+        "train": 1.2344344025951322,
+        "validation": 1.5137935876846313
+      },
+      {
+        "epoch": 41,
+        "train": 1.1937272508265608,
+        "validation": 1.5340323448181152
+      },
+      {
+        "epoch": 51,
+        "train": 1.155804282527859,
+        "validation": 1.5507190227508545
+      },
+      {
+        "epoch": 61,
+        "train": 1.1330688838231362,
+        "validation": 1.572710633277893
+      },
+      {
+        "epoch": 71,
+        "train": 1.0852881851842848,
+        "validation": 1.5867533683776855
+      },
+      {
+        "epoch": 81,
+        "train": 1.0417228967456493,
+        "validation": 1.6088757514953613
+      },
+      {
+        "epoch": 91,
+        "train": 0.9990809256747618,
+        "validation": 1.6401559114456177
+      },
+      {
+        "epoch": 100,
+        "train": 0.9725855073686374,
+        "validation": 1.6639485359191895
+      }
+    ],
+    "metadata": {
+      "schema": 1,
+      "actions": 9,
+      "steps": 8,
+      "width": 128,
+      "kind": "ar",
+      "seed": 7102,
+      "validation_loss": 1.5137935876846313,
+      "training_examples": 7462,
+      "selection": "validation cross entropy; no test access",
+      "export_max_error": 5.1566939305303094e-06
+    }
+  },
+  {
+    "seed": 7103,
+    "kind": "diffusion",
+    "history": [
+      {
+        "epoch": 1,
+        "train": 2.1443417597625216,
+        "validation": 2.106013536453247
+      },
+      {
+        "epoch": 11,
+        "train": 1.5351507522292056,
+        "validation": 1.7063997983932495
+      },
+      {
+        "epoch": 21,
+        "train": 1.4212614560531358,
+        "validation": 1.6301616430282593
+      },
+      {
+        "epoch": 31,
+        "train": 1.33819294581979,
+        "validation": 1.5586720705032349
+      },
+      {
+        "epoch": 41,
+        "train": 1.3061178296299305,
+        "validation": 1.5614923238754272
+      },
+      {
+        "epoch": 51,
+        "train": 1.2978532597170038,
+        "validation": 1.5939857959747314
+      },
+      {
+        "epoch": 61,
+        "train": 1.2587938834044894,
+        "validation": 1.62043297290802
+      },
+      {
+        "epoch": 71,
+        "train": 1.240937748197782,
+        "validation": 1.6553168296813965
+      },
+      {
+        "epoch": 81,
+        "train": 1.2405374858338953,
+        "validation": 1.6931607723236084
+      },
+      {
+        "epoch": 91,
+        "train": 1.2171884674136921,
+        "validation": 1.7351740598678589
+      },
+      {
+        "epoch": 100,
+        "train": 1.2035853074768843,
+        "validation": 1.7663471698760986
+      }
+    ],
+    "metadata": {
+      "schema": 1,
+      "actions": 9,
+      "steps": 8,
+      "width": 128,
+      "kind": "diffusion",
+      "seed": 7103,
+      "validation_loss": 1.5586720705032349,
+      "training_examples": 7462,
+      "selection": "validation cross entropy; no test access",
+      "export_max_error": 1.750159849045474e-06
+    }
+  },
+  {
+    "seed": 7103,
+    "kind": "ar",
+    "history": [
+      {
+        "epoch": 1,
+        "train": 2.1847001859697244,
+        "validation": 2.175029754638672
+      },
+      {
+        "epoch": 11,
+        "train": 1.3890917745687195,
+        "validation": 1.548338770866394
+      },
+      {
+        "epoch": 21,
+        "train": 1.3017307620937542,
+        "validation": 1.5320278406143188
+      },
+      {
+        "epoch": 31,
+        "train": 1.2302642232280667,
+        "validation": 1.527988076210022
+      },
+      {
+        "epoch": 41,
+        "train": 1.1868327270119876,
+        "validation": 1.538271427154541
+      },
+      {
+        "epoch": 51,
+        "train": 1.15622957379131,
+        "validation": 1.5587753057479858
+      },
+      {
+        "epoch": 61,
+        "train": 1.104122640722889,
+        "validation": 1.5790549516677856
+      },
+      {
+        "epoch": 71,
+        "train": 1.0758695562007063,
+        "validation": 1.5966501235961914
+      },
+      {
+        "epoch": 81,
+        "train": 1.0338724457611472,
+        "validation": 1.6425490379333496
+      },
+      {
+        "epoch": 91,
+        "train": 0.9965658925347409,
+        "validation": 1.65836501121521
+      },
+      {
+        "epoch": 100,
+        "train": 0.9741277906854274,
+        "validation": 1.6855262517929077
+      }
+    ],
+    "metadata": {
+      "schema": 1,
+      "actions": 9,
+      "steps": 8,
+      "width": 128,
+      "kind": "ar",
+      "seed": 7103,
+      "validation_loss": 1.527988076210022,
+      "training_examples": 7462,
+      "selection": "validation cross entropy; no test access",
+      "export_max_error": 1.684598281315175e-06
+    }
+  }
+]
