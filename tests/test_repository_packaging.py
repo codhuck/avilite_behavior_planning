@@ -170,13 +170,62 @@ def test_review_rejects_other_bridges_and_checkout_paths():
         review.check_profile(config)
 
 
-def test_review_requires_a_parking_handover_even_if_goal_was_reached():
-    review = load_tool("review")
+@pytest.fixture
+def parking_result():
     states = ["APPROACH", "SETTLING", "SELECT_SPACE", "PARKING", "PARKING", "COMPLETE"]
-    outcome = dict(
-        passed=True, state="COMPLETE", collisions=0, history=[dict(state=s) for s in states]
+    history = [
+        dict(time=t, state=s, planner="ReferencePathPlanner" if i < 3 else "ParkingPlanner")
+        for i, (s, t) in enumerate(zip(states, [0, 7, 8, 8, 9, 30], strict=True))
+    ]
+    history[3].update(
+        reason="parking_path_accepted", space="bay", ego_speed_mps=-0.02, world_speed_mps=0.02
     )
-    review.check_parking(outcome)
-    del outcome["history"][2]
+    return dict(passed=True, state="COMPLETE", collisions=0, history=history)
+
+
+def test_review_requires_a_parking_handover_even_if_goal_was_reached(parking_result):
+    review = load_tool("review")
+    assert review.check_parking(parking_result) == parking_result["history"][3]
+    del parking_result["history"][2]
     with pytest.raises(RuntimeError):
-        review.check_parking(outcome)
+        review.check_parking(parking_result)
+
+
+@pytest.mark.parametrize(
+    "index,key,value",
+    [
+        (2, "planner", "ParkingPlanner"),
+        (3, "planner", "ReferencePathPlanner"),
+        (4, "planner", "ReferencePathPlanner"),
+        (5, "planner", None),
+        (3, "reason", "blocked"),
+        (3, "space", ""),
+    ],
+)
+def test_parking_review_rejects_inconsistent_history(parking_result, index, key, value):
+    parking_result["history"][index][key] = value
+    with pytest.raises(RuntimeError, match="parking.json"):
+        load_tool("review").check_parking(parking_result)
+
+
+@pytest.mark.parametrize("key", ["ego_speed_mps", "world_speed_mps"])
+@pytest.mark.parametrize("speed", [None, False, float("nan"), float("inf"), 0.021, -0.021])
+def test_parking_review_requires_both_standstill_readings(parking_result, key, speed):
+    event = parking_result["history"][3]
+    if speed is None:
+        del event[key]
+    else:
+        event[key] = speed
+    with pytest.raises(RuntimeError, match=key):
+        load_tool("review").check_parking(parking_result)
+
+
+def test_parking_panel_preserves_transitions_in_one_tick(parking_result):
+    gui = load_tool("_review_gui")
+    rows = gui.mission_rows(parking_result["history"])
+    assert len(rows) == 5
+    assert rows[2:4] == [
+        ("8.00 s", "SELECT_SPACE", "ReferencePathPlanner"),
+        ("8.00 s", "PARKING", "ParkingPlanner"),
+    ]
+    assert gui.mission_rows([]) == []

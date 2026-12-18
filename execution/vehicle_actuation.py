@@ -74,6 +74,12 @@ class AccelerationTracker:
 class TownAudiTracker:
     """Pedals for the Town10 Audi A2 with explicit gear selection at 10 Hz."""
 
+    # Approximate deceleration over the 100 ms shift with the brake engaged.
+    # The engine term scales with road speed, the pedal term with brake input.
+    _SHIFT_DRAG_PER_MPS = 1.25
+    _SHIFT_BRAKE_GAIN = 4.0
+    _TOWN_BRAKING_LIMIT = 4.0
+
     def __init__(self):
         self.previous_speed = None
         self.gear = 3
@@ -90,6 +96,7 @@ class TownAudiTracker:
         # Automatic downshifts trigger large engine braking at the approach.
         # Stage the changes at low speed and use engine drag for the final roll.
         if requested <= 0:
+            previous_gear = self.gear
             if speed < 1.3:
                 self.gear = 1
             elif speed < 2.5:
@@ -100,6 +107,12 @@ class TownAudiTracker:
                 brake = 0
             else:
                 brake = clip((-requested - 0.34 * speed) / 9.0, 0, 1)
+                if previous_gear == 3 and self.gear == 2 and math.isclose(dt, 0.1):
+                    # Reserve room for engine braking only on the shift tick.
+                    # Keep the planner request intact and never add pedal input.
+                    budget = max(self._TOWN_BRAKING_LIMIT, -requested)
+                    headroom = budget - self._SHIFT_DRAG_PER_MPS * speed
+                    brake = min(brake, max(0.0, headroom / self._SHIFT_BRAKE_GAIN))
             return Pedals(0, brake, requested, measured)
         if speed < 0.12 or speed >= 2.8:
             self.gear = 3

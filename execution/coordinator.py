@@ -5,7 +5,6 @@ behaviour, path generation and control remain normal AVLite strategies.
 Requests use the executor transaction; threaded execution must be stopped and joined.
 """
 
-import copy
 import logging
 from collections import deque
 from dataclasses import dataclass
@@ -27,7 +26,7 @@ from avlite.c50_common.c51_capabilities import AnyOf, StackCapability
 
 from ..planning.dispatcher import map_mode
 from ..settings import PluginSettings
-from .switch_task import PlannerSwitchTask, SelectPlanningStack, stack_boundary
+from .switch_task import PlannerSwitchTask, SelectPlanningStack, copy_route, stack_boundary
 
 log = logging.getLogger(__name__)
 
@@ -148,7 +147,7 @@ class PlanningCoordinatorTask(TaskStrategy):
                 raise ValueError("Load a global route before selecting planners")
             global_plan = executer.local_planner.global_plan
         event = SelectPlanningStrategy(
-            strategy, copy.deepcopy(global_plan), executer.pm.map, executer.local_planner
+            strategy, copy_route(global_plan), executer.pm.map, executer.local_planner
         )
         executer.task_runner.notify(event)
 
@@ -216,7 +215,7 @@ class PlanningCoordinatorTask(TaskStrategy):
                 if event.expected_planner is not executer.local_planner:
                     raise ValueError("Stale selection: planning stack changed")
                 name, config = self._resolve(executer, event.strategy)
-                route = copy.deepcopy(event.global_plan)
+                route = copy_route(event.global_plan)
                 if config.map_mode == "road":
                     route.race_mode = False
                 elif not route.race_mode:

@@ -72,6 +72,13 @@ unknown parameter references and overlapping faults are rejected.
   not silently add a goal stop to a route that requests nonzero terminal speed.
 - `backend`: `basicsim` by default, or `carla` with an explicit `carla` options
   block. CARLA requires `generate_opendrive: true` on an idle dedicated server.
+- `basicsim_profile: urban` selects the low-speed controller used in
+  `stops-light-and-crossing.yaml`. It plans stops with a 1 m/s² deceleration
+  envelope. The Stanley speed loop uses a proportional gain of 2, caps
+  positive acceleration at 1.4 m/s² and limits increases in acceleration to
+  2.5 m/s³. Braking requests take effect immediately. Omit the field for
+  the standard controller. This field applies only to BasicSim. The dedicated
+  [Town10 CARLA runner](urban-town.md#carla) uses `--control-profile urban`.
 - `dt`, `duration`: fixed simulation timestep and time budget in seconds. Duration
   must be a multiple of dt. The runner does not pace against wall-clock time.
 - `actors`: world x/y in metres, heading in radians, speed in m/s, body dimensions,

@@ -1,5 +1,6 @@
 version: 1
 name: stops-light-and-crossing
+basicsim_profile: urban
 map: urban-stops.xodr
 route: urban-route.json
 strategy: road-rules
@@ -40,6 +41,8 @@ signals:
     state: Green
 criteria:
   max_stopped_seconds: 25
+  max_acceleration_mps2: 1.5
+  max_deceleration_mps2: 3.0
 stop_signs:
 - id: stop-east
   hold_seconds: 1

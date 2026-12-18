@@ -2,10 +2,29 @@
 
 ## Unreleased
 
+### CARLA sensor checks
+
+- Compare seven two-lane encounters using reference observations and
+  synchronized LiDAR and camera frames at two target speeds.
+- Exclude returns inside the rotated ego footprint in the test-course
+  detector and log the number of rejected and external points separately.
+
+### Town10 control comparison
+
+- Compensate for engine braking during the Audi A2 downshift from third to
+  second in the 10 Hz CARLA runner.
+- Check the projected footprint of vehicles turning into the ego lane on
+  Town10 diversions before they align with the lane.
+- Select baseline or urban speed control in the CARLA runner and record the
+  controller and stop envelope for each run.
+- Keep map-owned lanes when copying plans during a switch on AVLite 0.6.7.
+
 ### BasicSim review
 
 - Run the urban replay and drive-to-parking check with `python tools/review.py`.
 - Open parking, road and race examples in isolated AVLite profiles.
+- Show planner changes in the parking view and check both speed readings at handover.
+- Start braking earlier in the two-STOP example and check peak acceleration and deceleration.
 - Restore the original Town10 lane sequence when reopening detours on AVLite 0.6.7.
 - Build a compact source archive with `tools/build_community_release.py --review`.
 

@@ -22,6 +22,7 @@ from ..execution.vehicle_actuation import AccelerationTracker, TownAudiTracker
 from ..perception.environment import CrossingOccupancy, TrafficSignal
 from ..planning.route_blockage import RouteBlockageMonitor
 from ..settings import PluginSettings
+from .basicsim import UrbanSimController
 from .carla import CarlaSession, actor_record, probe_server
 from .evaluation import footprint
 from .timeline import signal_states
@@ -719,6 +720,9 @@ class UrbanCarlaScenario(UrbanTownScenario):
     def __init__(self, spec, layout, recording=None):
         super().__init__(spec, layout)
         self.layout_case = layout["case"]
+        self.control_profile = layout.get("control_profile", "baseline")
+        if self.control_profile not in ("baseline", "urban"):
+            raise ValueError("Unknown Town10 control profile")
         self.walker_trial = layout.get("walker_trial")
         self.free_traffic = layout.get("free_traffic", False)
         self.recording = recording
@@ -740,7 +744,10 @@ class UrbanCarlaScenario(UrbanTownScenario):
     def create_world(self, pm):
         session = TownSession(self.spec)
         previous_profile = PluginSettings.profile_clear_crossings
+        previous_deceleration = PluginSettings.max_deceleration
         PluginSettings.profile_clear_crossings = True
+        if self.control_profile == "urban":
+            PluginSettings.max_deceleration = 1.0
         world = None
         try:
             session.start()
@@ -766,16 +773,21 @@ class UrbanCarlaScenario(UrbanTownScenario):
                         )
             finally:
                 PluginSettings.profile_clear_crossings = previous_profile
+                PluginSettings.max_deceleration = previous_deceleration
                 session.close()
 
     def failure_diagnostics(self):
         return self._failure_info
 
     def create_controller(self):
-        controller = BehaviorStanleyController()
-        controller.valpha = 2.0
-        controller.vbeta = controller.vgamma = 0.0
-        controller.ego_max_acceleration = 1.4
+        if self.control_profile == "urban":
+            controller = UrbanSimController()
+        else:
+            controller = BehaviorStanleyController()
+            controller.valpha = 2.0
+            controller.vbeta = controller.vgamma = 0.0
+            controller.ego_max_acceleration = 1.4
+        # Keep the same CARLA braking authority and pedal mapping in both arms.
         controller.ego_min_acceleration = -4.0
         self.controller = controller
         return controller
@@ -829,6 +841,9 @@ class UrbanCarlaScenario(UrbanTownScenario):
             scope="Town10 CARLA physics; Traffic Manager vehicles; simulator-state observations, not camera perception",
             replay_mode="criteria",
             carla_version=world.session.version,
+            control_profile=self.control_profile,
+            controller_class=type(self.controller).__name__,
+            stop_deceleration_mps2=PluginSettings.max_deceleration,
             physical_map_sha256=world.session.map_sha256,
             collision_sensor_events=list(world.contacts),
             traffic_collision_events=list(world.traffic_contacts),

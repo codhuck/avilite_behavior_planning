@@ -2,6 +2,7 @@
 
 import importlib
 import importlib.util
+import math
 from pathlib import Path
 from types import SimpleNamespace as NS
 
@@ -24,6 +25,7 @@ def api():
         urban=importlib.import_module(plugin + ".scenarios.urban_town"),
         traffic=importlib.import_module(plugin + ".scenarios.traffic_safety"),
         vehicle=importlib.import_module(plugin + ".execution.vehicle_actuation"),
+        switch=importlib.import_module(plugin + ".execution.switch_task"),
     )
 
 
@@ -172,6 +174,37 @@ def test_urgent_brake_and_hold_clear_throttle(api):
         tracker.update(1, float("nan"), 0.1)
 
 
+def test_audi_compensates_only_on_downshift_during_queue_stop(api):
+    tracker = api.vehicle.TownAudiTracker()
+    before = tracker.update(-4, 2.703, 0.1)
+    assert tracker.gear == 3
+    assert before.brake == pytest.approx((4 - 0.34 * 2.703) / 9)
+
+    shift = tracker.update(-4, 2.477, 0.1)
+    assert tracker.gear == 2
+    assert shift.throttle == 0 and 0 < shift.brake < before.brake
+    assert shift.requested_acceleration == -4
+    assert shift.measured_acceleration == pytest.approx(-2.26)
+    assert shift.brake == pytest.approx((4 - 1.25 * 2.477) / 4)
+
+    after = tracker.update(-4, 2.077, 0.1)
+    assert tracker.gear == 2
+    assert after.brake == pytest.approx((4 - 0.34 * 2.077) / 9)
+    tracker.update(1, 3, 0.1)
+    assert tracker.update(-4, 2.477, 0.1).brake == shift.brake
+
+
+@pytest.mark.parametrize(
+    "requested,speed,dt",
+    [(-1.2, 2.45, 0.1), (-4, 2.5, 0.1), (-4, 1.2, 0.1), (-4, 2.45, 0.05)],
+)
+def test_audi_preserves_gentle_braking_and_other_shift_regimes(api, requested, speed, dt):
+    tracker = api.vehicle.TownAudiTracker()
+    pedals = tracker.update(requested, speed, dt)
+    assert pedals.throttle == 0
+    assert pedals.brake == pytest.approx((-requested - 0.34 * speed) / 9)
+
+
 def test_wait_upstream_of_turn_until_fresh_clearance(api, scene):
     carla = importlib.import_module(api.urban.__package__ + ".urban_carla")
     target = scene.target_crossing
@@ -262,6 +295,17 @@ def approach(api, tmp_path_factory):
     result.blockage_status = {}
     assert tuple(result.route.path[-1]) == tuple(goal)
     return result
+
+
+def test_handover_copies_plan_without_cloning_lane_graph(api, approach):
+    for route in (approach.route, api.detour._plan(approach.early_detour, approach.map)):
+        other = api.switch.copy_route(route)
+        assert other is not route and other.lane_path is not route.lane_path
+        assert other.path is not route.path and other.velocity is not route.velocity
+        assert other.lane_path
+        assert all(lane is approach.map.lane_by_uid[lane.uid] for lane in other.lane_path)
+        other.lane_path.clear()
+        assert route.lane_path
 
 
 def test_early_branch_excludes_both_access_and_reentry(approach):
@@ -367,6 +411,29 @@ def test_closing_limit_tracks_neighbour_even_before_lane_change(api):
     closer = NS(**{**vars(car), "x": 8, "y": 2})
     assert limit(ego, [car, closer], 0) == pytest.approx(3.1)
     assert limit(ego, [closer, car], 0) == pytest.approx(3.1)
+
+
+@pytest.mark.parametrize("side", [-1, 1])
+def test_diversion_yields_before_turning_vehicle_reaches_lane(api, side):
+    ego = NS(x=0, y=0, theta=0, length=4, width=1.8)
+    car = NS(x=10, y=side * 9, theta=-side * math.pi / 2, length=4, width=1.8, velocity=3)
+    limit = api.traffic.merge_speed_limit
+    # The front of the crossing car is 6.1 m from ego's swept corridor.
+    assert limit(ego, [car], 0) is None
+    assert limit(ego, [car], 0.1) == pytest.approx((10 - 2 - 0.9 - 2) / 2)
+    assert limit(ego, [car], 0.4) is None
+    car.theta *= -1
+    assert limit(ego, [car], 0.1) is None
+
+
+def test_diversion_detects_turn_before_vehicles_are_parallel(api):
+    # Town10 queue, seed 822, 1.2 s before the recorded side impact.
+    ego = NS(x=98.9, y=-65.5, theta=-1.6, length=3.7, width=1.8)
+    car = NS(x=94.4, y=-71.6, theta=-0.4, length=3.7, width=1.8, velocity=3.8)
+    limit = api.traffic.merge_speed_limit
+    assert 0 < limit(ego, [car], 0) < 3
+    car.y = -60
+    assert limit(ego, [car], 0) is None
 
 
 @pytest.mark.parametrize(

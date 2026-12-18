@@ -19,6 +19,31 @@ def api():
     return importlib.import_module(plugin.__name__ + ".scenarios.urban_carla")
 
 
+@pytest.mark.parametrize("profile", ["baseline", "urban"])
+def test_town_profile_is_local_to_the_episode(api, monkeypatch, profile):
+    def init_town(self, spec, layout):
+        self.spec = spec
+        self.route = NS(path=[(0, 0), (40, 0)])
+
+    monkeypatch.setattr(api.UrbanTownScenario, "__init__", init_town)
+    spec = NS(backend="carla", carla=NS())
+    scene = api.UrbanCarlaScenario(spec, dict(case="crosswalk_crowd", control_profile=profile))
+    controller = scene.create_controller()
+    assert isinstance(controller, api.UrbanSimController) == (profile == "urban")
+    assert controller.ego_min_acceleration == -4.0
+    assert controller.ego_max_acceleration == 1.4
+    previous = api.PluginSettings.max_deceleration
+
+    def unavailable(session):
+        assert api.PluginSettings.max_deceleration == (1.0 if profile == "urban" else previous)
+        raise RuntimeError("CARLA unavailable")
+
+    monkeypatch.setattr(api.TownSession, "start", unavailable)
+    with pytest.raises(RuntimeError, match="CARLA unavailable"), scene.create_world(None):
+        pytest.fail("An unavailable server should not yield a world")
+    assert api.PluginSettings.max_deceleration == previous
+
+
 def test_actual_signal_state_replaces_scripted_observation(api):
     from avlite.c10_perception.c11_perception_model import PerceptionModel
 

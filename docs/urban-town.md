@@ -1,5 +1,9 @@
 # Town10 urban scenarios
 
+See the [paired speed control runs](validation/urban-control-20261217.md) for
+the baseline and urban profiles, the Audi braking correction and the
+turning traffic regression on CARLA 0.9.16.
+
 See the [shared entrance tests](validation/urban-early-detour-20261214.md) for early diversion and blocked missions.
 See the [Town10 junction and detour tests](validation/urban-detour-20261214.md) for the current checks.
 See the [CARLA run report](validation/urban-carla-20261206.md) for recorded
@@ -78,12 +82,34 @@ does not supply planning observations. CARLA GPU cameras can lag simulation
 frames; recording consumes the ordered frames without pretending they are
 current-frame detections. Without recording, no-rendering mode is enabled.
 
+To compare speed control on the same layout, run each profile in a separate
+output directory on the same idle server. For example, with CARLA on port 2290:
+
+```bash
+for profile in baseline urban; do
+  python tools/check_urban_town.py --backend carla --port 2290 \
+    --control-profile "$profile" --cases crosswalk_crowd --seeds 821 --speeds 8 \
+    --output "../logs/crowd-821-$profile"
+done
+```
+
+`baseline` keeps the original Town10 controller and configured stop envelope.
+`urban` plans stops at 1 m/s² and limits increases in commanded acceleration
+to 2.5 m/s³. Both profiles use the same Audi pedal tracker, braking authority
+and evaluation thresholds. Compare `control_profile`, `controller_class` and
+`stop_deceleration_mps2` in each run's `result.json`. The case ID identifies
+the scenario, so keep the profile alongside it. A common seed matches the
+initial layout. Traffic can respond differently to the two ego vehicles.
+
 AVLite commands ego throttle/brake/steering through a physical vehicle bridge.
 The Audi A2 bridge uses acceleration feedback instead of treating a 3 m/s²
 request as full throttle. First gear is engaged while held at startup, avoiding
 neutral rev-up before launch. The Audi tracker selects gears explicitly to
 reduce sudden engine braking as the car slows. The urban controller requests
-at most 1.4 m/s² acceleration and 4 m/s² deceleration. These are command limits: the audit still
+at most 1.4 m/s² acceleration and 4 m/s² deceleration. On the 100 ms step
+that changes from third to second, the Audi tracker accounts for engine
+braking when setting the brake pedal. Both profiles use this correction.
+The original pedal calculation resumes on the next step. The audit still
 measures actual motion and can fail the run. Pedal gains are vehicle-specific.
 The Town10 CARLA runner enables `profile_clear_crossings` for its session and
 restores the prior value on exit. With a fresh, explicitly clear crossing and

@@ -23,6 +23,12 @@ if not __name__.startswith("avlite.plugins."):
         parser.add_argument("--prepare-only", action="store_true")
         parser.add_argument("--backend", choices=["basicsim", "carla"], default="basicsim")
         parser.add_argument("--port", type=int, default=2000)
+        parser.add_argument(
+            "--control-profile",
+            choices=["baseline", "urban"],
+            default="baseline",
+            help="Town10 CARLA only. Urban starts braking earlier and ramps acceleration.",
+        )
         parser.add_argument("--record", action="store_true")
         parser.add_argument(
             "--free-traffic",
@@ -45,6 +51,8 @@ if not __name__.startswith("avlite.plugins."):
             help="Matched pedestrian conditions at the first upstream diversion crosswalk",
         )
         args = parser.parse_args()
+        if args.control_profile != "baseline" and args.backend != "carla":
+            parser.error("--control-profile urban requires --backend carla")
         if args.walkers and not args.upstream:
             parser.error("--walkers requires --upstream")
         if args.free_traffic and args.backend != "carla":
@@ -83,6 +91,7 @@ if not __name__.startswith("avlite.plugins."):
             prepare_only=args.prepare_only,
             free_traffic=args.free_traffic,
             upstream=args.upstream,
+            control_profile=args.control_profile,
             walkers=args.walkers,
             source_identity=identity["fingerprint"],
             reports=[],
@@ -108,6 +117,7 @@ if not __name__.startswith("avlite.plugins."):
                         if args.walkers:
                             urban.add_detour_walkers(spec, layout, args.walkers)
                         layout["free_traffic"] = args.free_traffic
+                        layout["control_profile"] = args.control_profile
                         data = spec.model_dump()
                         data.update(
                             backend="carla",
@@ -125,6 +135,7 @@ if not __name__.startswith("avlite.plugins."):
                         spec,
                         folder / "run",
                         identity=identity,
+                        sampled={"control_profile": args.control_profile} if physical else None,
                         backend_factory=lambda s: (
                             urban.UrbanTownScenario(s, layout)
                             if physical is None

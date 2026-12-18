@@ -118,6 +118,9 @@ def run_scenario(
     output.mkdir(parents=True, exist_ok=False)
     (output / "assets").mkdir()
     stored = spec.model_dump()
+    # Keep case IDs stable for existing scenarios without a controller profile.
+    if stored.get("basicsim_profile") is None:
+        stored.pop("basicsim_profile", None)
     assets = {}
     for key in ("map", "route"):
         src = Path(getattr(spec, key))

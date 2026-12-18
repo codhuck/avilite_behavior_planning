@@ -25,7 +25,7 @@ def api():
     return SimpleNamespace(
         **{
             name: importlib.import_module(prefix + name)
-            for name in ("schema", "stops", "evaluation", "runner", "campaign")
+            for name in ("schema", "stops", "evaluation", "runner", "campaign", "basicsim")
         }
     )
 
@@ -169,10 +169,44 @@ def test_audit_fails_stop_and_comfort_criteria_despite_success_label(api):
     }
 
 
+def test_urban_profile_is_scoped_to_basicsim(api):
+    sim = api.basicsim
+    spec, _ = api.schema.load_scenario(ROOT / "data/scenarios/stops-light-and-crossing.yaml")
+    with pytest.raises(ValueError, match="basicsim_profile"):
+        api.schema.ScenarioSpec.model_validate(dict(spec.model_dump(), backend="carla", carla={}))
+    default = spec.model_copy(update={"basicsim_profile": None})
+    assert type(sim.BasicSimScenario(default).create_controller()) is sim.BehaviorStanleyController
+    previous = sim.PluginSettings.max_deceleration
+    with sim.isolated_settings(spec):
+        assert sim.PluginSettings.max_deceleration == 1.0
+    assert sim.PluginSettings.max_deceleration == previous
+
+
+def test_acceleration_ramp_passes_braking_immediately_and_resets(api, monkeypatch):
+    sim = api.basicsim
+    ctrl = sim.UrbanSimController()
+    car = SimpleNamespace(velocity=2.0)
+    commands = iter([1.4, -18.0, 1.4, 1.4])
+    monkeypatch.setattr(
+        sim.BehaviorStanleyController,
+        "control",
+        lambda *_: SimpleNamespace(acceleration=next(commands)),
+    )
+    with pytest.raises(ValueError, match="timestep"):
+        ctrl.control(car, control_dt=0.0)
+    assert ctrl.control(car, control_dt=0.05).acceleration == pytest.approx(0.125)
+    assert ctrl.control(car, control_dt=0.05).acceleration == -18.0
+    assert ctrl.control(car, control_dt=0.05).acceleration < 0
+    ctrl.reset()
+    assert ctrl.control(car, control_dt=0.1).acceleration == pytest.approx(0.25)
+
+
 @pytest.mark.parametrize("strategy", ["road-rules", "road-tree"])
 def test_real_two_stop_route_is_audited(tmp_path, strategy):
     result = run_cli("stops-light-and-crossing", tmp_path / strategy, strategy, 0)
     assert result["passed"], result["failures"]
+    assert result["metrics"]["max_deceleration_mps2"] <= 3.0
+    assert result["metrics"]["max_acceleration_mps2"] <= 1.5
     passages = [e for e in result["events"] if e["kind"] == "stop_sign_passage"]
     assert {e["object_id"] for e in passages} == {"stop-east", "stop-west"}
     assert all(e["passed"] and e["dwell_seconds"] >= 1 - 1e-8 for e in passages)

@@ -1,8 +1,4 @@
-"""Observable constant-velocity pedestrian guard for background CARLA traffic.
-
-This is an actor policy of the test fixture, not part of ego perception or a
-claim about arbitrary human behavior. It uses no future scripted start times.
-"""
+"""Pedestrian guards for CARLA traffic and ego speed limits on diversions."""
 
 import math
 
@@ -85,10 +81,12 @@ def crossing_exit(pedestrian, target, area, vehicles, reserved=()):
 
 
 def merge_speed_limit(ego, vehicles, age):
-    """Limit closing speed beside slower traffic on a newly selected route.
+    """Limit closing speed beside slower traffic and vehicles turning in.
 
     Keep two seconds to absorb relative speed plus a gap if the neighbour
     merges. Project the delayed measurement along its heading to ego time.
+    For oblique approaches, check whether the projected vehicle footprint
+    will enter the lane and keep a gap until the crossing vehicle clears it.
     The ordinary lane and stop rules remain responsible for stopped objects.
     """
     if not 0 <= age <= 0.3:
@@ -96,18 +94,35 @@ def merge_speed_limit(ego, vehicles, age):
     c, s = math.cos(ego.theta), math.sin(ego.theta)
     limits = []
     for a in vehicles:
-        alignment = math.cos(a.theta - ego.theta)
-        if a.length <= 1 or a.velocity < 0.5 or alignment < math.cos(math.radians(30)):
+        if a.length <= 1 or a.velocity < 0.5:
             continue
+        angle = a.theta - ego.theta
+        alignment = math.cos(angle)
         dx = a.x + age * a.velocity * math.cos(a.theta) - ego.x
         dy = a.y + age * a.velocity * math.sin(a.theta) - ego.y
-        ahead, lateral = c * dx + s * dy, abs(c * dy - s * dx)
-        if not 0 < ahead <= 32 or lateral > (a.width + ego.width) / 2 + 2.5:
+        ahead, lateral = c * dx + s * dy, c * dy - s * dx
+        if not 0 < ahead <= 32:
             continue
         lead = alignment * a.velocity
-        gap = ahead - (a.length + ego.length) / 2
-        reserve = 2.0 + 0.6 * lead
-        limits.append(max(0.0, lead + (gap - reserve) / 2.0))
+        horizon = 2.0
+        if alignment >= math.cos(math.radians(30)):
+            if abs(lateral) > (a.width + ego.width) / 2 + 2.5:
+                continue
+            gap = ahead - (a.length + ego.length) / 2
+        else:
+            sideways = math.sin(angle)
+            lateral_speed = a.velocity * sideways
+            if alignment < math.cos(math.radians(100)) or lateral * lateral_speed >= 0:
+                continue
+            half_width = (ego.width + abs(sideways) * a.length + abs(alignment) * a.width) / 2
+            entry = (abs(lateral) - half_width) / abs(lateral_speed)
+            if entry > horizon:
+                continue
+            exit_time = (abs(lateral) + half_width) / abs(lateral_speed)
+            horizon = min(horizon, exit_time)
+            gap = ahead - (ego.length + abs(alignment) * a.length + abs(sideways) * a.width) / 2
+        reserve = 2.0 + 0.6 * max(0.0, lead)
+        limits.append(max(0.0, lead + (gap - reserve) / horizon))
     return min(limits, default=None)
 
 

@@ -85,6 +85,11 @@ def test_complete_drive_and_park(runner, profiles, mode, executor_name):
     transitions = [r["state"] for r in result["history"]]
     assert transitions[:4] == ["APPROACH", "SETTLING", "SELECT_SPACE", "PARKING"]
     assert transitions[-1] == "COMPLETE"
+    history = result["history"]
+    assert history[2]["planner"] == "ReferencePathPlanner"
+    assert history[3]["planner"] == "ParkingPlanner"
+    assert abs(history[3]["ego_speed_mps"]) <= 0.02
+    assert abs(history[3]["world_speed_mps"]) <= 0.02
 
 
 @pytest.mark.parametrize(

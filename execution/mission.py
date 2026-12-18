@@ -99,15 +99,23 @@ class ParkingMissionTask(MotionHoldTask):
             elif hasattr(ex.world, "controller"):
                 ex.world.controller = ex.controller
 
-    def _transition(self, ex, state, reason):
+    def _transition(self, ex, state, reason, *, handover_speeds=None):
         if (state, reason) == (self.state, self.reason):
             return
         if state != self.state:
             self._state_since = float(ex.elapsed_sim_time)
         self.state, self.reason = state, reason
-        self.history.append(
-            dict(time=float(ex.elapsed_sim_time), state=state, reason=reason, space=self.space)
+        planner = getattr(ex, "local_planner", None)
+        entry = dict(
+            time=float(ex.elapsed_sim_time),
+            state=state,
+            reason=reason,
+            space=self.space,
+            planner=type(planner).__name__ if planner is not None else None,
         )
+        if handover_speeds is not None:
+            entry["ego_speed_mps"], entry["world_speed_mps"] = handover_speeds
+        self.history.append(entry)
         del self.history[:-100]
         log.info("Mission %s: %s%s", state, reason, f" ({self.space})" if self.space else "")
 
@@ -248,6 +256,8 @@ class ParkingMissionTask(MotionHoldTask):
                 if not stopped:
                     self._block(ex, "vehicle_moved_during_selection")
                     return
+                # Capture both readings used by the guard before the planner changes.
+                handover_speeds = tuple(float(p.velocity) for p in poses)
                 statuses = self.parking.space_statuses(ex, self.spec.parking_type)
                 failures = []
                 self.candidate_results = {
@@ -269,7 +279,9 @@ class ParkingMissionTask(MotionHoldTask):
                     self.candidate_results[name] = "accepted"
                     self._planner = ex.local_planner
                     self._progress_time = now
-                    self._transition(ex, "PARKING", "parking_path_accepted")
+                    self._transition(
+                        ex, "PARKING", "parking_path_accepted", handover_speeds=handover_speeds
+                    )
                     release_motion(ex, self)
                     return
                 observation = self.parking.observation(ex)

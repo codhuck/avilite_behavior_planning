@@ -47,6 +47,10 @@ def isolated_settings(spec):
                 setattr(obj, key, getattr(defaults, key))
         PluginSettings.cruise_speed_limit = spec.cruise_speed
         PluginSettings.stop_buffer = 2.0
+        if spec.basicsim_profile == "urban":
+            # Start slowing earlier so a routine stop does not trigger Stanley's
+            # emergency override when the target drops below 0.5 m/s.
+            PluginSettings.max_deceleration = 1.0
         PluginSettings.required_observation_origin = "scenario"
         ExecutionSettings.c41_world_stack_capabilities = ["LOCALIZATION"]
         ExecutionSettings.c41_world_capabilities = None
@@ -113,6 +117,30 @@ class ScriptedScenarioPerception(PerceptionStrategy, abstract=True):
             for a in actors
         ]
         return pm
+
+
+class UrbanSimController(BehaviorStanleyController, abstract=True):
+    """Simulation profile. Ramp up acceleration, never delay braking."""
+
+    def __init__(self):
+        super().__init__()
+        self.valpha = 2.0
+        self.vbeta = self.vgamma = 0.0
+        self.ego_max_acceleration = 1.4
+        self._last_acceleration = 0.0
+
+    def reset(self):
+        super().reset()
+        self._last_acceleration = 0.0
+
+    def control(self, ego, plan=None, control_dt=None, perception_model=None, sensors=None):
+        if control_dt is None or not math.isfinite(control_dt) or control_dt <= 0:
+            raise ValueError("Urban control requires a positive timestep")
+        cmd = super().control(ego, plan, control_dt, perception_model, sensors)
+        cmd.acceleration = min(cmd.acceleration, self._last_acceleration + 2.5 * control_dt)
+        # BasicSim clips the last braking step at zero velocity.
+        self._last_acceleration = max(cmd.acceleration, -max(0.0, ego.velocity) / control_dt)
+        return cmd
 
 
 class BasicSimScenario:
@@ -212,6 +240,8 @@ class BasicSimScenario:
         )
 
     def create_controller(self):
+        if self.spec.basicsim_profile == "urban":
+            return UrbanSimController()
         return BehaviorStanleyController()
 
     def frame_info(self, world, pm):

@@ -36,9 +36,14 @@ refer to this copy of the plugin. Your usual startup profile is left alone.
    Step through the two STOP lines, the signal and the pedestrian crossing.
    In `urban/result.json`, check both STOP events and their dwell times.
    Expect zero collisions, red-light entries and entries onto an occupied crossing.
+   The urban BasicSim profile starts braking early. This example also fails if
+   acceleration exceeds 1.5 m/s² or deceleration exceeds 3 m/s². These limits
+   apply to this scripted run only.
 2. **Parking handover.** Open `parking.json` and follow `history` from
    `APPROACH` through `SETTLING`, `SELECT_SPACE` and `PARKING` to `COMPLETE`.
-   Check that the car parked in the selected bay without contact.
+   The first `PARKING` event records the selected bay and two speed readings.
+   The review checks that the planner changed when the path was accepted,
+   both speeds were at most 0.02 m/s in magnitude and the car parked without contact.
    The command prints `PASS` only if both checks succeed.
 
 ## Watch the handover in AVLite
@@ -51,7 +56,16 @@ python tools/review.py --gui parallel
 ```
 
 Watch the car follow the approach route, stop, then reverse into the bay.
-The live state and active planner are in
+The **Parking mission** panel shows the active planner above the event table.
+The settings dropdown shows the planner configured at startup.
+
+- `ReferencePathPlanner` brings the car to a stop and stays active during bay selection.
+- `ParkingPlanner` takes over once it has a path into the bay. `SELECT_SPACE` and
+  `PARKING` can share a timestamp when a space is available immediately.
+- Below the table, compare the speed from localization (**Ego**) with the speed
+  reported by **BasicSim** at handover. The speed above the table is live.
+
+The live state and active planner are also in
 `profiles/parking-assets/parallel-status.json` under the new review directory.
 The simulator clock can keep running after the car has parked. Click **Stop**
 and close the window. Use `--gui forward` or `--gui reverse` for perpendicular

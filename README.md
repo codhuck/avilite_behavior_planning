@@ -11,9 +11,18 @@ stopped if the planner cannot find a valid entry path.
 
 ## Try it in AVLite
 
-Use Python 3.10 and AVLite 0.6.7. If you need a clean environment, follow
-the [setup instructions](docs/review.md). From the extracted plugin directory
-or a local checkout, run
+Use Python 3.10 and AVLite 0.6.7. For a clean environment, follow
+the [setup instructions](docs/review.md). If you have the review ZIP, open
+the extracted `avlite-behavior-hdmap` directory. To get the review branch
+from GitHub instead, run
+
+```bash
+git clone --branch research/diffusion-planning --single-branch \
+  https://github.com/codhuck/avilite_behavior_planning.git avlite-behavior-hdmap
+cd avlite-behavior-hdmap
+```
+
+From the plugin directory, run
 
 ```bash
 python -m pip install -r requirements.txt
@@ -35,7 +44,9 @@ python tools/review.py --gui parallel
 ```
 
 Check that **mission-parallel** and **PlanningBasicSim** are selected, then
-click **Start**. The launcher uses a separate profile directory for each run.
+click **Start**. The **Parking mission** panel shows when
+`ReferencePathPlanner` hands over to `ParkingPlanner` and the speed at that
+instant. The launcher uses a separate profile directory for each run.
 The [review guide](docs/review.md) describes the expected results, two other
 parking modes and a bus bypass interrupted by a pedestrian.
 
@@ -47,11 +58,7 @@ They cannot establish braking performance or sensor accuracy on a RoboEV.
 
 The registry name is `avlite-behavior-hdmap`. AVLite loads the plugin from
 its directory. The pip install above installs dependencies and the separate
-perception package. To keep a source checkout, clone it with the registry name.
-
-```bash
-git clone https://github.com/codhuck/avilite_behavior_planning.git avlite-behavior-hdmap
-```
+perception package.
 
 The [catalog profile](avlite-behavior-hdmap.yaml) starts on Yas Marina.
 Use `python tools/review.py --gui race` for two scripted rivals.
@@ -65,6 +72,7 @@ and traffic light, use the urban replay above.
 | Specify parking spaces and approach routes | [Parking missions](docs/missions.md) |
 | Add camera or LiDAR observations | [Perception](docs/perception/sensors.md) |
 | Write and replay a scenario | [Scenario format](docs/scenarios.md) |
+| Compare scripted observations with LiDAR and camera input | [CARLA traffic checks](docs/validation/traffic-sensors-20261218.md) |
 | Build a review ZIP or configure an existing installation | [AVLite integration](docs/community-plugin.md) |
 
 ## Development

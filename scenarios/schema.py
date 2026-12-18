@@ -94,6 +94,7 @@ class ScenarioSpec(Model):
     version: Literal[1] = 1
     name: str = Field(min_length=1, pattern=r"^[A-Za-z0-9_-]+$")
     backend: str = "basicsim"
+    basicsim_profile: Literal["urban"] | None = None
     carla: CarlaOptions | None = None
     map: str = Field(min_length=1)
     route: str = Field(min_length=1)
@@ -110,6 +111,8 @@ class ScenarioSpec(Model):
 
     @model_validator(mode="after")
     def consistency(self):
+        if self.basicsim_profile is not None and self.backend != "basicsim":
+            raise ValueError("basicsim_profile requires the BasicSim backend")
         if self.backend == "carla" and self.carla is None:
             raise ValueError("CARLA scenarios require explicit carla options")
         if self.backend != "carla" and self.carla is not None:

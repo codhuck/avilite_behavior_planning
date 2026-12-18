@@ -19,6 +19,21 @@ from ..planning.dispatcher import GlobalPlannerDispatcher
 log = logging.getLogger(__name__)
 
 
+def copy_route(route):
+    """Snapshot mutable plan data while retaining references to the HD map.
+
+    AVLite 0.6.7 stores lanes in cyclic sets of neighbours. Recursively
+    copying those sets hashes partially constructed lanes before uid exists.
+    The lane list is private to each plan, but the map owns the lanes.
+    """
+    lanes = getattr(route, "lane_path", None) or ()
+    memo = {id(lane): lane for lane in lanes}
+    hdmap = getattr(route, "hdmap", None)
+    if hdmap is not None:
+        memo[id(hdmap)] = hdmap
+    return copy.deepcopy(route, memo)
+
+
 def stack_boundary(executer):
     """Use the executor's public transaction; retain the 0.6.7 sync adapter."""
     boundary = getattr(executer, "stack_update", None)
@@ -89,7 +104,7 @@ class PlannerSwitchTask(TaskStrategy):
                 raise ValueError("Stop the vehicle before replacing the planning stack")
             if not np.isfinite([ego.x, ego.y, ego.theta]).all():
                 raise ValueError("Invalid ego pose")
-            route = copy.deepcopy(event.global_plan)
+            route = copy_route(event.global_plan)
             points = np.asarray(route.path)
             if (
                 points.ndim != 2

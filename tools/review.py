@@ -5,6 +5,7 @@ if not __name__.startswith("avlite.plugins."):
     import argparse
     import itertools
     import json
+    import math
     import os
     import subprocess
     import sys
@@ -47,9 +48,8 @@ if not __name__.startswith("avlite.plugins."):
             raise ValueError("Expected PlanningBasicSim and this plugin checkout only")
 
     def check_parking(outcome):
-        states = [
-            state for state, _ in itertools.groupby(row["state"] for row in outcome["history"])
-        ]
+        history = outcome["history"]
+        states = [state for state, _ in itertools.groupby(row["state"] for row in history)]
         if (
             not outcome["passed"]
             or outcome["state"] != "COMPLETE"
@@ -57,6 +57,25 @@ if not __name__.startswith("avlite.plugins."):
             or states != ["APPROACH", "SETTLING", "SELECT_SPACE", "PARKING", "COMPLETE"]
         ):
             raise RuntimeError("Parking review failed. Check parking.json.")
+
+        for row in history:
+            expected = (
+                "ParkingPlanner"
+                if row["state"] in {"PARKING", "COMPLETE"}
+                else "ReferencePathPlanner"
+            )
+            if row.get("planner") != expected:
+                raise RuntimeError(
+                    f"Unexpected active planner during {row['state']}. Check parking.json."
+                )
+        switch = next(row for row in history if row["state"] == "PARKING")
+        if switch.get("reason") != "parking_path_accepted" or not switch.get("space"):
+            raise RuntimeError("No accepted parking path at handover. Check parking.json.")
+        for key in ("ego_speed_mps", "world_speed_mps"):
+            speed = switch.get(key)
+            if type(speed) not in (int, float) or not math.isfinite(speed) or abs(speed) > 0.02:
+                raise RuntimeError(f"Standstill not confirmed by {key}. Check parking.json.")
+        return switch
 
     def run(directory, gui):
         env = environment(directory)
@@ -89,6 +108,11 @@ if not __name__.startswith("avlite.plugins."):
                     "p67_show_local_frenet_view": False,
                     "p66_xy_zoom": 45.0 if gui == "road" else 22.0,
                 }
+                if gui != "road":
+                    config["plugins"]["p60_visualizer_tk"]["p67_plot_sashes"] = {
+                        "LocalGlobalPlot": 0.64,
+                        "MissionReviewPlot": 0.36,
+                    }
                 path.write_text(yaml.safe_dump(config, sort_keys=False))
             if (ROOT.parent / "avlite/__init__.py").is_file():
                 env["PYTHONPATH"] = os.pathsep.join(
@@ -139,7 +163,11 @@ if not __name__.startswith("avlite.plugins."):
             raise RuntimeError("Urban review failed. Check urban/result.json.")
         parking = directory / "parking.json"
         invoke("tools/check_mission_profile.py", "--profile", profile, "--output", parking)
-        check_parking(json.loads(parking.read_text()))
+        switch = check_parking(json.loads(parking.read_text()))
+        print(
+            f"Handover at {switch['time']:.2f} s  ReferencePathPlanner → {switch['planner']}  "
+            f"ego {switch['ego_speed_mps']:.3f} m/s, world {switch['world_speed_mps']:.3f} m/s"
+        )
         print("PASS  Urban route with two STOP signs and parallel parking in AVLite BasicSim.")
 
     def main():
